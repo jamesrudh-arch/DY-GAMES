@@ -13,6 +13,7 @@ config/icon="res://icon.svg"
 [autoload]
 Events="*res://autoload/Events.gd"
 Logger="*res://autoload/Logger.gd"
+AudioManager="*res://autoload/AudioManager.gd"
 
 [display]
 window/size/viewport_width=1280
