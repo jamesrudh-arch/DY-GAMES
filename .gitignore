@@ -2,3 +2,5 @@ tools/
 leverage/.godot/
 *.tmp
 __pycache__/
+leverage/evidence/
+leverage/user_screenshots/
