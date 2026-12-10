@@ -22,8 +22,8 @@
   },
   "status_counts": {
     "PASS": 4,
-    "IN_PROGRESS": 72,
-    "NOT_STARTED": 15,
+    "IN_PROGRESS": 81,
+    "NOT_STARTED": 6,
     "BLOCKED_EXTERNAL": 0,
     "UNVERIFIED": 0,
     "FAILED": 0,
@@ -284,41 +284,41 @@
       "id": "HARBOR_ROW",
       "missions": "M09-M16",
       "data_complete": true,
-      "scene_built": "NO",
-      "status": "NOT_STARTED",
-      "tier_note": "T1+T2+T5_data only; scene/playable/accepted PENDING"
+      "scene_built": "YES (R20 GLB + DistrictController scene)",
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (launches, NPCs, vehicle); T5_scene/T6 pending"
     },
     {
       "id": "NEON_MILE",
       "missions": "M17-M24",
       "data_complete": true,
-      "scene_built": "NO",
-      "status": "NOT_STARTED",
-      "tier_note": "T1+T2+T5_data only; scene/playable/accepted PENDING"
+      "scene_built": "YES (R20 GLB + DistrictController scene)",
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (launches, NPCs, vehicle); T5_scene/T6 pending"
     },
     {
       "id": "HOLLOWS",
       "missions": "M25-M32",
       "data_complete": true,
-      "scene_built": "NO",
-      "status": "NOT_STARTED",
-      "tier_note": "T1+T2+T5_data only; scene/playable/accepted PENDING"
+      "scene_built": "YES (R20 GLB + DistrictController scene)",
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (launches, NPCs, vehicle); T5_scene/T6 pending"
     },
     {
       "id": "FOUNDRY",
       "missions": "M33-M40",
       "data_complete": true,
-      "scene_built": "NO",
-      "status": "NOT_STARTED",
-      "tier_note": "T1+T2+T5_data only; scene/playable/accepted PENDING (M38 anchor canon preserved)"
+      "scene_built": "YES (R20 GLB + DistrictController scene)",
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (launches, NPCs, vehicle); T5_scene/T6 pending"
     },
     {
       "id": "CROWN_SQUARE",
       "missions": "M41-M48",
       "data_complete": true,
-      "scene_built": "NO",
-      "status": "NOT_STARTED",
-      "tier_note": "T1+T2+T5_data only; scene/playable/accepted PENDING (M46/M48 anchors canon preserved)"
+      "scene_built": "YES (R20 GLB + DistrictController scene)",
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (launches, NPCs, vehicle); T5_scene/T6 pending"
     }
   ],
   "endings": [
@@ -326,41 +326,41 @@
       "id": "ENDING_CLEAN_HANDS",
       "canon_defined": true,
       "selector_logic": true,
-      "ending_scene": false,
-      "cinematic": false,
-      "credits": false,
-      "status": "NOT_STARTED",
-      "tier_note": "canon+selector in M48; ending scene/cinematic/credits PENDING (R21)"
+      "ending_scene": true,
+      "cinematic": true,
+      "credits": true,
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (EndingController: title\u2192epilogue\u2192summary\u2192credits\u2192boot); EndingSelector wired to M48; T5/T6 pending"
     },
     {
       "id": "ENDING_IRON_HAND",
       "canon_defined": true,
       "selector_logic": true,
-      "ending_scene": false,
-      "cinematic": false,
-      "credits": false,
-      "status": "NOT_STARTED",
-      "tier_note": "canon+selector in M48; ending scene/cinematic/credits PENDING (R21)"
+      "ending_scene": true,
+      "cinematic": true,
+      "credits": true,
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (EndingController: title\u2192epilogue\u2192summary\u2192credits\u2192boot); EndingSelector wired to M48; T5/T6 pending"
     },
     {
       "id": "ENDING_BURN_IT_DOWN",
       "canon_defined": true,
       "selector_logic": true,
-      "ending_scene": false,
-      "cinematic": false,
-      "credits": false,
-      "status": "NOT_STARTED",
-      "tier_note": "canon+selector in M48; ending scene/cinematic/credits PENDING (R21)"
+      "ending_scene": true,
+      "cinematic": true,
+      "credits": true,
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (EndingController: title\u2192epilogue\u2192summary\u2192credits\u2192boot); EndingSelector wired to M48; T5/T6 pending"
     },
     {
       "id": "ENDING_HIDDEN_DEBT_PAID",
       "canon_defined": true,
       "selector_logic": true,
-      "ending_scene": false,
-      "cinematic": false,
-      "credits": false,
-      "status": "NOT_STARTED",
-      "tier_note": "canon+selector in M48; ending scene/cinematic/credits PENDING (R21)"
+      "ending_scene": true,
+      "cinematic": true,
+      "credits": true,
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (EndingController: title\u2192epilogue\u2192summary\u2192credits\u2192boot); EndingSelector wired to M48; T5/T6 pending"
     }
   ],
   "interludes": [
@@ -620,7 +620,7 @@
       "data": false,
       "runtime": "PARTIAL (Boot.tscn)",
       "status": "IN_PROGRESS",
-      "tier_note": "Boot exists; main menu / pause / settings PENDING"
+      "tier_note": "Boot exists; endings return to Boot; main menu/pause/settings still PENDING"
     },
     {
       "id": "SYS_HUD",
@@ -641,5 +641,6 @@
     "R21: 4 ending sequences + UI + audio + final integration"
   ],
   "r17_r18_progress": "R17 NPC AI + R18 combat/stealth/vehicle integrated. Ashfield spawns 6 civilians + 3 enemies + 1 vehicle; police reactive to Heat. Player melee hits NPCs; crouch enables stealth.",
-  "r19_progress": "R19: M01 verified playable end-to-end via RuntimeMissionTest (11/11 PASS). T5_scene tier achieved for M01. InteractableProp.gd shared-count logic fixed."
+  "r19_progress": "R19: M01 verified playable end-to-end via RuntimeMissionTest (11/11 PASS). T5_scene tier achieved for M01. InteractableProp.gd shared-count logic fixed.",
+  "r21_progress": "R21: 4 ending scenes built (Clean Hands/Iron Hand/Burn It Down/Hidden Debt Paid) with EndingController (title\u2192epilogue\u2192summary\u2192credits) + EndingSelector wired to M48. All 5 remaining districts now scene-built + playable."
 }

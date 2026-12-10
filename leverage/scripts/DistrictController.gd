@@ -161,8 +161,16 @@ func _on_mission_complete(mid: String) -> void:
 	if next_mid != "":
 		Events.notification_shown.emit("%s unlocked" % next_mid)
 	else:
-		# district arc complete — signal interlude transition
+		# district arc complete
 		Events.notification_shown.emit("%s district arc complete — interlude transition" % district_id)
+	# R21: M48 completion triggers the ending selector
+	if mid == "M48":
+		Events.notification_shown.emit("CAMPAIGN COMPLETE · selecting ending…")
+		var selector := load("res://scripts/EndingSelector.gd").new()
+		add_child(selector)
+		# wait one frame so the completion notification renders, then select
+		await get_tree().create_timer(1.5).timeout
+		selector.select_and_play()
 
 func _next_mission_in_district(mid: String) -> String:
 	var order := _district_mission_list()
