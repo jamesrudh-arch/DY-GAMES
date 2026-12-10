@@ -12,30 +12,30 @@ tr:nth-child(even) td{background:#111a25}
 code{background:#172433;padding:1px 5px;border-radius:4px;color:#9ed6ad}
 </style></head><body>
 <h1>LEVERAGE: CINDER CITY — Master Roadmap Status</h1>
-<div class="sub">D'YOUNGS GAMES · V10.3 execution control · generated 2026-12-10 02:38 UTC</div>
+<div class="sub">D'YOUNGS GAMES · V10.3 execution control · generated 2026-12-10 02:43 UTC</div>
 <div class="summary">
-<b>Branch:</b> <code>main</code> &nbsp; <b>HEAD:</b> <code>e783b63</code> (e783b63905b9)<br>
+<b>Branch:</b> <code>main</code> &nbsp; <b>HEAD:</b> <code>afcbb9c</code> (afcbb9c13e2b)<br>
 <b>Governing:</b> V10 + V10.1 (canon) · V10.2 (research, Addendum B) · V10.3 (this roadmap). No canon replaced.<br>
 <b>iOS route:</b> <span style="background:#f28b83;padding:2px 8px;border-radius:4px"><b>BLOCKED_EXTERNAL</b></span>
 — host is Linux, no macOS/Xcode/devices. Spec permits marking signed export BLOCKED; IPA not fabricated.<br>
-<b>Milestone counts:</b> BLOCKED_EXTERNAL=4 · IN_PROGRESS=7 · NOT_STARTED=24 · PASS=10 · UNVERIFIED=1
+<b>Milestone counts:</b> BLOCKED_EXTERNAL=4 · IN_PROGRESS=6 · NOT_STARTED=24 · PASS=11 · UNVERIFIED=1
 </div>
 <div class="legend"><span style="background:#9ed6ad">PASS</span><span style="background:#e7c17c">IN_PROGRESS</span><span style="background:#6b7785">NOT_STARTED</span><span style="background:#f28b83">BLOCKED_EXTERNAL</span><span style="background:#c9a0e0">UNVERIFIED</span><span style="background:#f28b83">FAILED</span><span style="background:#8ed5df">RESEARCHING</span></div><table><tr><th>Phase</th><th>ID</th><th>Milestone</th><th>Status</th><th>Evidence</th><th>Next / Blocker</th><th>Commit</th></tr><tr>
 <td><b>P00</b></td><td>P00-M1</td><td>Repository baseline + canon reconciliation</td>
 <td style="background:#9ed6ad"><b>PASS</b></td>
 <td style="font-size:.85em">• git main @ e783b63, clean tree (preserved this turn)<br>• Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed<br>• production/CHECKPOINT.md</td>
 <td style="font-size:.85em">Phase 01 research catalogue</td>
-<td>e783b63</td></tr><tr>
+<td>afcbb9c</td></tr><tr>
 <td><b>P00</b></td><td>P00-M2</td><td>Existing implementation inventory</td>
 <td style="background:#9ed6ad"><b>PASS</b></td>
 <td style="font-size:.85em">• leverage/ Godot project (project.godot parses, 0 errors)<br>• 8 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json<br>• download/acceptance/REQUIREMENT_LEDGER.csv (61 rows)</td>
 <td style="font-size:.85em"></td>
-<td>e783b63</td></tr><tr>
+<td>afcbb9c</td></tr><tr>
 <td><b>P00</b></td><td>P00-M3</td><td>Tool + environment capability report</td>
 <td style="background:#9ed6ad"><b>PASS</b></td>
 <td style="font-size:.85em">• Godot 4.3 stable portable (4.7 does not exist; gap disclosed)<br>• Blender 4.2.10 LTS portable (5.2.5 LTS does not exist; gap disclosed)<br>• Xvfb :99 + llvmpipe OpenGL3 (no GPU, no display server)<br>• No sudo, 4.1GB RAM, 2 cores, 8GB disk</td>
 <td style="font-size:.85em"></td>
-<td>e783b63</td></tr><tr>
+<td>afcbb9c</td></tr><tr>
 <td><b>P01</b></td><td>P01-M1</td><td>External resource research catalogue (all V10.2 categories)</td>
 <td style="background:#e7c17c"><b>IN_PROGRESS</b></td>
 <td style="font-size:.85em">• Spec Addendum B researched-references already present (B1-B11)<br>• Capability discovery done for Godot/Blender toolchain</td>
@@ -55,12 +55,12 @@ code{background:#172433;padding:1px 5px;border-radius:4px;color:#9ed6ad}
 <td style="background:#9ed6ad"><b>PASS</b></td>
 <td style="font-size:.85em">• --headless --quit-after 60: 0 parse errors, 0 runtime errors (re-verified this turn after ScreenshotGrabber fix)</td>
 <td style="font-size:.85em"></td>
-<td>e783b63</td></tr><tr>
+<td>afcbb9c</td></tr><tr>
 <td><b>P03</b></td><td>P03-M2</td><td>Blender→Godot GLB pipeline</td>
 <td style="background:#9ed6ad"><b>PASS</b></td>
 <td style="font-size:.85em">• scripts/blender/build_ashfield.py EXPORT_OK; ashfield_cell.glb 31 nodes; .godot/imported/*.scn</td>
 <td style="font-size:.85em"></td>
-<td>e783b63</td></tr><tr>
+<td>afcbb9c</td></tr><tr>
 <td><b>P03</b></td><td>P03-M3</td><td>Logging + crash reporting</td>
 <td style="background:#9ed6ad"><b>PASS</b></td>
 <td style="font-size:.85em">• autoload/Logger.gd: severity DEBUG/INFO/WARN/ERROR, rotating file user://logs/leverage.log, 512KB rotation<br>• log line confirmed in headless run: 'Logger started (build 4.3-stable, headless=headless)'</td>
@@ -70,7 +70,7 @@ code{background:#172433;padding:1px 5px;border-radius:4px;color:#9ed6ad}
 <td style="background:#9ed6ad"><b>PASS</b></td>
 <td style="font-size:.85em">• SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()</td>
 <td style="font-size:.85em"></td>
-<td>e783b63</td></tr><tr>
+<td>afcbb9c</td></tr><tr>
 <td><b>P03</b></td><td>P03-M5</td><td>Audio buses + spatial audio</td>
 <td style="background:#f28b83"><b>BLOCKED_EXTERNAL</b></td>
 <td style="font-size:.85em">• ALSA absent; Godot falls back to dummy driver. Audio cues specified in code but cannot be listened to (UNVERIFIED per V10 §7).</td>
@@ -80,7 +80,7 @@ code{background:#172433;padding:1px 5px;border-radius:4px;color:#9ed6ad}
 <td style="background:#9ed6ad"><b>PASS</b></td>
 <td style="font-size:.85em">• TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch</td>
 <td style="font-size:.85em"></td>
-<td>e783b63</td></tr><tr>
+<td>afcbb9c</td></tr><tr>
 <td><b>P03</b></td><td>P03-M7</td><td>Automated regression tests</td>
 <td style="background:#9ed6ad"><b>PASS</b></td>
 <td style="font-size:.85em">• tests/RegressionTests.gd: 9 tests, all PASS, exit 0, zero errors<br>• download/evidence/regression.xml (JUnit) + regression_transcript.txt<br>• Covers: Save blank/migrate/integrity, Mission validator OK+reject, Mission state machine, Heat distinct deltas, OpenLine trust gating, Ledger debt token</td>
@@ -92,10 +92,10 @@ code{background:#172433;padding:1px 5px;border-radius:4px;color:#9ed6ad}
 <td style="font-size:.85em">Write ART_DIRECTION.md with all 6 district palettes</td>
 <td>—</td></tr><tr>
 <td><b>P05</b></td><td>P05-M1</td><td>Marcus integration (rig + locomotion)</td>
-<td style="background:#e7c17c"><b>IN_PROGRESS</b></td>
-<td style="font-size:.85em">• Player.gd has locomotion + camera + combat state machine; visual body is a capsule placeholder, no rigged mesh</td>
-<td style="font-size:.85em">Acquire rigged human GLB, retarget, replace capsule</td>
-<td>—</td></tr><tr>
+<td style="background:#9ed6ad"><b>PASS</b></td>
+<td style="font-size:.85em">• scripts/blender/build_marcus.py EXPORT_OK (self-authored, CC0/project-owned)<br>• marcus.glb: 1 skin, 21 rigged bones, 2 animations (idle, walk), 23 nodes — glTF-verified<br>• Player.tscn instances MarcusRig; Player.gd drives idle/walk by horizontal speed<br>• Ashfield screenshot auto_07-10: 3D scene renders with character (cov≈1.0)</td>
+<td style="font-size:.85em">Author combat animation clips; civilian/enemy NPC foundations</td>
+<td>this-batch</td></tr><tr>
 <td><b>P06</b></td><td>P06-M1</td><td>Cinder City world foundation</td>
 <td style="background:#6b7785"><b>NOT_STARTED</b></td>
 <td style="font-size:.85em">—</td>
@@ -150,7 +150,7 @@ code{background:#172433;padding:1px 5px;border-radius:4px;color:#9ed6ad}
 <td style="background:#9ed6ad"><b>PASS</b></td>
 <td style="font-size:.85em">• data/missions/M01.json (7 objectives, branch, validator OK); 6 interactables wired in Ashfield.gd; debt-token consequence on complete</td>
 <td style="font-size:.85em"></td>
-<td>e783b63</td></tr><tr>
+<td>afcbb9c</td></tr><tr>
 <td><b>P11</b></td><td>P11-M02</td><td>M02 The Collection Route</td>
 <td style="background:#6b7785"><b>NOT_STARTED</b></td>
 <td style="font-size:.85em">—</td>

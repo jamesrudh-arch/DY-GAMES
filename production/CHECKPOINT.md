@@ -1,9 +1,9 @@
 # Production Checkpoint — LEVERAGE: CINDER CITY
-**Saved:** 2026-12-10 02:38 UTC
+**Saved:** 2026-12-10 02:43 UTC
 
 ## Git state (preserved, not reset)
 - Branch: `main`
-- HEAD: `e783b63905b926a13a641f0938558d4bb927388d` (`e783b63`)
+- HEAD: `afcbb9c13e2b1a119895d3c1f07ca42a75d8c4f8` (`afcbb9c`)
 - Working tree: clean at checkpoint, then this turn's edits applied (ScreenshotGrabber fix + roadmap files)
 - Prior verified commit: `e783b63` "LEVERAGE: CINDER CITY — V10 vertical slice"
 

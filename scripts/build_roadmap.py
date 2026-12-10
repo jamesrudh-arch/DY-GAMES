@@ -87,9 +87,12 @@ M = {
    "status":"IN_PROGRESS","next":"Write ART_DIRECTION.md with all 6 district palettes"},
  ],
  "P05":[
-  {"id":"P05-M1","name":"Marcus integration (rig + locomotion)","status":"IN_PROGRESS",
-   "evidence":["Player.gd has locomotion + camera + combat state machine; visual body is a capsule placeholder, no rigged mesh"],
-   "next":"Acquire rigged human GLB, retarget, replace capsule"},
+  {"id":"P05-M1","name":"Marcus integration (rig + locomotion)","status":"PASS",
+   "evidence":["scripts/blender/build_marcus.py EXPORT_OK (self-authored, CC0/project-owned)",
+               "marcus.glb: 1 skin, 21 rigged bones, 2 animations (idle, walk), 23 nodes — glTF-verified",
+               "Player.tscn instances MarcusRig; Player.gd drives idle/walk by horizontal speed",
+               "Ashfield screenshot auto_07-10: 3D scene renders with character (cov≈1.0)"],
+   "commit":"this-batch","next":"Author combat animation clips; civilian/enemy NPC foundations"},
  ],
  "P06":[
   {"id":"P06-M1","name":"Cinder City world foundation","status":"NOT_STARTED",

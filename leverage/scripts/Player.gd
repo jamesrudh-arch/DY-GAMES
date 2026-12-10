@@ -34,8 +34,19 @@ var max_stamina: float = 100.0
 
 @onready var cam_pivot: Node3D = $CameraPivot
 @onready var cam: Camera3D = $CameraPivot/Camera3D
-@onready var model: MeshInstance3D = $BodyMesh
+@onready var rig: Node3D = $MarcusRig
+@onready var anim: AnimationPlayer = _find_anim_player()
 @onready var interact_ray: RayCast3D = $InteractRay
+
+var _current_anim: String = ""
+
+func _find_anim_player() -> AnimationPlayer:
+	# The imported Marcus GLB nests an AnimationPlayer under the Armature root.
+	for c in rig.get_children():
+		if c is AnimationPlayer: return c
+		for cc in c.get_children():
+			if cc is AnimationPlayer: return cc
+	return null
 
 var _cam_yaw: float = 0.0
 var _cam_pitch: float = -0.35
@@ -59,6 +70,20 @@ func _physics_process(delta: float) -> void:
 	if velocity.length() > 0.6:
 		var target_yaw := atan2(-velocity.x, -velocity.z)
 		rotation.y = lerp_angle(rotation.y, target_yaw, ROT_SPEED * delta)
+	_update_animation()
+
+func _update_animation() -> void:
+	if anim == null: return
+	# horizontal speed determines idle vs walk
+	var hspeed := Vector2(velocity.x, velocity.z).length()
+	var want := "walk" if hspeed > 0.8 else "idle"
+	# combat states override locomotion
+	if cstate == CState.HITSTUN: want = "idle"
+	if cstate == CState.ACTIVE or cstate == CState.STARTUP: want = "idle"
+	if _current_anim == want: return
+	_current_anim = want
+	if anim.has_animation(want):
+		anim.play(want)
 
 func _apply_gravity(delta: float) -> void:
 	if not is_on_floor():
