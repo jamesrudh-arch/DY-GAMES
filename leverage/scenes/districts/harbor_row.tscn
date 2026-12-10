@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3 uid="uid://distharbor_row"]
+
+[ext_resource type="Script" path="res://scripts/DistrictController.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/UIOverlay.tscn" id="2"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.04, 0.05, 0.07, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.12, 0.13, 0.16, 1)
+ambient_light_energy = 0.6
+
+[node name="HarborRow" type="Node3D"]
+script = ExtResource("1")
+district_id = "HARBOR_ROW"
+district_glb = "res://assets/glb/harbor_row_district.glb"
+player_spawn_pos = Vector3(0, 0.1, 10)
+vehicle_spawn_pos = Vector3(-5, 0.5, 0)
+mission_interactables = {
+	"M09": [{"name":"m09_arrive_bus","pos":Vector3(-30, 0.1, 5),"obj":"obj_arrive_bus","kind":"reach_trigger","prompt":"Arrive at Harbor Row bus depot","msg":"You step off the bus. Salt air. The docks stretch east."}, {"name":"m09_meet_salim","pos":Vector3(-20, 0.1, -12),"obj":"obj_meet_salim","kind":"interact","prompt":"Meet Salim at the dock office","msg":"Salim: 'Three containers gone in two weeks. Find out who.'"}, {"name":"m09_walk_docks","pos":Vector3(10, 0.1, -18),"obj":"obj_walk_docks_night","kind":"reach_trigger","prompt":"Walk the docks at night","msg":"The container yard. Puddles reflect the security light."}],
+	"M10": [{"name":"m10_container_yard","pos":Vector3(10, 0.1, -20),"obj":"obj_container_yard","kind":"reach_trigger","prompt":"Enter the container yard","msg":"Yuki's territory. Stack after stack of steel boxes."}, {"name":"m10_pier7","pos":Vector3(10, 0.1, -22),"obj":"obj_pier7_warehouse","kind":"interact","prompt":"Investigate pier 7 warehouse","msg":"Inside: shifted manifests. Yuki Tanaka's signature."}],
+	"M11": [{"name":"m11_brandts_bar","pos":Vector3(25, 0.1, -12),"obj":"obj_brandts_bar","kind":"reach_trigger","prompt":"Go to Brandt's Tab (dockside bar)","msg":"The bar is half-empty. Brandt is counting the till."}, {"name":"m11_brandt_talk","pos":Vector3(25, 0.1, -13),"obj":"obj_brandt_talk","kind":"dialogue","prompt":"Talk to Brandt","msg":"Brandt: 'Yuki ships through pier 9. Cold storage. Don't get caught.'"}],
+	"M12": [{"name":"m12_pier9","pos":Vector3(35, 0.1, -20),"obj":"obj_pier9","kind":"reach_trigger","prompt":"Approach pier 9 cold storage","msg":"The refrigerated warehouse. Hum of compressors."}, {"name":"m12_inside","pos":Vector3(35, 0.1, -22),"obj":"obj_cold_storage_inside","kind":"interact","prompt":"Enter the cold storage","msg":"Bodies hang on hooks. Not all of them are fish."}],
+	"M13": [{"name":"m13_switch_safehouse","pos":Vector3(-35, 0.1, 8),"obj":"obj_switch_safehouse","kind":"reach_trigger","prompt":"Go to Switch's safehouse","msg":"Switch opens the door. 'You're the one Salim sent.'"}, {"name":"m13_switch_talk","pos":Vector3(-35, 0.1, 10),"obj":"obj_switch_talk","kind":"dialogue","prompt":"Talk to Switch","msg":"Switch: 'Yuki has a second stash. I'll mark it. Don't ask how I know.'"}],
+	"M14": [{"name":"m14_admin","pos":Vector3(15, 0.1, 12),"obj":"obj_admin_building","kind":"reach_trigger","prompt":"Enter the admin building","msg":"The Captain's office. Brass and old wood."}, {"name":"m14_captain_books","pos":Vector3(15, 0.1, 14),"obj":"obj_captain_books","kind":"interact","prompt":"Examine the Captain's books","msg":"The manifests are doctored. The Captain is in deep."}],
+	"M15": [{"name":"m15_yuki_office","pos":Vector3(10, 0.1, -18),"obj":"obj_yuki_office","kind":"reach_trigger","prompt":"Go to Yuki's office (container yard)","msg":"Yuki's office: a converted container. She's expecting you."}, {"name":"m15_confront_yuki","pos":Vector3(10, 0.1, -19),"obj":"obj_confront_yuki","kind":"dialogue","prompt":"Confront Yuki","msg":"Yuki: 'You think Salim is clean? Ask him about the fourth container.'"}],
+	"M16": [{"name":"m16_captain_ship","pos":Vector3(50, 0.1, 0),"obj":"obj_captain_ship","kind":"reach_trigger","prompt":"Board the Captain's ship at anchor","msg":"The gangplank. The Captain is waiting on deck."}, {"name":"m16_boss_fight","pos":Vector3(55, 0.1, 0),"obj":"obj_boss_hayes","kind":"combat","prompt":"Boss fight: Captain Hayes (chain weapon, 3 phases)","msg":"Hayes swings the chain. Phase 1: Brawler. Phase 2: chain sweeps. Phase 3: Cornered Fury."}]
+}
+mission_titles = {
+	"M09": "Salt and Steel",
+	"M10": "The Long Shore",
+	"M11": "Brandt's Tab",
+	"M12": "Cold Storage",
+	"M13": "Switch's Marks",
+	"M14": "The Captain's Books",
+	"M15": "Salt in the Wound",
+	"M16": "Harbor Master"
+}
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, 0, 20, 0)
+light_energy = 0.8
+
+[node name="PlayerSpawn" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 10)
+
+[node name="UIOverlay" parent="." instance=ExtResource("2")]

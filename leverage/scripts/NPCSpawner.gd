@@ -42,6 +42,65 @@ func setup(district: String) -> void:
 	_spawn_enemies()
 	Events.heat_changed.connect(_on_heat_changed)
 
+func setup_for_district(district: String, wps: PackedVector3Array, enemies: Array) -> void:
+	_district = district
+	# use provided waypoints + enemy spawns (generic path for non-Ashfield districts)
+	if wps.is_empty():
+		wps = _default_waypoints_for(district)
+	if enemies.is_empty():
+		enemies = _default_enemies_for(district)
+	_spawn_civilians_at(wps)
+	_spawn_enemies_from(enemies)
+	Events.heat_changed.connect(_on_heat_changed)
+
+func _default_waypoints_for(district: String) -> PackedVector3Array:
+	# generic street-level waypoints for any district
+	return PackedVector3Array([
+		Vector3(-20, 0.1, 0), Vector3(0, 0.1, 0), Vector3(20, 0.1, 0),
+		Vector3(0, 0.1, 20), Vector3(0, 0.1, -20), Vector3(-15, 0.1, 15),
+		Vector3(15, 0.1, -15), Vector3(15, 0.1, 15),
+	])
+
+func _default_enemies_for(district: String) -> Array:
+	# 2-3 generic enemies near the district's mission hotspot
+	return [
+		{"pos": Vector3(15, 0.1, -15), "mesh": "Rogue_Hooded", "hp": 60.0, "dmg": 10.0},
+		{"pos": Vector3(-15, 0.1, 15), "mesh": "Barbarian", "hp": 70.0, "dmg": 12.0},
+	]
+
+func _spawn_civilians_at(wps: PackedVector3Array) -> void:
+	var n := 5
+	for i in range(n):
+		var npc: CharacterBody3D = NPC_SCENE.instantiate()
+		npc.profile = 0   # CIVILIAN
+		npc.max_health = 30.0
+		npc.move_speed = 1.2
+		npc.flee_speed = 4.0
+		npc.npc_mesh_path = KAYKIT_GLBS.values()[i % KAYKIT_GLBS.size()]
+		var subset := PackedVector3Array()
+		for j in range(4):
+			subset.append(wps[(i * 2 + j) % wps.size()])
+		npc.waypoints = subset
+		npc.global_position = wps[i % wps.size()]
+		get_parent().add_child(npc)
+		_civilians.append(npc)
+
+func _spawn_enemies_from(enemies: Array) -> void:
+	for spec in enemies:
+		var npc: CharacterBody3D = NPC_SCENE.instantiate()
+		npc.profile = 1   # ENEMY
+		npc.max_health = spec.get("hp", 60.0)
+		npc.attack_damage = spec.get("dmg", 10.0)
+		npc.move_speed = 1.4
+		npc.chase_speed = 3.0
+		npc.sight_range = 14.0
+		npc.npc_mesh_path = KAYKIT_GLBS.get(spec.get("mesh", "Rogue"), KAYKIT_GLBS["Rogue"])
+		var wps := PackedVector3Array([spec["pos"], spec["pos"] + Vector3(3, 0, 3)])
+		npc.waypoints = wps
+		npc.global_position = spec["pos"]
+		get_parent().add_child(npc)
+		_enemies.append(npc)
+
 func _spawn_civilians() -> void:
 	var n := 6
 	for i in range(n):
