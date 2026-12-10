@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-10 03:14 UTC",
+  "generated": "2026-12-10 03:15 UTC",
   "branch": "main",
-  "head_commit": "33abd1d3f63f9cb89e5ea896a3a26986f6f73097",
-  "head_short": "33abd1d",
+  "head_commit": "aa2063889fe8c37b57fb165244fb672822525702",
+  "head_short": "aa20638",
   "governing_directives": [
     "V10",
     "V10.1",
@@ -42,9 +42,9 @@
   },
   "master_build_document": "production/master/MASTER_BUILD_DOCUMENT.html",
   "status_counts": {
-    "PASS": 18,
+    "PASS": 20,
     "IN_PROGRESS": 6,
-    "NOT_STARTED": 17,
+    "NOT_STARTED": 15,
     "BLOCKED_EXTERNAL": 6,
     "UNVERIFIED": 0,
     "FAILED": 0,
@@ -57,11 +57,11 @@
         "name": "Repository baseline + canon reconciliation",
         "status": "PASS",
         "evidence": [
-          "git main @ 33abd1d, working tree (this batch: Ashfield/Logger/RegressionTests fixes)",
+          "git main @ aa20638, working tree (this batch: Ashfield/Logger/RegressionTests fixes)",
           "Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed",
           "production/CHECKPOINT.md"
         ],
-        "commit": "33abd1d",
+        "commit": "aa20638",
         "phase": "P00"
       },
       {
@@ -73,7 +73,7 @@
           "10 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json",
           "download/acceptance/REQUIREMENT_LEDGER.csv"
         ],
-        "commit": "33abd1d",
+        "commit": "aa20638",
         "phase": "P00"
       },
       {
@@ -87,7 +87,7 @@
           "CORRECTION: previous '4.7/5.2.5 do not exist' was wrong; both shipped in 2026",
           "Source: github.com/godotengine/godot/releases/tag/4.7.2-stable, blender.org/releases/5-2"
         ],
-        "commit": "33abd1d",
+        "commit": "aa20638",
         "phase": "P00"
       }
     ],
@@ -173,7 +173,7 @@
         "evidence": [
           "SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()"
         ],
-        "commit": "33abd1d",
+        "commit": "aa20638",
         "phase": "P03"
       },
       {
@@ -193,7 +193,7 @@
         "evidence": [
           "TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch"
         ],
-        "commit": "33abd1d",
+        "commit": "aa20638",
         "phase": "P03"
       },
       {
@@ -233,7 +233,7 @@
           "Player.tscn instances MarcusRig; Player.gd drives idle/walk by horizontal speed",
           "Ashfield screenshot auto_07-10 under 4.7.2: cov\u22480.56-1.0 (scene renders)"
         ],
-        "commit": "33abd1d",
+        "commit": "aa20638",
         "phase": "P05"
       },
       {
@@ -426,13 +426,33 @@
       {
         "id": "P11-M07",
         "name": "M07 A Debt of Blood",
-        "status": "NOT_STARTED",
+        "status": "PASS",
+        "evidence": [
+          "data/missions/M07.json authored (8 objectives incl. parallel route Frame/Spare)",
+          "Branch m07_diego_fate; PERMANENT morality branch (first in campaign)",
+          "Tags: permanent, morality_branch, story_flag:m07_framed_diego",
+          "Frame route feeds Burn It Down ending; Spare route feeds Clean Hands; m07_framed_diego flag read by M08 + M14 + M48 ending selector",
+          "Regression tests mission_validator_m07_ok + mission_m07_state_machine (both routes verified) PASS"
+        ],
+        "commit": "this-batch",
+        "next": "P11-M08",
         "phase": "P11"
       },
       {
         "id": "P11-M08",
         "name": "M08 The First Ledger (boss)",
-        "status": "NOT_STARTED",
+        "status": "PASS",
+        "evidence": [
+          "data/missions/M08.json authored (10 objectives, branch m08_knuckles_fate, 3-phase boss fight)",
+          "Phase 1 Brawler \u2192 Phase 2 Weapon (chain) \u2192 Phase 3 forced Cornered Fury finish",
+          "Tags: boss_brawler, cornered_fury_forced, district_complete:ashfield, unlock_district:harbor_row, transition_act_2",
+          "Diego distraction (conditional on M07 spare) is optional obj_diego_distraction",
+          "Branch: kill (Heat+5, Exposure+1, leverage token) vs spare (mercy token; may resurface Act 3)",
+          "Ashfield district COMPLETE; campaign transitions to Harbor Row (M09)",
+          "Regression tests mission_validator_m08_ok + mission_m08_state_machine PASS (23/23 total)"
+        ],
+        "commit": "this-batch",
+        "next": "P11-M09 (M09-M16 Harbor Row)",
         "phase": "P11"
       },
       {

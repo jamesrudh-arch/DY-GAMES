@@ -1,0 +1,38 @@
+{
+  "id": "M08",
+  "title": "The First Ledger",
+  "district": "ASHFIELD",
+  "act": 1,
+  "canon_purpose": "Boss fight: Knuckles Dunne. Marcus returns to the tannery with everything he has — Theo's ledger, the collection route intel, and (if M07 spare was chosen) Diego's distraction. Knuckles has been waiting. The fight has three phases: brawl phase (Knuckles uses Brawler), weapon phase (Knuckles picks up a chain), and cornered phase (Knuckles triggers Marcus's Cornered Fury — the only fight in the game where Cornered Fury is forced). After the fight, Marcus takes Knuckles's own ledger — the first complete district ledger. Ashfield is unlocked past; the campaign transitions to Harbor Row (M09).",
+  "characters": ["Marcus", "Knuckles Dunne", "Diego (if M07 spare)", "Mags (aftermath call)"],
+  "location": "Tannery main floor (arena)",
+  "min_duration_min": 16,
+  "objectives": [
+    { "id": "obj_enter_arena", "text": "Enter the tannery main floor (arena locked behind you)", "requires": [], "kind": "reach_trigger" },
+    { "id": "obj_knuckles_taunt", "text": "Hear Knuckles's taunt — 'You counted. Now pay.'", "requires": ["obj_enter_arena"], "kind": "dialogue" },
+    { "id": "obj_diego_distraction", "text": "[If M07 spare] Diego creates a distraction (Knuckles -1 phase)", "requires": ["obj_knuckles_taunt"], "kind": "interact" },
+    { "id": "obj_phase_1_brawl", "text": "Phase 1: Knuckles Brawler — deplete 30% of his health", "requires": ["obj_knuckles_taunt"], "kind": "combat" },
+    { "id": "obj_phase_2_chain", "text": "Phase 2: Knuckles picks up a chain (Weapon Fighting) — deplete to 60%", "requires": ["obj_phase_1_brawl"], "kind": "combat" },
+    { "id": "obj_phase_3_cornered", "text": "Phase 3: Knuckles triggers your Cornered Fury (forced) — finish him", "requires": ["obj_phase_2_chain"], "kind": "combat" },
+    { "id": "obj_take_knuckles_ledger", "text": "Take Knuckles's ledger (THE FIRST LEDGER — district complete token)", "requires": ["obj_phase_3_cornered"], "kind": "interact" },
+    { "id": "obj_decide_knuckles_fate", "text": "DECIDE: kill Knuckles (Heat +5, Exposure +1) or spare (Knuckles disappears; mercy token)", "requires": ["obj_take_knuckles_ledger"], "kind": "dialogue" },
+    { "id": "obj_mags_call", "text": "Mags calls — she's heard; the Ashfield backchannels are open", "requires": ["obj_decide_knuckles_fate"], "kind": "dialogue" },
+    { "id": "obj_leave_ashfield", "text": "Leave Ashfield for Harbor Row (campaign transition)", "requires": ["obj_mags_call"], "kind": "reach_trigger" }
+  ],
+  "required_objectives": [
+    "obj_enter_arena","obj_knuckles_taunt","obj_phase_1_brawl","obj_phase_2_chain",
+    "obj_phase_3_cornered","obj_take_knuckles_ledger","obj_decide_knuckles_fate",
+    "obj_mags_call","obj_leave_ashfield"
+  ],
+  "branch": {
+    "key": "m08_knuckles_fate",
+    "prompt": "Kill Knuckles (he's earned it; Heat +5, Exposure +1, leverage token) or spare him (he disappears; mercy token; he may resurface)?",
+    "options": {
+      "kill":   "Kill Knuckles. Ashfield Heat +5. Exposure tier +1. Leverage token gained. Knuckles will not return.",
+      "spare":  "Spare Knuckles. He disappears. Mercy token gained. He may resurface in Act 3 (Foundry)."
+    }
+  },
+  "persistent_consequence": "Boss Knuckles Dunne defeated — first district boss clear. The First Ledger becomes a permanent Ledger entry. Ashfield district is 'unlocked past' (fast-travel point). The M07/M08 branch combo feeds the M48 ending selector: 'kill Knuckles + frame Diego' opens Burn It Down; 'spare + spare' opens Clean Hands; etc. Campaign transitions to Harbor Row (M09).",
+  "gameplay_tags": ["boss_brawler", "cornered_fury_forced", "branch:m08_knuckles_fate", "district_complete:ashfield", "unlock_district:harbor_row", "transition_act_2"],
+  "asset_requirements": "Tannery main floor arena (larger than M06/M07, with environmental hazards — hooks, chains, tables); Knuckles boss NPC (3-phase AI: Brawler → Weapon → cornered); chain weapon prop; ledger pickup prop; branch UI modal; campaign-transition cutscene (Mags call + district-unlocked notification)."
+}

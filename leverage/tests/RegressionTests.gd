@@ -39,6 +39,8 @@ func _ready() -> void:
         _run("mission_validator_m04_ok", _test_mission_validator_m04_ok)
         _run("mission_validator_m05_ok", _test_mission_validator_m05_ok)
         _run("mission_validator_m06_ok", _test_mission_validator_m06_ok)
+        _run("mission_validator_m07_ok", _test_mission_validator_m07_ok)
+        _run("mission_validator_m08_ok", _test_mission_validator_m08_ok)
         _run("mission_validator_rejects_no_entry", _test_mission_validator_rejects)
         _run("mission_state_machine_complete", _test_mission_state_machine)
         _run("mission_m02_state_machine", _test_m02_state_machine)
@@ -46,6 +48,8 @@ func _ready() -> void:
         _run("mission_m04_state_machine", _test_m04_state_machine)
         _run("mission_m05_state_machine", _test_m05_state_machine)
         _run("mission_m06_state_machine", _test_m06_state_machine)
+        _run("mission_m07_state_machine", _test_m07_state_machine)
+        _run("mission_m08_state_machine", _test_m08_state_machine)
         _run("heat_incident_distinct_deltas", _test_heat_distinct)
         _run("openline_trust_gating", _test_openline_trust)
         _run("ledger_debt_token", _test_ledger_token)
@@ -170,6 +174,31 @@ func _test_mission_validator_m06_ok() -> void:
         # M06 unlocks Kickboxing — verify the tag
         _assert(dd["gameplay_tags"].has("unlock_discipline:kickboxing"), "M06 should tag unlock_discipline:kickboxing")
 
+func _test_mission_validator_m07_ok() -> void:
+        var f := FileAccess.open("res://data/missions/M07.json", FileAccess.READ)
+        var d: Variant = JSON.parse_string(f.get_as_text())
+        f.close()
+        _assert(d != null, "M07.json could not be parsed")
+        _assert(MissionService.validate(d) == OK, "M07 should validate OK")
+        var dd: Dictionary = d
+        _assert(dd["branch"]["key"] == "m07_diego_fate", "M07 branch key mismatch")
+        # M07 is the campaign's first permanent morality branch
+        _assert(dd["gameplay_tags"].has("permanent"), "M07 should tag permanent")
+        _assert(dd["gameplay_tags"].has("morality_branch"), "M07 should tag morality_branch")
+
+func _test_mission_validator_m08_ok() -> void:
+        var f := FileAccess.open("res://data/missions/M08.json", FileAccess.READ)
+        var d: Variant = JSON.parse_string(f.get_as_text())
+        f.close()
+        _assert(d != null, "M08.json could not be parsed")
+        _assert(MissionService.validate(d) == OK, "M08 should validate OK")
+        var dd: Dictionary = d
+        _assert(dd["branch"]["key"] == "m08_knuckles_fate", "M08 branch key mismatch")
+        # M08 is a district-complete boss — verify the tag
+        _assert(dd["gameplay_tags"].has("district_complete:ashfield"), "M08 should tag district_complete:ashfield")
+        _assert(dd["gameplay_tags"].has("boss_brawler"), "M08 should tag boss_brawler")
+        _assert(dd["gameplay_tags"].has("cornered_fury_forced"), "M08 should tag cornered_fury_forced")
+
 func _test_mission_validator_rejects() -> void:
         var bad := {
                 "id":"BAD","title":"Bad",
@@ -251,6 +280,39 @@ func _test_m06_state_machine() -> void:
                 MissionService.complete_objective(o)
                 _assert(MissionService.completed_objectives("M06").has(o), "M06 objective not recorded: " + o)
         _assert(MissionService.is_mission_complete("M06"), "M06 should be complete after all required objectives")
+
+func _test_m07_state_machine() -> void:
+        # M07 is the campaign's first permanent morality branch — verify both routes
+        _assert(MissionService.start("M07") == true, "start M07 failed")
+        _assert(MissionService.active_id() == "M07", "active not M07")
+        var common := ["obj_get_knuckles_message","obj_return_tannery","obj_find_diego",
+                       "obj_hear_knuckles_offer","obj_decide_diego_fate"]
+        for o in common:
+                MissionService.complete_objective(o)
+                _assert(MissionService.completed_objectives("M07").has(o), "M07 objective not recorded: " + o)
+        # Frame route
+        MissionService.complete_objective("obj_route_frame")
+        _assert(MissionService.is_mission_complete("M07"), "M07 should be complete via frame route")
+        # Restart and take spare route
+        MissionService.start("M07")
+        for o in common:
+                MissionService.complete_objective(o)
+        MissionService.complete_objective("obj_route_spare")
+        MissionService.complete_objective("obj_route_spare_aftermath")
+        _assert(MissionService.is_mission_complete("M07"), "M07 should be complete via spare route")
+
+func _test_m08_state_machine() -> void:
+        # M08 is the boss fight — 3 phases + Diego distraction (conditional) + branch
+        _assert(MissionService.start("M08") == true, "start M08 failed")
+        _assert(MissionService.active_id() == "M08", "active not M08")
+        var order := ["obj_enter_arena","obj_knuckles_taunt",
+                      "obj_phase_1_brawl","obj_phase_2_chain","obj_phase_3_cornered",
+                      "obj_take_knuckles_ledger","obj_decide_knuckles_fate",
+                      "obj_mags_call","obj_leave_ashfield"]
+        for o in order:
+                MissionService.complete_objective(o)
+                _assert(MissionService.completed_objectives("M08").has(o), "M08 objective not recorded: " + o)
+        _assert(MissionService.is_mission_complete("M08"), "M08 should be complete after all required objectives")
 
 # ---- HeatService ----
 func _test_heat_distinct() -> void:

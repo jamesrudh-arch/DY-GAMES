@@ -17,11 +17,11 @@ h2{font-size:16px;color:#58a6ff;margin:24px 0 8px;border-bottom:1px solid #30363
 a{color:#58a6ff}
 </style></head><body>
 <h1>LEVERAGE: CINDER CITY — Master Roadmap Status</h1>
-<div class="sub">Generated 2026-12-10 03:12 UTC · Branch <code>main</code> · HEAD <code>7b1bbf7</code></div>
+<div class="sub">Generated 2026-12-10 03:15 UTC · Branch <code>main</code> · HEAD <code>aa20638</code></div>
 <div class="counts">
-<div><b>16</b>PASS</div>
+<div><b>20</b>PASS</div>
 <div><b>6</b>IN_PROGRESS</div>
-<div><b>19</b>NOT_STARTED</div>
+<div><b>15</b>NOT_STARTED</div>
 <div><b>6</b>BLOCKED_EXTERNAL</div>
 <div><b>0</b>UNVERIFIED</div>
 <div><b>0</b>FAILED</div>
@@ -46,15 +46,15 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 
 <h2>Phase P00</h2>
 <div class="card"><span class="id">P00-M1</span><span class="title">Repository baseline + canon reconciliation</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 7b1bbf7</span>
+ <span class="sub">commit aa20638</span>
 <ul class="ev">
-<li>git main @ 7b1bbf7, working tree (this batch: Ashfield/Logger/RegressionTests fixes)</li>
+<li>git main @ aa20638, working tree (this batch: Ashfield/Logger/RegressionTests fixes)</li>
 <li>Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed</li>
 <li>production/CHECKPOINT.md</li>
 </ul>
 </div>
 <div class="card"><span class="id">P00-M2</span><span class="title">Existing implementation inventory</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 7b1bbf7</span>
+ <span class="sub">commit aa20638</span>
 <ul class="ev">
 <li>leverage/ Godot project (project.godot parses 0 errors under 4.7.2)</li>
 <li>10 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json</li>
@@ -62,7 +62,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 </div>
 <div class="card"><span class="id">P00-M3</span><span class="title">Tool + environment capability report</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 7b1bbf7</span>
+ <span class="sub">commit aa20638</span>
 <ul class="ev">
 <li>Godot 4.7.2 stable portable (released 2026-08-18) — VERIFIED downloaded + project opens clean</li>
 <li>Blender 5.2.0 LTS portable (released 2026-07-14) — VERIFIED downloaded + scripts run clean</li>
@@ -121,7 +121,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 </div>
 <div class="card"><span class="id">P03-M4</span><span class="title">Save architecture</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 7b1bbf7</span>
+ <span class="sub">commit aa20638</span>
 <ul class="ev">
 <li>SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()</li>
 </ul>
@@ -133,7 +133,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 <div class="next" style="color:#f85149">BLOCKER: No audio device</div>
 </div>
 <div class="card"><span class="id">P03-M6</span><span class="title">Touch input architecture</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 7b1bbf7</span>
+ <span class="sub">commit aa20638</span>
 <ul class="ev">
 <li>TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch</li>
 </ul>
@@ -156,7 +156,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </div>
 <h2>Phase P05</h2>
 <div class="card"><span class="id">P05-M1</span><span class="title">Marcus integration (rig + locomotion)</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 7b1bbf7</span>
+ <span class="sub">commit aa20638</span>
 <ul class="ev">
 <li>scripts/blender/build_marcus.py EXPORT_OK under Blender 5.2 LTS</li>
 <li>marcus.glb: 1 skin, 21 rigged bones, 2 animations (idle, walk), 23 nodes</li>
@@ -257,13 +257,49 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 <div class="next">NEXT: P11-M05</div>
 </div>
-<div class="card"><span class="id">P11-M05</span><span class="title">M05 The Man Who Counts</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
+<div class="card"><span class="id">P11-M05</span><span class="title">M05 The Man Who Counts</span><span class="badge" style="background:#3fb950">PASS</span>
+ <span class="sub">commit this-batch</span>
+<ul class="ev">
+<li>data/missions/M05.json authored (8 objectives, branch m05_pratt_fate)</li>
+<li>Introduces NPC: Pratt (Knuckles&#x27;s collector); story thread: theo_shipment opened (feeds M38 betrayal)</li>
+<li>Regression tests mission_validator_m05_ok + mission_m05_state_machine PASS (19/19 total)</li>
+</ul>
+<div class="next">NEXT: P11-M06</div>
 </div>
-<div class="card"><span class="id">P11-M06</span><span class="title">M06 Knuckles&#x27; Arithmetic</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
+<div class="card"><span class="id">P11-M06</span><span class="title">M06 Knuckles&#x27; Arithmetic</span><span class="badge" style="background:#3fb950">PASS</span>
+ <span class="sub">commit this-batch</span>
+<ul class="ev">
+<li>data/missions/M06.json authored (10 objectives, branch=null — linear combat tutorial)</li>
+<li>First physical appearance of boss Knuckles Dunne; Kickboxing discipline unlock</li>
+<li>Combat tutorial: 2 ambush waves + 20s Knuckles survival phase + Knuckles-respects-Marcus ending</li>
+<li>Story flag m06_knuckles_respect gates M08 dialogue option</li>
+<li>Regression tests mission_validator_m06_ok (verifies branch=null accepted) + mission_m06_state_machine PASS</li>
+</ul>
+<div class="next">NEXT: P11-M07</div>
 </div>
-<div class="card"><span class="id">P11-M07</span><span class="title">M07 A Debt of Blood</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
+<div class="card"><span class="id">P11-M07</span><span class="title">M07 A Debt of Blood</span><span class="badge" style="background:#3fb950">PASS</span>
+ <span class="sub">commit this-batch</span>
+<ul class="ev">
+<li>data/missions/M07.json authored (8 objectives incl. parallel route Frame/Spare)</li>
+<li>Branch m07_diego_fate; PERMANENT morality branch (first in campaign)</li>
+<li>Tags: permanent, morality_branch, story_flag:m07_framed_diego</li>
+<li>Frame route feeds Burn It Down ending; Spare route feeds Clean Hands; m07_framed_diego flag read by M08 + M14 + M48 ending selector</li>
+<li>Regression tests mission_validator_m07_ok + mission_m07_state_machine (both routes verified) PASS</li>
+</ul>
+<div class="next">NEXT: P11-M08</div>
 </div>
-<div class="card"><span class="id">P11-M08</span><span class="title">M08 The First Ledger (boss)</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
+<div class="card"><span class="id">P11-M08</span><span class="title">M08 The First Ledger (boss)</span><span class="badge" style="background:#3fb950">PASS</span>
+ <span class="sub">commit this-batch</span>
+<ul class="ev">
+<li>data/missions/M08.json authored (10 objectives, branch m08_knuckles_fate, 3-phase boss fight)</li>
+<li>Phase 1 Brawler → Phase 2 Weapon (chain) → Phase 3 forced Cornered Fury finish</li>
+<li>Tags: boss_brawler, cornered_fury_forced, district_complete:ashfield, unlock_district:harbor_row, transition_act_2</li>
+<li>Diego distraction (conditional on M07 spare) is optional obj_diego_distraction</li>
+<li>Branch: kill (Heat+5, Exposure+1, leverage token) vs spare (mercy token; may resurface Act 3)</li>
+<li>Ashfield district COMPLETE; campaign transitions to Harbor Row (M09)</li>
+<li>Regression tests mission_validator_m08_ok + mission_m08_state_machine PASS (23/23 total)</li>
+</ul>
+<div class="next">NEXT: P11-M09 (M09-M16 Harbor Row)</div>
 </div>
 <div class="card"><span class="id">P11-M09</span><span class="title">M09-M16 Harbor Row</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
 </div>

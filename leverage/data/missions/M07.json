@@ -1,0 +1,35 @@
+{
+  "id": "M07",
+  "title": "A Debt of Blood",
+  "district": "ASHFIELD",
+  "act": 1,
+  "canon_purpose": "Knuckles has a snitch captured — a kid named Diego who told Marcus about the tannery. Knuckles sends Marcus an Open Line message: 'Come to the tannery. We discuss the price of talking.' Marcus must choose: frame Diego to save himself (Knuckles lets him walk; Diego dies; permanent evil alignment), or spare Diego and fight out (Knuckles attacks; Heat spike; Diego survives as recurring contact). This is the campaign's first major morality branch.",
+  "characters": ["Marcus", "Knuckles Dunne", "Diego (snitch)"],
+  "location": "Tannery basement",
+  "min_duration_min": 11,
+  "objectives": [
+    { "id": "obj_get_knuckles_message", "text": "Receive Knuckles's Open Line message", "requires": [], "kind": "dialogue" },
+    { "id": "obj_return_tannery", "text": "Return to the tannery basement", "requires": ["obj_get_knuckles_message"], "kind": "reach_trigger" },
+    { "id": "obj_find_diego", "text": "Find Diego tied to a chair", "requires": ["obj_return_tannery"], "kind": "interact" },
+    { "id": "obj_hear_knuckles_offer", "text": "Hear Knuckles's offer: frame Diego, or fight", "requires": ["obj_find_diego"], "kind": "dialogue" },
+    { "id": "obj_decide_diego_fate", "text": "DECIDE: frame Diego (Knuckles lets you walk) or spare Diego (fight)", "requires": ["obj_hear_knuckles_offer"], "kind": "dialogue" },
+    { "id": "obj_route_frame", "text": "[Frame route] Plant Theo's ledger scrap on Diego; Knuckles lets you walk", "requires": ["obj_decide_diego_fate"], "kind": "interact" },
+    { "id": "obj_route_spare", "text": "[Spare route] Refuse; fight Knuckles's lieutenant (1 mini-boss)", "requires": ["obj_decide_diego_fate"], "kind": "combat" },
+    { "id": "obj_route_spare_aftermath", "text": "[Spare route] Untie Diego; he owes Marcus everything", "requires": ["obj_route_spare"], "kind": "interact" }
+  ],
+  "required_objectives": [
+    "obj_get_knuckles_message","obj_return_tannery","obj_find_diego",
+    "obj_hear_knuckles_offer","obj_decide_diego_fate"
+  ],
+  "branch": {
+    "key": "m07_diego_fate",
+    "prompt": "Frame Diego to save yourself (Knuckles walks you out; Diego dies; permanent evil alignment), or spare Diego and fight (Heat spike; Diego survives as recurring contact)?",
+    "options": {
+      "frame":  "Frame Diego. Knuckles lets you walk. Diego dies. Heat 0. Story flag m07_framed_diego = true. Evil alignment +1. M08 boss fight is harder (no Diego help).",
+      "spare":  "Spare Diego. Fight Knuckles's lieutenant. Heat +4. Diego becomes a recurring contact (unlocks side intel in M09-M16). M08 boss fight is easier (Diego distraction)."
+    }
+  },
+  "persistent_consequence": "PERMANENT. The m07_framed_diego flag is read by M08 (boss fight difficulty), by M14 (Harbor Row branch), and by the M48 ending selector (Iron Hand / Burn It Down paths require framed_diego count = 0). This is the first mission where a 'permanent evil alignment' token can be gained — recorded as a mercy_token (negative) in the Ledger.",
+  "gameplay_tags": ["branch:spare_snitch", "permanent", "morality_branch", "introduce_npc:diego", "story_flag:m07_framed_diego"],
+  "asset_requirements": "Tannery basement (darker than M06, single bulb); Diego NPC (young, scared, tied to chair); Knuckles NPC (returning); mini-boss lieutenant NPC (unique variant); ledger-scraps prop; branch UI modal with permanent-consequence warning."
+}
