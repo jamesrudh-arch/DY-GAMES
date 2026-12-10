@@ -1,0 +1,56 @@
+{
+  "scale": "5-point (1=unacceptable, 5=excellent)",
+  "categories": [
+    {
+      "name": "Silhouette",
+      "description": "Shape reads clearly at distance; distinct from primitives"
+    },
+    {
+      "name": "Topology",
+      "description": "Clean quads, good edge flow for deformation; no n-gons in deformation zones"
+    },
+    {
+      "name": "UV_mapping",
+      "description": "Efficient UV layout; no overlapping; consistent texel density"
+    },
+    {
+      "name": "Materials",
+      "description": "PBR-correct (albedo/normal/roughness/AO); no flat colors on hero assets"
+    },
+    {
+      "name": "Rigging",
+      "description": "Skeleton deforms mesh correctly; vertex weights painted; no artifacts"
+    },
+    {
+      "name": "Animation",
+      "description": "Smooth motion; correct timing; no foot-sliding; proper root motion"
+    },
+    {
+      "name": "Scale",
+      "description": "Real-world metric scale; consistent with character heights (1.8m hero)"
+    },
+    {
+      "name": "Pivots",
+      "description": "Pivots at logical hinge/connection points; consistent orientation"
+    },
+    {
+      "name": "LOD",
+      "description": "3 LOD levels for major meshes; switch at 8m/20m/50m"
+    },
+    {
+      "name": "Collision",
+      "description": "Simplified collision meshes; -colonly suffix; no render geometry used for collision"
+    },
+    {
+      "name": "Optimization",
+      "description": "Triangle count within budget; instanced where repeated; culled when off-screen"
+    },
+    {
+      "name": "Integration",
+      "description": "Imports to Godot with 0 errors; runs at target frame rate; renders correctly"
+    }
+  ],
+  "pass_threshold": "Average \u2265 4.0/5.0 AND no category below 3.0/5.0",
+  "owner_override": "Owner review can override agent self-score (per V10 \u00a712)",
+  "honest_scoring": "Self-scoring must be conservative; optimistic scores are rejected. Evidence required for every score point."
+}
