@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3 uid="uid://sedanpilot01"]
+
+[ext_resource type="PackedScene" path="res://assets/models/sedan_pilot.glb" id="1"]
+[ext_resource type="Script" path="res://scripts/SedanPilotCam.gd" id="2"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.12, 0.13, 0.16, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.2, 0.2, 0.25, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.3
+
+[node name="SedanPilot" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7, 0.4, -0.6, 0, 0.8, 0.6, 0.7, -0.5, 0.4, 5, -5, 8)
+light_energy = 1.5
+light_color = Color(1.0, 0.95, 0.88, 1)
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.5, 0.3, 0.8, 0, 0.9, -0.4, -0.8, -0.4, 0.2, -4, 3, 6)
+light_energy = 0.6
+light_color = Color(0.7, 0.8, 1.0, 1)
+
+[node name="Sedan" parent="." instance=ExtResource("1")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -4, 2)
+script = ExtResource("2")
