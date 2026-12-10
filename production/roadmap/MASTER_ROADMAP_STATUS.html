@@ -17,10 +17,10 @@ h2{font-size:16px;color:#58a6ff;margin:24px 0 8px;border-bottom:1px solid #30363
 a{color:#58a6ff}
 </style></head><body>
 <h1>LEVERAGE: CINDER CITY — Master Roadmap Status</h1>
-<div class="sub">Generated 2026-12-10 03:21 UTC · Branch <code>main</code> · HEAD <code>8ec61d7</code></div>
+<div class="sub">Generated 2026-12-10 03:22 UTC · Branch <code>main</code> · HEAD <code>2a27dea</code></div>
 <div class="counts">
-<div><b>22</b>PASS</div>
-<div><b>7</b>IN_PROGRESS</div>
+<div><b>23</b>PASS</div>
+<div><b>6</b>IN_PROGRESS</div>
 <div><b>13</b>NOT_STARTED</div>
 <div><b>6</b>BLOCKED_EXTERNAL</div>
 <div><b>0</b>UNVERIFIED</div>
@@ -46,15 +46,15 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 
 <h2>Phase P00</h2>
 <div class="card"><span class="id">P00-M1</span><span class="title">Repository baseline + canon reconciliation</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 8ec61d7</span>
+ <span class="sub">commit 2a27dea</span>
 <ul class="ev">
-<li>git main @ 8ec61d7, working tree (this batch: Ashfield/Logger/RegressionTests fixes)</li>
+<li>git main @ 2a27dea, working tree (this batch: Ashfield/Logger/RegressionTests fixes)</li>
 <li>Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed</li>
 <li>production/CHECKPOINT.md</li>
 </ul>
 </div>
 <div class="card"><span class="id">P00-M2</span><span class="title">Existing implementation inventory</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 8ec61d7</span>
+ <span class="sub">commit 2a27dea</span>
 <ul class="ev">
 <li>leverage/ Godot project (project.godot parses 0 errors under 4.7.2)</li>
 <li>10 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json</li>
@@ -62,7 +62,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 </div>
 <div class="card"><span class="id">P00-M3</span><span class="title">Tool + environment capability report</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 8ec61d7</span>
+ <span class="sub">commit 2a27dea</span>
 <ul class="ev">
 <li>Godot 4.7.2 stable portable (released 2026-08-18) — VERIFIED downloaded + project opens clean</li>
 <li>Blender 5.2.0 LTS portable (released 2026-07-14) — VERIFIED downloaded + scripts run clean</li>
@@ -121,7 +121,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 </div>
 <div class="card"><span class="id">P03-M4</span><span class="title">Save architecture</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 8ec61d7</span>
+ <span class="sub">commit 2a27dea</span>
 <ul class="ev">
 <li>SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()</li>
 </ul>
@@ -133,7 +133,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 <div class="next" style="color:#f85149">BLOCKER: No audio device</div>
 </div>
 <div class="card"><span class="id">P03-M6</span><span class="title">Touch input architecture</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 8ec61d7</span>
+ <span class="sub">commit 2a27dea</span>
 <ul class="ev">
 <li>TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch</li>
 </ul>
@@ -156,7 +156,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </div>
 <h2>Phase P05</h2>
 <div class="card"><span class="id">P05-M1</span><span class="title">Marcus integration (rig + locomotion)</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 8ec61d7</span>
+ <span class="sub">commit 2a27dea</span>
 <ul class="ev">
 <li>scripts/blender/build_marcus.py EXPORT_OK under Blender 5.2 LTS</li>
 <li>marcus.glb: 1 skin, 21 rigged bones, 2 animations (idle, walk), 23 nodes</li>
@@ -335,13 +335,24 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 <div class="next">NEXT: P12 — M25-M32 Hollows district</div>
 </div>
-<div class="card"><span class="id">P12-M2</span><span class="title">M25-M32 Hollows district</span><span class="badge" style="background:#f0883e">IN_PROGRESS</span>
+<div class="card"><span class="id">P12-M2</span><span class="title">M25-M32 Hollows district</span><span class="badge" style="background:#3fb950">PASS</span>
+ <span class="sub">commit this-batch</span>
 <ul class="ev">
-<li>Hollows district scheduled next batch (R12)</li>
-<li>8 missions: M25-M32, boss Warden Hali (M32), Drunken Fighting unlock at M30</li>
-<li>Story: Father Mendez (priest), Old Sook (informant), Mara (street kid), private shelter-prison</li>
+<li>All 8 Hollows mission JSON files authored:</li>
+<li>M25 Saints and Sinners (intro Father Mendez; escort shelter residents; vane_press_ganging thread opened),</li>
+<li>M26 Old Sook&#x27;s Tale (Sook informant; Sully name confirmed; Mara introduced; Hollows Pit location unlocked),</li>
+<li>M27 The Warden&#x27;s Eye (stealth; Hali shelter-prison infiltrated; 5 ledger pages photographed; press-ganging confirmed),</li>
+<li>M28 Mara&#x27;s Run (high-priority escort; 3 escape routes; Mendez church becomes permanent safehouse),</li>
+<li>M29 Confession (first direct Augustin Vane name-drop; Vane Crown Square penthouse foreshadowed M45; shipments ledger revealed; mercy branch absolve Mendez → Linh contact),</li>
+<li>M30 The Hollows Pit (Drunken Fighting discipline unlock — 4th of 5; shipments ledger next-move location learned; Pit becomes side activity),</li>
+<li>M31 Sook&#x27;s Last Hand (PERMANENT morality branch — spare Sook opens Burn It Down ending path with M14 destroy; kill = Heat +3, no Crown Square contact),</li>
+<li>M32 Warden&#x27;s Verdict (boss: Warden Hali, 3-phase staff fight, forced Cornered Fury, district_complete:hollows; resident aid if M28 done)</li>
+<li>All 8 validate OK; sweep state-machine test verifies all required objectives complete</li>
+<li>Tags verified: district_complete:hollows, unlock_district:foundry, cornered_fury_forced, unlock_discipline:drunken_fighting, ending_path:burn_it_down, story_flag:m31_sook_choice, unlock:safehouse:hollows_church, unlock:side_activity:pit_fighting</li>
+<li>Story threads: vane_press_ganging (M25 opened, M27 confirmed), theo_shipment (M26 advanced), vane_shipments_ledger (M29 opened, M30 location learned), vane_direct (M29 first name-drop), unlock:m45_penthouse</li>
+<li>Regression tests mission_validator_m25_m32_ok (sweep) + mission_m25_m32_state_machine (sweep) PASS — 29/29 total</li>
 </ul>
-<div class="next">NEXT: R12 — author M25-M32 Hollows district</div>
+<div class="next">NEXT: P13 — M33-M40 Foundry district</div>
 </div>
 <h2>Phase P13</h2>
 <div class="card"><span class="id">P13-M1</span><span class="title">M33-M48 Foundry + Crown Square (incl. M38 betrayal, M46 reveal, M48 finale)</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>

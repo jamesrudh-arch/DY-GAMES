@@ -1,0 +1,118 @@
+{
+  "id": "M27",
+  "title": "The Warden's Eye",
+  "district": "HOLLOWS",
+  "act": 2,
+  "canon_purpose": "Warden Hali runs a private shelter-prison \u2014 officially a homeless shelter, unofficially a press-gang holding pen for Vane. Marcus infiltrates to find evidence of Hali's arrangement with Vane. Stealth mission: avoid Hali's guards, find the prisoner ledger, photograph 5 pages. The ledger reveals Hali hands over 2-3 residents per week to Vane for Foundry labour.",
+  "characters": [
+    "Marcus",
+    "Warden Hali (offscreen)",
+    "Hali's guards x2"
+  ],
+  "location": "Hali's shelter-prison, Hollows east side",
+  "min_duration_min": 12,
+  "objectives": [
+    {
+      "id": "obj_get_shelter_location",
+      "text": "Get the shelter-prison location from Sook",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_approach_shelter",
+      "text": "Approach the shelter (cautious \u2014 Hali's guards patrol)",
+      "requires": [
+        "obj_get_shelter_location"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_find_entry",
+      "text": "Find an entry point (basement window / roof hatch)",
+      "requires": [
+        "obj_approach_shelter"
+      ],
+      "kind": "interact_count",
+      "count": 1
+    },
+    {
+      "id": "obj_avoid_guard_1",
+      "text": "Avoid guard 1 (ground floor patrol)",
+      "requires": [
+        "obj_find_entry"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_find_office",
+      "text": "Find Hali's office",
+      "requires": [
+        "obj_avoid_guard_1"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_pick_office_lock",
+      "text": "Pick the office lock (8-second timer)",
+      "requires": [
+        "obj_find_office"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_avoid_guard_2",
+      "text": "Avoid guard 2 (office corridor patrol)",
+      "requires": [
+        "obj_pick_office_lock"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_find_prisoner_ledger",
+      "text": "Find the prisoner ledger",
+      "requires": [
+        "obj_avoid_guard_2"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_photograph_ledger",
+      "text": "Photograph 5 ledger pages (Hali hands 2-3 residents/week to Vane)",
+      "requires": [
+        "obj_find_prisoner_ledger"
+      ],
+      "kind": "interact_count",
+      "count": 5
+    },
+    {
+      "id": "obj_escape_shelter",
+      "text": "Escape the shelter before the guard rotation",
+      "requires": [
+        "obj_photograph_ledger"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_get_shelter_location",
+    "obj_approach_shelter",
+    "obj_find_entry",
+    "obj_avoid_guard_1",
+    "obj_find_office",
+    "obj_pick_office_lock",
+    "obj_avoid_guard_2",
+    "obj_find_prisoner_ledger",
+    "obj_photograph_ledger",
+    "obj_escape_shelter"
+  ],
+  "branch": null,
+  "persistent_consequence": "Hard evidence: Hali hands 2-3 Hollows residents per week to Vane for Foundry labour. Blue Ledger link added. Story thread vane_press_ganging confirmed (M25 opened). M28 unlocks: Marcus knows Mara is on Hali's next-week list.",
+  "gameplay_tags": [
+    "stealth",
+    "infiltrate",
+    "blue_ledger_link",
+    "story_thread:vane_press_ganging_confirmed",
+    "unlock:m28_mara_rescue"
+  ],
+  "asset_requirements": "Shelter-prison exterior (foreboding); 2 floors + basement; 2 guard NPCs with patrol routes; Hali's office (desk, lamp, safe, ledger); 5 photographable pages; lockpick minigame."
+}

@@ -1,0 +1,108 @@
+{
+  "id": "M28",
+  "title": "Mara's Run",
+  "district": "HOLLOWS",
+  "act": 2,
+  "canon_purpose": "Marcus knows from M27 that Mara (Sook's granddaughter, M26) is on Hali's next-week list. He has 3 days to get her out of Hollows. Escort mission under pressure: Hali's people are looking for Marcus after M27. Marcus must move Mara across the district to Mendez's church (safe house) without being spotted by Hali's patrols. If spotted, combat with Hali's enforcers.",
+  "characters": [
+    "Marcus",
+    "Mara",
+    "Hali's enforcers x2",
+    "Father Mendez"
+  ],
+  "location": "Hollows backstreets, drainage, church",
+  "min_duration_min": 14,
+  "objectives": [
+    {
+      "id": "obj_warn_mara",
+      "text": "Warn Mara she's on Hali's list",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_plan_route",
+      "text": "Plan the escape route with Mara (3 route options)",
+      "requires": [
+        "obj_warn_mara"
+      ],
+      "kind": "interact_count",
+      "count": 1
+    },
+    {
+      "id": "obj_start_run",
+      "text": "Begin Mara's run \u2014 Hali's patrols are out",
+      "requires": [
+        "obj_plan_route"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_run_checkpoint_1",
+      "text": "Run checkpoint 1: drainage culvert (avoid patrol A)",
+      "requires": [
+        "obj_start_run"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_run_checkpoint_2",
+      "text": "Run checkpoint 2: tenement crossing (avoid patrol B)",
+      "requires": [
+        "obj_run_checkpoint_1"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_run_spotted",
+      "text": "[If spotted] Fight Hali's enforcers",
+      "requires": [
+        "obj_run_checkpoint_2"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_run_checkpoint_3",
+      "text": "Run checkpoint 3: church approach",
+      "requires": [
+        "obj_run_checkpoint_2"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_arrive_church",
+      "text": "Arrive at Mendez's church \u2014 Mara is safe",
+      "requires": [
+        "obj_run_checkpoint_3"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_mendez_thanks",
+      "text": "Mendez thanks Marcus; gives him the church as a future safehouse",
+      "requires": [
+        "obj_arrive_church"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_warn_mara",
+    "obj_plan_route",
+    "obj_start_run",
+    "obj_run_checkpoint_1",
+    "obj_run_checkpoint_2",
+    "obj_run_checkpoint_3",
+    "obj_arrive_church",
+    "obj_mendez_thanks"
+  ],
+  "branch": null,
+  "persistent_consequence": "Mara safe. Mendez trust +10 (high). Mendez's church becomes a permanent safehouse fast-travel point (Hollows). M29 unlocks: Mendez offers a confession that ties to Vane.",
+  "gameplay_tags": [
+    "escort",
+    "escort_high_priority",
+    "stealth",
+    "unlock:safehouse:hollows_church",
+    "trust:father_mendez"
+  ],
+  "asset_requirements": "3 escape route variants (drainage, tenement, church approach); Mara NPC (following); 2 Hali enforcer NPCs; patrol sight cones; Mendez's church interior."
+}

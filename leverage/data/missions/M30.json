@@ -1,0 +1,99 @@
+{
+  "id": "M30",
+  "title": "The Hollows Pit",
+  "district": "HOLLOWS",
+  "act": 2,
+  "canon_purpose": "Marcus goes to the Hollows Pit (M26 location) \u2014 an underground fighting ring run by Vane loyalists. He fights in 3 matches to earn the trust of the Pit's bookmaker, who knows where the shipments ledger is kept. Third match is against a Drunken Fighting master \u2014 Marcus gets beaten, then taught: Drunken Fighting discipline unlocks. The bookmaker gives Marcus the location of the shipments ledger's next move.",
+  "characters": [
+    "Marcus",
+    "Pit bookmaker",
+    "Pit fighters x3",
+    "Drunken master"
+  ],
+  "location": "Hollows Pit (underground fighting ring)",
+  "min_duration_min": 14,
+  "objectives": [
+    {
+      "id": "obj_enter_pit",
+      "text": "Enter the Hollows Pit (underground fighting ring)",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_meet_bookmaker",
+      "text": "Meet the bookmaker \u2014 fight 3 matches to earn trust",
+      "requires": [
+        "obj_enter_pit"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_match_1",
+      "text": "Match 1: pit brawler \u2014 win",
+      "requires": [
+        "obj_meet_bookmaker"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_match_2",
+      "text": "Match 2: pit knife-fighter \u2014 win",
+      "requires": [
+        "obj_match_1"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_match_3_drunken_master",
+      "text": "Match 3: Drunken master \u2014 lose (scripted)",
+      "requires": [
+        "obj_match_2"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_drunken_master_teaches",
+      "text": "Drunken master teaches Marcus \u2014 Drunken Fighting discipline unlocks",
+      "requires": [
+        "obj_match_3_drunken_master"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_bookmaker_trust",
+      "text": "Bookmaker trusts Marcus now \u2014 gives the shipments ledger next-move location",
+      "requires": [
+        "obj_drunken_master_teaches"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_leave_pit",
+      "text": "Leave the Pit",
+      "requires": [
+        "obj_bookmaker_trust"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_enter_pit",
+    "obj_meet_bookmaker",
+    "obj_match_1",
+    "obj_match_2",
+    "obj_match_3_drunken_master",
+    "obj_drunken_master_teaches",
+    "obj_bookmaker_trust",
+    "obj_leave_pit"
+  ],
+  "branch": null,
+  "persistent_consequence": "Drunken Fighting discipline unlocked (4th of 5). Shipments ledger next-move location learned \u2014 feeds M32 (boss Warden Hali has the ledger fragment). The Pit becomes a recurring side activity (fight-for-cash).",
+  "gameplay_tags": [
+    "combat_tutorial",
+    "drunken",
+    "unlock_discipline:drunken_fighting",
+    "story_thread:vane_shipments_ledger_location",
+    "unlock:side_activity:pit_fighting"
+  ],
+  "asset_requirements": "Pit interior (concrete, single bulb, chain-link); 3 pit fighter NPCs (escalating difficulty); Drunken master NPC (old, wiry); bookmaker NPC; crowd ambient NPCs."
+}

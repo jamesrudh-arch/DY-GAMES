@@ -43,6 +43,7 @@ func _ready() -> void:
         _run("mission_validator_m08_ok", _test_mission_validator_m08_ok)
         _run("mission_validator_m09_m16_ok", _test_mission_validator_m09_m16_ok)
         _run("mission_validator_m17_m24_ok", _test_mission_validator_m17_m24_ok)
+        _run("mission_validator_m25_m32_ok", _test_mission_validator_m25_m32_ok)
         _run("mission_validator_rejects_no_entry", _test_mission_validator_rejects)
         _run("mission_state_machine_complete", _test_mission_state_machine)
         _run("mission_m02_state_machine", _test_m02_state_machine)
@@ -54,6 +55,7 @@ func _ready() -> void:
         _run("mission_m08_state_machine", _test_m08_state_machine)
         _run("mission_m09_m16_state_machine", _test_m09_m16_state_machine)
         _run("mission_m17_m24_state_machine", _test_m17_m24_state_machine)
+        _run("mission_m25_m32_state_machine", _test_m25_m32_state_machine)
         _run("heat_incident_distinct_deltas", _test_heat_distinct)
         _run("openline_trust_gating", _test_openline_trust)
         _run("ledger_debt_token", _test_ledger_token)
@@ -419,6 +421,59 @@ func _test_m17_m24_state_machine() -> void:
                 "M22": ["obj_use_client_list","obj_enter_club","obj_blend_with_crowd","obj_avoid_bouncer_1","obj_avoid_bouncer_2","obj_find_manager_office","obj_pick_office_lock","obj_photograph_ledger","obj_avoid_bouncer_3","obj_exit_club"],
                 "M23": ["obj_lana_call","obj_return_to_vip","obj_lana_offer","obj_decide_lana_deal"],
                 "M24": ["obj_enter_closed_club","obj_lana_taunt","obj_bodyguard_ambush","obj_phase_1_grappling","obj_phase_2_bar","obj_phase_3_cornered","obj_take_lana_ledger","obj_decide_lana_fate","obj_leave_neon_mile"]
+        }
+        for mid in mission_required.keys():
+                _assert(MissionService.start(mid) == true, "start " + mid + " failed")
+                _assert(MissionService.active_id() == mid, "active not " + mid)
+                for o in mission_required[mid]:
+                        MissionService.complete_objective(o)
+                        _assert(MissionService.completed_objectives(mid).has(o), mid + " objective not recorded: " + o)
+                _assert(MissionService.is_mission_complete(mid), mid + " should be complete after all required objectives")
+
+func _test_mission_validator_m25_m32_ok() -> void:
+        # Sweep-validate all 8 Hollows missions
+        var branch_keys := {
+                "M25": null,                          # linear escort
+                "M26": null,                          # linear dialogue
+                "M27": null,                          # linear stealth
+                "M28": null,                          # linear escort
+                "M29": "m29_absolve_mendez",          # branch (mercy)
+                "M30": null,                          # linear combat tutorial
+                "M31": "m31_sook_fate",               # branch (PERMANENT morality)
+                "M32": "m32_hali_fate"                # boss branch
+        }
+        for mid in ["M25","M26","M27","M28","M29","M30","M31","M32"]:
+                var path: String = "res://data/missions/" + mid + ".json"
+                var f := FileAccess.open(path, FileAccess.READ)
+                _assert(f != null, mid + ".json could not be opened")
+                if f == null: continue
+                var d: Variant = JSON.parse_string(f.get_as_text())
+                f.close()
+                _assert(d != null, mid + ".json could not be parsed")
+                if d == null: continue
+                _assert(MissionService.validate(d) == OK, mid + " should validate OK")
+                var dd: Dictionary = d
+                var expected: Variant = branch_keys[mid]
+                if expected == null:
+                        _assert(dd.get("branch", null) == null, mid + " should have null branch")
+                else:
+                        _assert(dd.has("branch") and dd["branch"].has("key"), mid + " missing branch key")
+                        _assert(dd["branch"]["key"] == expected, mid + " branch key mismatch")
+                _assert(dd["district"] == "HOLLOWS", mid + " should be in HOLLOWS district")
+                _assert(dd.has("canon_purpose") and dd["canon_purpose"].length() > 50, mid + " canon_purpose too short (stub?)")
+                _assert(dd.has("persistent_consequence") and dd["persistent_consequence"].length() > 30, mid + " missing persistent_consequence")
+
+func _test_m25_m32_state_machine() -> void:
+        # Sweep-test all 8 Hollows missions — walk all required objectives per mission
+        var mission_required := {
+                "M25": ["obj_arrive_hollows","obj_find_church","obj_meet_mendez","obj_hear_brief","obj_start_escort","obj_escort_checkpoint_1","obj_escort_combat","obj_escort_checkpoint_2","obj_arrive_secondary_shelter"],
+                "M26": ["obj_mendez_vouch","obj_find_sook_apartment","obj_meet_sook","obj_sook_price","obj_accept_price","obj_hear_sook_tale","obj_get_sully_name","obj_get_pit_location","obj_deliver_package"],
+                "M27": ["obj_get_shelter_location","obj_approach_shelter","obj_find_entry","obj_avoid_guard_1","obj_find_office","obj_pick_office_lock","obj_avoid_guard_2","obj_find_prisoner_ledger","obj_photograph_ledger","obj_escape_shelter"],
+                "M28": ["obj_warn_mara","obj_plan_route","obj_start_run","obj_run_checkpoint_1","obj_run_checkpoint_2","obj_run_checkpoint_3","obj_arrive_church","obj_mendez_thanks"],
+                "M29": ["obj_mendez_invites","obj_enter_confessional","obj_hear_confession","obj_hear_vane_name","obj_hear_penthouse","obj_hear_shipments_ledger","obj_decide_absolve"],
+                "M30": ["obj_enter_pit","obj_meet_bookmaker","obj_match_1","obj_match_2","obj_match_3_drunken_master","obj_drunken_master_teaches","obj_bookmaker_trust","obj_leave_pit"],
+                "M31": ["obj_get_sook_betrayal_evidence","obj_confront_sook","obj_hear_sook_explanation","obj_decide_sook_fate","obj_leave_sook_apartment"],
+                "M32": ["obj_return_to_shelter","obj_hali_taunt","obj_guards_combat","obj_phase_1_staff","obj_phase_2_yard","obj_phase_3_cornered","obj_take_hali_ledger","obj_decide_hali_fate","obj_mendez_call","obj_leave_hollows"]
         }
         for mid in mission_required.keys():
                 _assert(MissionService.start(mid) == true, "start " + mid + " failed")

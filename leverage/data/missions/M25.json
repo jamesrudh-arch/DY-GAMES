@@ -1,0 +1,108 @@
+{
+  "id": "M25",
+  "title": "Saints and Sinners",
+  "district": "HOLLOWS",
+  "act": 2,
+  "canon_purpose": "Marcus arrives in Hollows \u2014 the poverty ward. Father Mendez runs a small mission church that doubles as a homeless shelter. He's heard Marcus is looking for Theo (Open Line). Mendez hires Marcus to escort a group of 4 shelter residents to a safer location \u2014 Vane's men have been press-ganging Hollows residents for Foundry labour. Escort mission with low-pressure combat.",
+  "characters": [
+    "Marcus",
+    "Father Mendez",
+    "Shelter residents x4",
+    "Vane press-gangers x2"
+  ],
+  "location": "Hollows mission church + backstreets",
+  "min_duration_min": 12,
+  "objectives": [
+    {
+      "id": "obj_arrive_hollows",
+      "text": "Arrive in Hollows (interlude I3 transition)",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_find_church",
+      "text": "Find Father Mendez's mission church",
+      "requires": [
+        "obj_arrive_hollows"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_meet_mendez",
+      "text": "Meet Father Mendez",
+      "requires": [
+        "obj_find_church"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_hear_brief",
+      "text": "Hear the brief: escort 4 residents to the secondary shelter",
+      "requires": [
+        "obj_meet_mendez"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_start_escort",
+      "text": "Begin escort (4 NPCs follow Marcus)",
+      "requires": [
+        "obj_hear_brief"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_escort_checkpoint_1",
+      "text": "Escort checkpoint 1: alley crossing",
+      "requires": [
+        "obj_start_escort"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_escort_combat",
+      "text": "Fight off 2 Vane press-gangers",
+      "requires": [
+        "obj_escort_checkpoint_1"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_escort_checkpoint_2",
+      "text": "Escort checkpoint 2: drainage culvert",
+      "requires": [
+        "obj_escort_combat"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_arrive_secondary_shelter",
+      "text": "Arrive at the secondary shelter \u2014 all 4 residents safe",
+      "requires": [
+        "obj_escort_checkpoint_2"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_arrive_hollows",
+    "obj_find_church",
+    "obj_meet_mendez",
+    "obj_hear_brief",
+    "obj_start_escort",
+    "obj_escort_checkpoint_1",
+    "obj_escort_combat",
+    "obj_escort_checkpoint_2",
+    "obj_arrive_secondary_shelter"
+  ],
+  "branch": null,
+  "persistent_consequence": "Father Mendez trust +5 (Open Line). Marcus learns Vane is press-ganging Hollows residents for Foundry labour \u2014 story thread opened (feeds M33 Act 3 Foundry opener). M26 unlocks: Mendez names Old Sook as the informant who knows Theo's last route.",
+  "gameplay_tags": [
+    "escort",
+    "introduce_npc:father_mendez",
+    "introduce_district:hollows",
+    "story_thread:vane_press_ganging",
+    "low_pressure_encounter"
+  ],
+  "asset_requirements": "Hollows mission church (small, worn); 4 shelter resident NPCs (variants); 2 press-ganger NPCs; backstreet escort route with 2 checkpoints; secondary shelter prop."
+}

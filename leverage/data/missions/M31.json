@@ -1,0 +1,97 @@
+{
+  "id": "M31",
+  "title": "Sook's Last Hand",
+  "district": "HOLLOWS",
+  "act": 2,
+  "canon_purpose": "Old Sook betrayed Marcus \u2014 she sold his Hollows movements to Hali. Marcus confronts her. Sook confesses: Vane threatened Mara (the granddaughter from M28). Choice: spare Sook (she gives Marcus a key Vane contact in Crown Square) or kill her (closure; Heat +3; but lose the contact). This is the second M48 ending-gating branch (M14 destroy + M31 spare = Burn It Down).",
+  "characters": [
+    "Marcus",
+    "Old Sook",
+    "Mara (referenced)",
+    "Vane enforcer (referenced)"
+  ],
+  "location": "Sook's apartment (return visit)",
+  "min_duration_min": 9,
+  "objectives": [
+    {
+      "id": "obj_get_sook_betrayal_evidence",
+      "text": "Get evidence of Sook's betrayal (from M32 prep or Hali confrontation)",
+      "requires": [],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_confront_sook",
+      "text": "Confront Sook in her apartment",
+      "requires": [
+        "obj_get_sook_betrayal_evidence"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_hear_sook_explanation",
+      "text": "Hear Sook's explanation \u2014 Vane threatened Mara",
+      "requires": [
+        "obj_confront_sook"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_decide_sook_fate",
+      "text": "DECIDE: spare Sook (key Crown Square contact) or kill her (closure, Heat +3)",
+      "requires": [
+        "obj_hear_sook_explanation"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_spare",
+      "text": "[Spare route] Sook gives Marcus a key Crown Square contact (Sen. Holloway aide)",
+      "requires": [
+        "obj_decide_sook_fate"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_kill",
+      "text": "[Kill route] Kill Sook; Heat +3; no Crown Square contact",
+      "requires": [
+        "obj_decide_sook_fate"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_leave_sook_apartment",
+      "text": "Leave Sook's apartment",
+      "requires": [
+        "obj_route_spare",
+        "obj_route_kill"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_get_sook_betrayal_evidence",
+    "obj_confront_sook",
+    "obj_hear_sook_explanation",
+    "obj_decide_sook_fate",
+    "obj_leave_sook_apartment"
+  ],
+  "branch": {
+    "key": "m31_sook_fate",
+    "prompt": "Spare Sook (key Crown Square contact for M41; Burn It Down ending path opened) or kill her (closure, Heat +3, no contact)?",
+    "options": {
+      "spare": "Spare Sook. Mercy token. She gives you Sen. Holloway's aide as a Crown Square contact (M41 hook). M48 Burn It Down ending path opened (combined with M14 destroy).",
+      "kill": "Kill Sook. Closure. Heat +3. No Crown Square contact. M41 harder (no aide introduction)."
+    }
+  },
+  "persistent_consequence": "PERMANENT. The m31_sook_choice flag is read by M41 (Crown Square opener \u2014 easier if spare route) and M48 (Burn It Down ending path requires M14 destroy + M31 spare). Sook's granddaughter Mara survives either way (she's at Mendez's church).",
+  "gameplay_tags": [
+    "branch:sook_spare",
+    "permanent",
+    "morality_branch",
+    "story_flag:m31_sook_choice",
+    "ending_path:burn_it_down",
+    "heat_spike"
+  ],
+  "asset_requirements": "Sook's apartment (return visit); Sook NPC (cornered variant); no environmental change."
+}

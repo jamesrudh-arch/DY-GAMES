@@ -1,0 +1,133 @@
+{
+  "id": "M32",
+  "title": "Warden's Verdict",
+  "district": "HOLLOWS",
+  "act": 2,
+  "canon_purpose": "Boss fight: Warden Hali. Marcus returns to Hali's shelter-prison (M27 location) to take the shipments ledger fragment Hali keeps. The fight takes place in the shelter's common room and yard. Hali uses a heavy staff (Weapon Fighting variant). If M28 Mara rescue happened, several shelter residents help Marcus during the fight (distraction). After the fight, Marcus takes the ledger fragment \u2014 Hollows is unlocked past. Campaign transitions to Foundry (M33).",
+  "characters": [
+    "Marcus",
+    "Warden Hali",
+    "Shelter residents (M28 allies, if any)",
+    "Hali's guards x2"
+  ],
+  "location": "Hali's shelter-prison (return visit)",
+  "min_duration_min": 15,
+  "objectives": [
+    {
+      "id": "obj_return_to_shelter",
+      "text": "Return to Hali's shelter-prison",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_hali_taunt",
+      "text": "Hear Hali's taunt \u2014 'You think taking Mara broke me? She was nothing.'",
+      "requires": [
+        "obj_return_to_shelter"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_resident_aid",
+      "text": "[If M28 done] Shelter residents distract Hali's guards",
+      "requires": [
+        "obj_hali_taunt"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_guards_combat",
+      "text": "Fight Hali's 2 guards",
+      "requires": [
+        "obj_hali_taunt"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_phase_1_staff",
+      "text": "Phase 1: Hali with staff (Weapon Fighting) \u2014 deplete to 40%",
+      "requires": [
+        "obj_guards_combat"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_phase_2_yard",
+      "text": "Phase 2: fight moves to the yard \u2014 environmental hazards (drainage grate, fence)",
+      "requires": [
+        "obj_phase_1_staff"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_phase_3_cornered",
+      "text": "Phase 3: Hali's Cornered Fury (forced)",
+      "requires": [
+        "obj_phase_2_yard"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_take_hali_ledger",
+      "text": "Take Hali's ledger fragment (district complete token)",
+      "requires": [
+        "obj_phase_3_cornered"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_decide_hali_fate",
+      "text": "DECIDE: kill Hali or spare her",
+      "requires": [
+        "obj_take_hali_ledger"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_mendez_call",
+      "text": "Mendez Open Lines \u2014 backchannels open; he's heard",
+      "requires": [
+        "obj_decide_hali_fate"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_leave_hollows",
+      "text": "Leave Hollows for Foundry (campaign transition)",
+      "requires": [
+        "obj_mendez_call"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_return_to_shelter",
+    "obj_hali_taunt",
+    "obj_guards_combat",
+    "obj_phase_1_staff",
+    "obj_phase_2_yard",
+    "obj_phase_3_cornered",
+    "obj_take_hali_ledger",
+    "obj_decide_hali_fate",
+    "obj_mendez_call",
+    "obj_leave_hollows"
+  ],
+  "branch": {
+    "key": "m32_hali_fate",
+    "prompt": "Kill Hali (Heat +5, Exposure +1, leverage token) or spare her (mercy token; she gives you a Vane Foundry contact)?",
+    "options": {
+      "kill": "Kill Hali. Hollows Heat +5. Exposure tier +1. Leverage token. She does not return.",
+      "spare": "Spare Hali. Mercy token. She gives you a Vane Foundry contact (Big Pete \u2014 M33 easier)."
+    }
+  },
+  "persistent_consequence": "Boss Warden Hali defeated \u2014 fourth district boss clear. Hollows district 'unlocked past' (fast-travel point). Campaign transitions to Foundry (M33). The Sully name (M23/M26) and the Linh name (M11 intel / M29 absolve) are the Act 3 Foundry opener hooks.",
+  "gameplay_tags": [
+    "boss_brawler",
+    "cornered_fury_forced",
+    "branch:m32_hali_fate",
+    "district_complete:hollows",
+    "unlock_district:foundry",
+    "transition_act_2"
+  ],
+  "asset_requirements": "Shelter-prison return visit (common room + yard); Hali NPC (boss, heavy staff); 2 guard NPCs; staff weapon prop; ledger fragment prop; campaign-transition cutscene."
+}

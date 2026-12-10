@@ -1,0 +1,98 @@
+{
+  "id": "M29",
+  "title": "Confession",
+  "district": "HOLLOWS",
+  "act": 2,
+  "canon_purpose": "Father Mendez, in gratitude for Mara's rescue, makes a confession: 20 years ago, he was a Vane bagman. He helped Vane establish the press-gang network that became Hollows' curse. He gives Marcus a name \u2014 Augustin Vane himself, and a place \u2014 Vane's Crown Square penthouse (M45 foreshadow). This is the campaign's first direct Vane name-drop. Marcus also learns Vane has a 'shipments ledger' that tracks every person Vane has disappeared.",
+  "characters": [
+    "Marcus",
+    "Father Mendez"
+  ],
+  "location": "Mendez's church, confessional booth",
+  "min_duration_min": 8,
+  "objectives": [
+    {
+      "id": "obj_mendez_invites",
+      "text": "Mendez invites Marcus to the confessional",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_enter_confessional",
+      "text": "Enter the confessional booth",
+      "requires": [
+        "obj_mendez_invites"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_hear_confession",
+      "text": "Hear Mendez's confession \u2014 he was a Vane bagman 20 years ago",
+      "requires": [
+        "obj_enter_confessional"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_hear_vane_name",
+      "text": "Hear the name Augustin Vane (first direct Vane name-drop)",
+      "requires": [
+        "obj_hear_confession"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_hear_penthouse",
+      "text": "Hear Vane's Crown Square penthouse location (M45 foreshadow)",
+      "requires": [
+        "obj_hear_vane_name"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_hear_shipments_ledger",
+      "text": "Hear about Vane's shipments ledger (tracks every disappeared person)",
+      "requires": [
+        "obj_hear_vane_name"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_decide_absolve",
+      "text": "DECIDE: absolve Mendez or refuse",
+      "requires": [
+        "obj_hear_shipments_ledger"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_mendez_invites",
+    "obj_enter_confessional",
+    "obj_hear_confession",
+    "obj_hear_vane_name",
+    "obj_hear_penthouse",
+    "obj_hear_shipments_ledger",
+    "obj_decide_absolve"
+  ],
+  "branch": {
+    "key": "m29_absolve_mendez",
+    "prompt": "Absolve Mendez (mercy token, Mendez trust +5, he gives you a Vane contact) or refuse (no mercy, Mendez trust -5, he gives nothing more)?",
+    "options": {
+      "absolve": "Absolve Mendez. Mercy token. Mendez trust +5. He gives you a Vane contact in Foundry (Linh \u2014 confirms M11 intel route).",
+      "refuse": "Refuse. No mercy token. Mendez trust -5. No further intel. Mendez survives but stops helping."
+    }
+  },
+  "persistent_consequence": "PERMANENT. First direct Augustin Vane name-drop. Vane's Crown Square penthouse location (M45 foreshadow). Vane's shipments ledger revealed (M48 ending objective \u2014 Marcus must take it to expose Vane). Absolve route: mercy token, Linh contact confirmed for Act 3. Refuse route: no Linh contact.",
+  "gameplay_tags": [
+    "dialogue",
+    "revelation",
+    "introduce_org:vane_direct",
+    "branch:m29_absolve_mendez",
+    "permanent",
+    "mercy_branch",
+    "story_thread:vane_shipments_ledger",
+    "unlock:m45_penthouse"
+  ],
+  "asset_requirements": "Confessional booth interior (intimate, dim); Mendez NPC (vulnerable variant); no combat."
+}

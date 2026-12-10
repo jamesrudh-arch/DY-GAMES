@@ -1,0 +1,109 @@
+{
+  "id": "M26",
+  "title": "Old Sook's Tale",
+  "district": "HOLLOWS",
+  "act": 2,
+  "canon_purpose": "Old Sook is a Hollows institution \u2014 an old woman who knows everything that happens in the district. Mendez vouches for Marcus. Sook tells Marcus that Theo came through Hollows three weeks ago asking about 'special shipments'. She gives Marcus a name (Sully \u2014 confirms M23 intel if deal route) and a place (the Hollows Pit, an underground fighting ring). Sook wants payment: a small favour \u2014 deliver a package to her granddaughter Mara.",
+  "characters": [
+    "Marcus",
+    "Father Mendez",
+    "Old Sook",
+    "Mara (referenced)"
+  ],
+  "location": "Sook's apartment, Hollows tenement block",
+  "min_duration_min": 9,
+  "objectives": [
+    {
+      "id": "obj_mendez_vouch",
+      "text": "Get Mendez to vouch for you with Sook",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_find_sook_apartment",
+      "text": "Find Sook's apartment in the tenement",
+      "requires": [
+        "obj_mendez_vouch"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_meet_sook",
+      "text": "Meet Old Sook",
+      "requires": [
+        "obj_find_sook_apartment"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_sook_price",
+      "text": "Sook's price: deliver a package to her granddaughter Mara",
+      "requires": [
+        "obj_meet_sook"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_accept_price",
+      "text": "Accept the price",
+      "requires": [
+        "obj_sook_price"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_hear_sook_tale",
+      "text": "Hear Sook's tale: Theo came through 3 weeks ago, asked about 'special shipments'",
+      "requires": [
+        "obj_accept_price"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_get_sully_name",
+      "text": "Get the name Sully (confirms M23 deal-route intel OR new intel if M23 refuse-route)",
+      "requires": [
+        "obj_hear_sook_tale"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_get_pit_location",
+      "text": "Get the Hollows Pit location (underground fighting ring)",
+      "requires": [
+        "obj_hear_sook_tale"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_deliver_package",
+      "text": "Deliver Sook's package to Mara",
+      "requires": [
+        "obj_get_pit_location"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_mendez_vouch",
+    "obj_find_sook_apartment",
+    "obj_meet_sook",
+    "obj_sook_price",
+    "obj_accept_price",
+    "obj_hear_sook_tale",
+    "obj_get_sully_name",
+    "obj_get_pit_location",
+    "obj_deliver_package"
+  ],
+  "branch": null,
+  "persistent_consequence": "Sully name confirmed (or first learned if M23 refuse route). Hollows Pit location unlocked (M30). Mara introduced \u2014 she'll be the M28 escort target. Story thread theo_shipment advanced (Sook confirms Theo asked about it).",
+  "gameplay_tags": [
+    "dialogue",
+    "bribe",
+    "introduce_npc:old_sook",
+    "introduce_npc:mara",
+    "story_thread:theo_shipment",
+    "unlock:hollows_pit"
+  ],
+  "asset_requirements": "Sook's apartment (cluttered, dim); Old Sook NPC (elderly, sharp-eyed); package prop; Mara NPC (young, street kid variant)."
+}
