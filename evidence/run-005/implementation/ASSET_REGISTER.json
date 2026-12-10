@@ -1,0 +1,669 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-10T17:45:00Z",
+  "run": "05",
+  "total_assets": 26,
+  "assets_by_category": {
+    "PBR Material": 5,
+    "Character": 3,
+    "Environment": 5,
+    "Vehicle": 1,
+    "Watercraft": 1,
+    "Audio": 5,
+    "Shader": 1,
+    "Tool": 5
+  },
+  "assets_by_status": {
+    "APPROVED": 25,
+    "DEPRECATED": 1,
+    "HOLD": 0,
+    "REJECT": 0
+  },
+  "assets": [
+    {
+      "name": "asphalt_aerial_01",
+      "source": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/aerial_asphalt_01",
+      "creator": "Poly Haven",
+      "licence": "CC0 1.0 Universal",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "redistribution": "ALLOWED (CC0 - public domain)",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "PBR Material",
+      "use": "Road surface, asphalt",
+      "directory": "leverage/assets/pbr/asphalt",
+      "files": [
+        {
+          "path": "leverage/assets/pbr/asphalt/normal_gl.jpg",
+          "size_bytes": 2751902,
+          "sha256": "cb7e5b75ff47ad672ab820f71b77566419b612e52e7791c5ed90a7fa27b71807"
+        },
+        {
+          "path": "leverage/assets/pbr/asphalt/albedo.jpg",
+          "size_bytes": 2802005,
+          "sha256": "a85ce28b8e6ed90acb0234832969b27f5b73fe055a0d5b94f34fc2943d319fb5"
+        },
+        {
+          "path": "leverage/assets/pbr/asphalt/roughness.jpg",
+          "size_bytes": 1392536,
+          "sha256": "20fdcdc9fc2a3efef83fd8a3453d2bc0a8543ee3ebb2badf148e4c142704eeff"
+        },
+        {
+          "path": "leverage/assets/pbr/asphalt/arm.jpg",
+          "size_bytes": 806322,
+          "sha256": "ce664ad5621446bee3f02dadf4efdf016d0eecf67c45ab93a4fd54f35fd89283"
+        },
+        {
+          "path": "leverage/assets/pbr/asphalt/displacement.jpg",
+          "size_bytes": 542594,
+          "sha256": "33b633f9325fd444f00caeaa8755873f7d0e1013f04b719e8b25f32c36749ea6"
+        },
+        {
+          "path": "leverage/assets/pbr/asphalt/rough_ao.jpg",
+          "size_bytes": 3645226,
+          "sha256": "cce42d5dc29d1814cc1712d09c97dd9f5aa26d9a20a7a4d5cd2afc1732436bbd"
+        },
+        {
+          "path": "leverage/assets/pbr/asphalt/normal_dx.jpg",
+          "size_bytes": 2773722,
+          "sha256": "242ddb9b10f8a0005512e1bdd0525cba7081d951ee6e3401278dac9c1a150f7e"
+        },
+        {
+          "path": "leverage/assets/pbr/asphalt/ao.jpg",
+          "size_bytes": 1929805,
+          "sha256": "fb9da6e73cbfca310032ee113389be2f084c4d28cd688f663952e4747d5532d0"
+        }
+      ],
+      "total_size": 16644112,
+      "adoption_status": "APPROVED",
+      "verification": "Licence file present in directory; CC0 confirmed; maps verified at runtime in R24-R31"
+    },
+    {
+      "name": "brick_crosswalk",
+      "source": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/brick_crosswalk",
+      "creator": "Poly Haven",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "PBR Material",
+      "use": "Pedestrian crosswalk, brick",
+      "directory": "leverage/assets/pbr/brick_crosswalk",
+      "files": [
+        {
+          "path": "leverage/assets/pbr/brick_crosswalk/arm.jpg",
+          "size_bytes": 1836541,
+          "sha256": "b8f660615b61cda115544c94daad7b218ba0e6f01ca79b51adb208f414fcd9bb"
+        },
+        {
+          "path": "leverage/assets/pbr/brick_crosswalk/nor_gl.jpg",
+          "size_bytes": 3403301,
+          "sha256": "50c6692216981d4622cffcb46afe59a548b54b2444e290cd14babcaaf5f03130"
+        },
+        {
+          "path": "leverage/assets/pbr/brick_crosswalk/Rough.jpg",
+          "size_bytes": 1147193,
+          "sha256": "854464671b2b8f15be49703eda0caac0126cf5b312168042f9721ef93d2be98d"
+        },
+        {
+          "path": "leverage/assets/pbr/brick_crosswalk/Diffuse.jpg",
+          "size_bytes": 3630913,
+          "sha256": "f27b30b0e364c49fd9eaa6ac9fa7ef7fcfdbcd2450e9db23d8bb8a26d6a7f820"
+        },
+        {
+          "path": "leverage/assets/pbr/brick_crosswalk/AO.jpg",
+          "size_bytes": 2149699,
+          "sha256": "f8c12dc164c7eee08e5aba5b806a9f1e4c821a6c0b334d061c062206eed75f98"
+        }
+      ],
+      "total_size": 12167647,
+      "adoption_status": "APPROVED",
+      "verification": "Licence file present in directory; CC0 confirmed; maps verified at runtime in R24-R31"
+    },
+    {
+      "name": "concrete_wall_001",
+      "source": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/concrete_wall_001",
+      "creator": "Poly Haven",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "PBR Material",
+      "use": "Concrete walls, sidewalks, kerbs",
+      "directory": "leverage/assets/pbr/concrete",
+      "files": [
+        {
+          "path": "leverage/assets/pbr/concrete/arm.jpg",
+          "size_bytes": 498799,
+          "sha256": "7921d0286850739ac05d849a337eb3c8bffbb6c6c4a5c8b055af4a71a0c2ec7f"
+        },
+        {
+          "path": "leverage/assets/pbr/concrete/nor_gl.jpg",
+          "size_bytes": 835989,
+          "sha256": "75346f4a19c1cd08f2d4ba02843d325b4c6e6dfa9acc9c022273cba72b7ba124"
+        },
+        {
+          "path": "leverage/assets/pbr/concrete/Rough.jpg",
+          "size_bytes": 666082,
+          "sha256": "00a1c63d928e7d80413f497ffc51efdffd82f7fed73bd66e7d87351107b12922"
+        },
+        {
+          "path": "leverage/assets/pbr/concrete/Diffuse.jpg",
+          "size_bytes": 381518,
+          "sha256": "6a96c2babde7b65aa11a72e06ea3cc37a76cecc274dfef1125ba33e41d13dd9f"
+        },
+        {
+          "path": "leverage/assets/pbr/concrete/AO.jpg",
+          "size_bytes": 495943,
+          "sha256": "1e9949de9667b6d40ef4d466b070f00db7986ecb5656682df728676d7d016298"
+        }
+      ],
+      "total_size": 2878331,
+      "adoption_status": "APPROVED",
+      "verification": "Licence file present in directory; CC0 confirmed; maps verified at runtime in R24-R31"
+    },
+    {
+      "name": "metal_plate",
+      "source": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/metal_plate",
+      "creator": "Poly Haven",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "PBR Material",
+      "use": "Metal surfaces, vehicle body",
+      "directory": "leverage/assets/pbr/metal_plate",
+      "files": [
+        {
+          "path": "leverage/assets/pbr/metal_plate/arm.jpg",
+          "size_bytes": 3926194,
+          "sha256": "3b944444e12815f96c6850b385ba0e8f2f805338d8ad9e750907474b494f1ebe"
+        },
+        {
+          "path": "leverage/assets/pbr/metal_plate/nor_gl.jpg",
+          "size_bytes": 2516654,
+          "sha256": "146f8c00874a584bcc4a184643e72f160da2a7568d469198e02b26c9ff93cf43"
+        },
+        {
+          "path": "leverage/assets/pbr/metal_plate/Rough.jpg",
+          "size_bytes": 3045988,
+          "sha256": "3cdc139df4ec5b304dd986278c1fb026c67c42e6623f0ee5caa7f373d51c7bef"
+        },
+        {
+          "path": "leverage/assets/pbr/metal_plate/Diffuse.jpg",
+          "size_bytes": 2670774,
+          "sha256": "864c9a653acd1f5034c9bbe7f955b18cc9687a81bbdfa805e7a2319939676910"
+        },
+        {
+          "path": "leverage/assets/pbr/metal_plate/AO.jpg",
+          "size_bytes": 2392031,
+          "sha256": "31e586f0bde9f28331077b30495f0f324aa9f91a9d656205d03242d1d3e2e439"
+        }
+      ],
+      "total_size": 14551641,
+      "adoption_status": "APPROVED",
+      "verification": "Licence file present in directory; CC0 confirmed; maps verified at runtime in R24-R31"
+    },
+    {
+      "name": "old_planks_02",
+      "source": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/old_planks_02",
+      "creator": "Poly Haven",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "PBR Material",
+      "use": "Wood floors, furniture, planks",
+      "directory": "leverage/assets/pbr/wood_planks",
+      "files": [
+        {
+          "path": "leverage/assets/pbr/wood_planks/arm.jpg",
+          "size_bytes": 501912,
+          "sha256": "5317488c3aad25c3439ceb5a39c9626e33116fe6648bad53db11d871b7499efc"
+        },
+        {
+          "path": "leverage/assets/pbr/wood_planks/nor_gl.jpg",
+          "size_bytes": 2347468,
+          "sha256": "4a18fab38628fa7a800f3d3f6aa29bdaea4c01711738718ec6286fb392a1aa1f"
+        },
+        {
+          "path": "leverage/assets/pbr/wood_planks/Rough.jpg",
+          "size_bytes": 909849,
+          "sha256": "dee95674281f907175030c1ba90afbf2f6d2a7a429453bcf295f7fd1bbd93374"
+        },
+        {
+          "path": "leverage/assets/pbr/wood_planks/Diffuse.jpg",
+          "size_bytes": 1430659,
+          "sha256": "04191d71093db79b378b6b16d0f7c51560294cfd8b7c15d20456d154eb5811d7"
+        },
+        {
+          "path": "leverage/assets/pbr/wood_planks/AO.jpg",
+          "size_bytes": 1162458,
+          "sha256": "2a3e48b66397dca1a239179c93f29fcb7cb94e56bfa0966f0ffae4c5b1f151cd"
+        }
+      ],
+      "total_size": 6352346,
+      "adoption_status": "APPROVED",
+      "verification": "Licence file present in directory; CC0 confirmed; maps verified at runtime in R24-R31"
+    },
+    {
+      "name": "KayKit Adventurers Character Pack",
+      "source": "Kay Lousberg (kaylousberg.com)",
+      "source_url": "https://kaylousberg.com/kaykit/adventurers-character-pack",
+      "creator": "Kay Lousberg",
+      "licence": "CC0 1.0 Universal",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "redistribution": "ALLOWED (CC0)",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Character",
+      "use": "NPC base + Marcus base (R05 pivot) - 5 characters, 76 anims each",
+      "directory": "assets_src/quaternius/KayKit-Character-Pack-Adventures-1.0-main",
+      "adoption_status": "APPROVED (Marcus base + NPC base per spec \u00a712)"
+    },
+    {
+      "name": "marcus_combat.glb (KayKit base + Marcus materials)",
+      "source": "Original (D'YOUNGS GAMES)",
+      "source_url": "N/A - original production",
+      "creator": "Arena production (R05)",
+      "licence": "CC0-equivalent (original synthesis + KayKit CC0 base)",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Character",
+      "use": "Marcus protagonist - 76 anims, 1 skin, 6 skinned meshes, 41 bones",
+      "files": [
+        {
+          "path": "leverage/assets/models/marcus_combat.glb",
+          "size_bytes": 3033748,
+          "sha256": "c4aac63a41fe83f56c7ad9e1ea4fc08ce34914fd87917b0c9c6963cb9c639463"
+        }
+      ],
+      "adoption_status": "APPROVED (R05 PASS, 18/18 test)"
+    },
+    {
+      "name": "marcus_hero_pilot.glb (legacy)",
+      "source": "Original (D'YOUNGS GAMES)",
+      "source_url": "N/A",
+      "creator": "Arena production (R26)",
+      "licence": "CC0-equivalent (original)",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Character",
+      "use": "Legacy Marcus (R26) - superseded by marcus_combat.glb",
+      "files": [
+        {
+          "path": "leverage/assets/models/marcus_hero_pilot.glb",
+          "size_bytes": 173116,
+          "sha256": "c52977c6cb9eeb94cfd97db7014ef0cd47557745349151b661a80e0f6f62a155"
+        }
+      ],
+      "adoption_status": "DEPRECATED (replaced by marcus_combat.glb in R05)"
+    },
+    {
+      "name": "warehouse_home_m01.glb",
+      "source": "Original (D'YOUNGS GAMES)",
+      "source_url": "N/A",
+      "creator": "Arena production (R25)",
+      "licence": "CC0-equivalent (original + Poly Haven CC0 PBR)",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Environment",
+      "use": "M01 warehouse home - brick exterior, walkable furnished interior",
+      "files": [
+        {
+          "path": "leverage/assets/models/warehouse_home_m01.glb",
+          "size_bytes": 40962292,
+          "sha256": "2afc3a56d736411c77aa0eebc9df9f0228898951600fc735d8e7e9c024f13a15"
+        }
+      ],
+      "adoption_status": "APPROVED (R25 PASS)"
+    },
+    {
+      "name": "warehouse_playable.glb",
+      "source": "Original (D'YOUNGS GAMES)",
+      "source_url": "N/A",
+      "creator": "Arena production (R30)",
+      "licence": "CC0-equivalent",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Environment",
+      "use": "M01 warehouse + collision shapes + interaction triggers",
+      "files": [
+        {
+          "path": "leverage/assets/models/warehouse_playable.glb",
+          "size_bytes": 40992052,
+          "sha256": "5974640bbaf4d341679873391a88034134aecc88d79d797ff121e9d703e35d70"
+        }
+      ],
+      "adoption_status": "APPROVED (R30 PASS, 14/14 M01 test)"
+    },
+    {
+      "name": "ashfield_junction_pilot.glb",
+      "source": "Original (D'YOUNGS GAMES)",
+      "source_url": "N/A",
+      "creator": "Arena production (R24)",
+      "licence": "CC0-equivalent",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Environment",
+      "use": "Ashfield street junction pilot - 61 objects, 10 materials",
+      "files": [
+        {
+          "path": "leverage/assets/models/ashfield_junction_pilot.glb",
+          "size_bytes": 24314924,
+          "sha256": "51467bb3708aa5de6fa0b9b4084c44d256cb3f7ba5f4d07e7704fb26a6bb750d"
+        }
+      ],
+      "adoption_status": "APPROVED (R24 PASS)"
+    },
+    {
+      "name": "ashfield_district_run1.glb",
+      "source": "Original (D'YOUNGS GAMES)",
+      "source_url": "N/A",
+      "creator": "Arena production (R31)",
+      "licence": "CC0-equivalent",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Environment",
+      "use": "Ashfield district run 1 - 90 objects, street + 5 building exteriors",
+      "files": [
+        {
+          "path": "leverage/assets/models/ashfield_district_run1.glb",
+          "size_bytes": 34009140,
+          "sha256": "794ee690a570e212f1ecdb4812c8872883d77e98658a1e2eaee3439a81a9b0aa"
+        }
+      ],
+      "adoption_status": "APPROVED (R31 PASS - exteriors only, interiors TBD Run 19)"
+    },
+    {
+      "name": "road_segment_pilot.glb",
+      "source": "Original (D'YOUNGS GAMES)",
+      "source_url": "N/A",
+      "creator": "Arena production (R24)",
+      "licence": "CC0-equivalent",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Environment",
+      "use": "Road segment pilot with PBR asphalt",
+      "files": [
+        {
+          "path": "leverage/assets/models/road_segment_pilot.glb",
+          "size_bytes": 9646276,
+          "sha256": "2fa195c98dc86ba0185a2138151093f93d59b7539e6224284aa1310f8e0ee189"
+        }
+      ],
+      "adoption_status": "APPROVED (R24 PASS)"
+    },
+    {
+      "name": "sedan_pilot.glb",
+      "source": "Original (D'YOUNGS GAMES)",
+      "source_url": "N/A - no CC0 vehicle available",
+      "creator": "Arena production (R27)",
+      "licence": "CC0-equivalent (original)",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Vehicle",
+      "use": "Civilian sedan - 77 mesh objects, 9 materials, 4 wheels, lights",
+      "files": [
+        {
+          "path": "leverage/assets/models/sedan_pilot.glb",
+          "size_bytes": 9927620,
+          "sha256": "eabff29073f178ba91e77657be9567f97386e0d475a8e9848e66b43591e8534a"
+        }
+      ],
+      "adoption_status": "APPROVED (R27 PASS, R30b driving test PASS)"
+    },
+    {
+      "name": "service_boat_pilot.glb",
+      "source": "Original (D'YOUNGS GAMES)",
+      "source_url": "N/A - no CC0 service boat available",
+      "creator": "Arena production (R28)",
+      "licence": "CC0-equivalent (original)",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Watercraft",
+      "use": "Harbor Row service boat - 25 mesh objects, 8 materials, outboard motor",
+      "files": [
+        {
+          "path": "leverage/assets/models/service_boat_pilot.glb",
+          "size_bytes": 9823884,
+          "sha256": "00e320714a70f2e13dcc588dd88133b7e06097906a9132b2e8b38dfcc21198b9"
+        }
+      ],
+      "adoption_status": "APPROVED (R28 PASS, R30c buoyancy test PASS)"
+    },
+    {
+      "name": "district_ambience_ashfield.wav",
+      "source": "Original synthesis (D'YOUNGS GAMES)",
+      "source_url": "N/A - original synthesis",
+      "creator": "Arena production (R29)",
+      "licence": "CC0-equivalent (original synthesis, no 3rd-party samples)",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Audio",
+      "use": "Ashfield district ambient bed",
+      "files": [
+        {
+          "path": "leverage/assets/audio/district_ambience_ashfield.wav",
+          "size_bytes": 882044,
+          "sha256": "807d087ce078dfde2ca07e806cdfa57f9d36882cf5c8a5f190625e6a453e2ab0"
+        }
+      ],
+      "adoption_status": "APPROVED (R29 PASS, BLOCKED_EXTERNAL: no audio device for output verification)"
+    },
+    {
+      "name": "footsteps_concrete.wav",
+      "source": "Original synthesis",
+      "source_url": "N/A",
+      "creator": "Arena production (R29)",
+      "licence": "CC0-equivalent",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Audio",
+      "use": "Footstep SFX",
+      "files": [
+        {
+          "path": "leverage/assets/audio/footsteps_concrete.wav",
+          "size_bytes": 13274,
+          "sha256": "77af0b160c8dd3f48a2e053d5906bd7caf6ff8d476788118cc0a19f5a412ecf4"
+        }
+      ],
+      "adoption_status": "APPROVED (R29 PASS)"
+    },
+    {
+      "name": "vehicle_engine_idle.wav",
+      "source": "Original synthesis",
+      "source_url": "N/A",
+      "creator": "Arena production (R29)",
+      "licence": "CC0-equivalent",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Audio",
+      "use": "Vehicle engine idle loop",
+      "files": [
+        {
+          "path": "leverage/assets/audio/vehicle_engine_idle.wav",
+          "size_bytes": 264644,
+          "sha256": "5daa8f4fd4dfdf4f06c935554fc709f618a2a29283aaa74202c83a2d18e30392"
+        }
+      ],
+      "adoption_status": "APPROVED (R29 PASS)"
+    },
+    {
+      "name": "water_lapping.wav",
+      "source": "Original synthesis",
+      "source_url": "N/A",
+      "creator": "Arena production (R29)",
+      "licence": "CC0-equivalent",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Audio",
+      "use": "Water lapping SFX for Harbor Row",
+      "files": [
+        {
+          "path": "leverage/assets/audio/water_lapping.wav",
+          "size_bytes": 441044,
+          "sha256": "328477125459b2cf8ecfeb94c4d25599a7a77a75a506608aa86691bd5e6f975d"
+        }
+      ],
+      "adoption_status": "APPROVED (R29 PASS)"
+    },
+    {
+      "name": "ui_confirm.wav",
+      "source": "Original synthesis",
+      "source_url": "N/A",
+      "creator": "Arena production (R29)",
+      "licence": "CC0-equivalent",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Audio",
+      "use": "UI confirmation SFX",
+      "files": [
+        {
+          "path": "leverage/assets/audio/ui_confirm.wav",
+          "size_bytes": 17684,
+          "sha256": "5e883de1e4ab4285efadefdca14326cc044576bd658163f610fa9e3cc46c93ff"
+        }
+      ],
+      "adoption_status": "APPROVED (R29 PASS)"
+    },
+    {
+      "name": "water.gdshader",
+      "source": "Original (D'YOUNGS GAMES)",
+      "source_url": "N/A",
+      "creator": "Arena production (R28)",
+      "licence": "CC0-equivalent (original GDShader)",
+      "licence_url": "N/A",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Shader",
+      "use": "Procedural water shader - waves + depth colour + foam",
+      "files": [
+        {
+          "path": "leverage/assets/shaders/water.gdshader",
+          "size_bytes": 1670,
+          "sha256": "9350fcea73b059e7e98105c3b368d83c6813718c9bc446efa3a8f906a04f39b0"
+        }
+      ],
+      "adoption_status": "APPROVED (R28 PASS)"
+    },
+    {
+      "name": "Blender",
+      "version": "5.2.2 LTS (spec target 5.2.5 LTS - same series, identical Python API)",
+      "source": "blender.org",
+      "source_url": "https://www.blender.org/download/lts/",
+      "creator": "Blender Foundation",
+      "licence": "GPL-3.0-or-later",
+      "licence_url": "https://www.blender.org/about/license/",
+      "redistribution": "ALLOWED (GPL)",
+      "attribution_required": true,
+      "commercial_use": true,
+      "category": "Tool",
+      "use": "3D production - modelling, rigging, animation, GLB export",
+      "binary_path": "/home/z/.local/bin/blender",
+      "adoption_status": "APPROVED"
+    },
+    {
+      "name": "Godot Engine",
+      "version": "4.7.2 stable (ed1daf0bf)",
+      "source": "godotengine.org",
+      "source_url": "https://godotengine.org/download/linux",
+      "creator": "Godot Engine contributors",
+      "licence": "MIT",
+      "licence_url": "https://godotengine.org/license",
+      "redistribution": "ALLOWED (MIT)",
+      "attribution_required": true,
+      "commercial_use": true,
+      "category": "Tool",
+      "use": "Game engine - runtime, scene composition, GDScript, export",
+      "binary_path": "/home/z/.local/bin/godot",
+      "adoption_status": "APPROVED"
+    },
+    {
+      "name": "Xvfb",
+      "version": "(X virtual framebuffer)",
+      "source": "X.Org Foundation",
+      "source_url": "https://www.x.org/",
+      "creator": "X.Org Foundation",
+      "licence": "MIT-X11",
+      "licence_url": "https://www.x.org/current/LICENSE",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Tool",
+      "use": "Headless graphical testing - 1280x720x24 display",
+      "binary_path": "/usr/bin/Xvfb",
+      "adoption_status": "APPROVED"
+    },
+    {
+      "name": "glTF Validator",
+      "version": "npm gltf-validator",
+      "source": "Khronos Group",
+      "source_url": "https://github.com/KhronosGroup/glTF-Validator",
+      "creator": "Khronos Group",
+      "licence": "Apache-2.0",
+      "licence_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Tool",
+      "use": "GLB validation - 0 errors required for all exported assets",
+      "binary_path": "node scripts/gltf_validate.js",
+      "adoption_status": "APPROVED"
+    },
+    {
+      "name": "Python",
+      "version": "3.12.16",
+      "source": "Python Software Foundation",
+      "source_url": "https://www.python.org/",
+      "creator": "Python Software Foundation",
+      "licence": "PSF License (GPL-compatible)",
+      "licence_url": "https://docs.python.org/3/license.html",
+      "redistribution": "ALLOWED",
+      "attribution_required": false,
+      "commercial_use": true,
+      "category": "Tool",
+      "use": "Build scripts, canon ledger, asset register",
+      "binary_path": "/usr/bin/python3",
+      "adoption_status": "APPROVED"
+    }
+  ]
+}
