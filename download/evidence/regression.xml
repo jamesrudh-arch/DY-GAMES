@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="leverage" tests="9" failures="0">
+  <testcase name="save_blank_and_commit"/>
+  <testcase name="save_migration_rev0_to_1"/>
+  <testcase name="save_integrity_check"/>
+  <testcase name="mission_validator_m01_ok"/>
+  <testcase name="mission_validator_rejects_no_entry"/>
+  <testcase name="mission_state_machine_complete"/>
+  <testcase name="heat_incident_distinct_deltas"/>
+  <testcase name="openline_trust_gating"/>
+  <testcase name="ledger_debt_token"/>
+</testsuite>

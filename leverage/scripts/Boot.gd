@@ -26,6 +26,13 @@ const STAGE_DURATIONS := {
 }
 
 func _ready() -> void:
+	# If running the headless regression suite, do not play the opening sequence.
+	for a in OS.get_cmdline_args():
+		if a == "--run-regression":
+			set_process(false)
+			set_process_input(false)
+			queue_free()
+			return
 	# Boot the save system immediately.
 	SaveService.load_or_init()
 	_start_stage(Stage.DYOUNGS)

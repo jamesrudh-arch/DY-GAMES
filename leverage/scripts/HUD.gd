@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 		if _toast_t <= 0: toast.text = ""
 	# stamina read from player
 	var p := get_tree().get_first_node_in_group("player")
-	if p and p.has("stamina"):
+	if p and p.get("stamina") != null:
 		stamina_bar.value = p.stamina
 
 func _on_health(v: float, mv: float) -> void:

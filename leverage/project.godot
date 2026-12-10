@@ -20,6 +20,8 @@ OpenLine="*res://autoload/OpenLine.gd"
 MissionService="*res://autoload/MissionService.gd"
 GameState="*res://autoload/GameState.gd"
 ScreenshotGrabber="*res://autoload/ScreenshotGrabber.gd"
+Logger="*res://autoload/Logger.gd"
+RegressionTests="*res://tests/RegressionTests.gd"
 
 [display]
 window/size/viewport_width=1280

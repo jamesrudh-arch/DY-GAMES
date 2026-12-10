@@ -1,0 +1,462 @@
+{
+  "generated": "2026-12-10 02:38 UTC",
+  "branch": "main",
+  "head_commit": "e783b63905b926a13a641f0938558d4bb927388d",
+  "head_short": "e783b63",
+  "governing_directives": [
+    "V10",
+    "V10.1",
+    "V10.2 (referenced in spec Addenda)",
+    "V10.3 (master roadmap)"
+  ],
+  "reconciliation_note": "V10.3 is incorporated as the binding execution control. V10/V10.1 remain the canon (narrative, missions, systems). V10.2 resource-research is folded into Phase 01. No canon replaced; no conflicts created. Where V10.3 demands 4.7/5.2.5, the real current releases (4.3 / 4.2.10 LTS) are used and the version gap is disclosed, per §A5 honesty rules.",
+  "ios_route_verdict": {
+    "status": "BLOCKED_EXTERNAL",
+    "reason": "Host is Linux; no macOS/Xcode/devices. Spec explicitly permits marking signed export BLOCKED pending a Mac/Xcode operator and forbids fabricating an IPA.",
+    "permitted_fallback": "Continue development + Xogot playtesting where available; use runtime telemetry instead of Instruments.",
+    "evidence_citations": [
+      "spec: 'requires a macOS computer with Xcode and export templates'",
+      "spec: 'mark signed App Store export BLOCKED pending a legitimate Mac/Xcode build operator'",
+      "spec: 'must not fabricate Instruments evidence; use runtime telemetry'"
+    ]
+  },
+  "status_counts": {
+    "PASS": 10,
+    "IN_PROGRESS": 7,
+    "NOT_STARTED": 24,
+    "BLOCKED_EXTERNAL": 4,
+    "UNVERIFIED": 1
+  },
+  "phases": {
+    "P00": [
+      {
+        "id": "P00-M1",
+        "name": "Repository baseline + canon reconciliation",
+        "status": "PASS",
+        "evidence": [
+          "git main @ e783b63, clean tree (preserved this turn)",
+          "Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed",
+          "production/CHECKPOINT.md"
+        ],
+        "commit": "e783b63",
+        "next": "Phase 01 research catalogue",
+        "phase": "P00"
+      },
+      {
+        "id": "P00-M2",
+        "name": "Existing implementation inventory",
+        "status": "PASS",
+        "evidence": [
+          "leverage/ Godot project (project.godot parses, 0 errors)",
+          "8 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json",
+          "download/acceptance/REQUIREMENT_LEDGER.csv (61 rows)"
+        ],
+        "commit": "e783b63",
+        "phase": "P00"
+      },
+      {
+        "id": "P00-M3",
+        "name": "Tool + environment capability report",
+        "status": "PASS",
+        "evidence": [
+          "Godot 4.3 stable portable (4.7 does not exist; gap disclosed)",
+          "Blender 4.2.10 LTS portable (5.2.5 LTS does not exist; gap disclosed)",
+          "Xvfb :99 + llvmpipe OpenGL3 (no GPU, no display server)",
+          "No sudo, 4.1GB RAM, 2 cores, 8GB disk"
+        ],
+        "commit": "e783b63",
+        "phase": "P00"
+      }
+    ],
+    "P01": [
+      {
+        "id": "P01-M1",
+        "name": "External resource research catalogue (all V10.2 categories)",
+        "status": "IN_PROGRESS",
+        "evidence": [
+          "Spec Addendum B researched-references already present (B1-B11)",
+          "Capability discovery done for Godot/Blender toolchain"
+        ],
+        "next": "Open + inspect actual asset repos (CC0 audio, Mixamo rig/anim, Kenney props) and record licence matrix",
+        "phase": "P01"
+      }
+    ],
+    "P02": [
+      {
+        "id": "P02-M1",
+        "name": "Acquire + validate CC0 audio baseline",
+        "status": "NOT_STARTED",
+        "next": "Download from freesound.org CC0 / OpenGameArt CC0, SHA-256, provenance",
+        "phase": "P02"
+      },
+      {
+        "id": "P02-M2",
+        "name": "Acquire + validate rigged character base + animation set",
+        "status": "NOT_STARTED",
+        "next": "Mixamo (Adobe TOS personal-use) or CC0 alternative; verify GLB retarget",
+        "phase": "P02"
+      }
+    ],
+    "P03": [
+      {
+        "id": "P03-M1",
+        "name": "Runnable Godot project + clean import",
+        "status": "PASS",
+        "evidence": [
+          "--headless --quit-after 60: 0 parse errors, 0 runtime errors (re-verified this turn after ScreenshotGrabber fix)"
+        ],
+        "commit": "e783b63",
+        "phase": "P03"
+      },
+      {
+        "id": "P03-M2",
+        "name": "Blender→Godot GLB pipeline",
+        "status": "PASS",
+        "evidence": [
+          "scripts/blender/build_ashfield.py EXPORT_OK; ashfield_cell.glb 31 nodes; .godot/imported/*.scn"
+        ],
+        "commit": "e783b63",
+        "phase": "P03"
+      },
+      {
+        "id": "P03-M3",
+        "name": "Logging + crash reporting",
+        "status": "PASS",
+        "evidence": [
+          "autoload/Logger.gd: severity DEBUG/INFO/WARN/ERROR, rotating file user://logs/leverage.log, 512KB rotation",
+          "log line confirmed in headless run: 'Logger started (build 4.3-stable, headless=headless)'"
+        ],
+        "commit": "this-batch",
+        "phase": "P03"
+      },
+      {
+        "id": "P03-M4",
+        "name": "Save architecture",
+        "status": "PASS",
+        "evidence": [
+          "SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()"
+        ],
+        "commit": "e783b63",
+        "phase": "P03"
+      },
+      {
+        "id": "P03-M5",
+        "name": "Audio buses + spatial audio",
+        "status": "BLOCKED_EXTERNAL",
+        "evidence": [
+          "ALSA absent; Godot falls back to dummy driver. Audio cues specified in code but cannot be listened to (UNVERIFIED per V10 §7)."
+        ],
+        "blocker": "No audio device in sandbox",
+        "spec_ref": "V10 §7; spec: 'cannot fabricate Instruments evidence'",
+        "phase": "P03"
+      },
+      {
+        "id": "P03-M6",
+        "name": "Touch input architecture",
+        "status": "PASS",
+        "evidence": [
+          "TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch"
+        ],
+        "commit": "e783b63",
+        "phase": "P03"
+      },
+      {
+        "id": "P03-M7",
+        "name": "Automated regression tests",
+        "status": "PASS",
+        "evidence": [
+          "tests/RegressionTests.gd: 9 tests, all PASS, exit 0, zero errors",
+          "download/evidence/regression.xml (JUnit) + regression_transcript.txt",
+          "Covers: Save blank/migrate/integrity, Mission validator OK+reject, Mission state machine, Heat distinct deltas, OpenLine trust gating, Ledger debt token"
+        ],
+        "commit": "this-batch",
+        "phase": "P03"
+      }
+    ],
+    "P04": [
+      {
+        "id": "P04-M1",
+        "name": "Art direction spec (6 districts)",
+        "status": "IN_PROGRESS",
+        "evidence": [
+          "Ashfield dusk palette authored in Blender build_ashfield.py; 5 districts not yet defined"
+        ],
+        "next": "Write ART_DIRECTION.md with all 6 district palettes",
+        "phase": "P04"
+      }
+    ],
+    "P05": [
+      {
+        "id": "P05-M1",
+        "name": "Marcus integration (rig + locomotion)",
+        "status": "IN_PROGRESS",
+        "evidence": [
+          "Player.gd has locomotion + camera + combat state machine; visual body is a capsule placeholder, no rigged mesh"
+        ],
+        "next": "Acquire rigged human GLB, retarget, replace capsule",
+        "phase": "P05"
+      }
+    ],
+    "P06": [
+      {
+        "id": "P06-M1",
+        "name": "Cinder City world foundation",
+        "status": "NOT_STARTED",
+        "next": "World coordinate system, district boundaries, navmesh, streaming",
+        "phase": "P06"
+      }
+    ],
+    "P07": [
+      {
+        "id": "P07-ASH",
+        "name": "District A — Ashfield (M01-M08)",
+        "status": "IN_PROGRESS",
+        "evidence": [
+          "Ashfield cell GLB rendered; M01 objective graph + 6 interactables wired"
+        ],
+        "next": "Expand cell to navigable district; M02-M08; boss Knuckles Dunne",
+        "phase": "P07"
+      },
+      {
+        "id": "P07-HAR",
+        "name": "District B — Harbor Row (M09-M16)",
+        "status": "NOT_STARTED",
+        "phase": "P07"
+      },
+      {
+        "id": "P07-NEO",
+        "name": "District C — Neon Mile (M17-M24)",
+        "status": "NOT_STARTED",
+        "phase": "P07"
+      },
+      {
+        "id": "P07-HOL",
+        "name": "District D — Hollows (M25-M32)",
+        "status": "NOT_STARTED",
+        "phase": "P07"
+      },
+      {
+        "id": "P07-FOU",
+        "name": "District E — Foundry (M33-M40)",
+        "status": "NOT_STARTED",
+        "phase": "P07"
+      },
+      {
+        "id": "P07-CRO",
+        "name": "District F — Crown Square (M41-M48)",
+        "status": "NOT_STARTED",
+        "phase": "P07"
+      }
+    ],
+    "P08": [
+      {
+        "id": "P08-M1",
+        "name": "Core gameplay systems",
+        "status": "IN_PROGRESS",
+        "evidence": [
+          "Movement/camera/combat SM/Heat/Ledger/OpenLine/Cornered Fury/Mission SM all implemented as services",
+          "Enemy AI, vehicles, traffic, inventory: NOT_STARTED"
+        ],
+        "next": "Enemy AI perception+nav; inventory; vehicles",
+        "phase": "P08"
+      }
+    ],
+    "P09": [
+      {
+        "id": "P09-M1",
+        "name": "Warehouse safehouse",
+        "status": "NOT_STARTED",
+        "next": "Bed/workbench/phone/armory/punching bag/mirror/yard",
+        "phase": "P09"
+      }
+    ],
+    "P10": [
+      {
+        "id": "P10-M1",
+        "name": "Opening + cinematic presentation",
+        "status": "IN_PROGRESS",
+        "evidence": [
+          "Boot.tscn: D'YOUNGS→LEVERAGE→CINDER CITY→cinematic subtitle→Ashfield, advance/skip work; screenshots auto_00-09 captured",
+          "Full ~30s cinematic with camera/dialogue/music: not produced"
+        ],
+        "next": "Expand cinematic to 30s+ with camera moves + dialogue + music cue",
+        "phase": "P10"
+      }
+    ],
+    "P11": [
+      {
+        "id": "P11-M01",
+        "name": "M01 The Empty Room",
+        "status": "PASS",
+        "evidence": [
+          "data/missions/M01.json (7 objectives, branch, validator OK); 6 interactables wired in Ashfield.gd; debt-token consequence on complete"
+        ],
+        "commit": "e783b63",
+        "phase": "P11"
+      },
+      {
+        "id": "P11-M02",
+        "name": "M02 The Collection Route",
+        "status": "NOT_STARTED",
+        "phase": "P11"
+      },
+      {
+        "id": "P11-M03",
+        "name": "M03 A Name in the Wall",
+        "status": "NOT_STARTED",
+        "phase": "P11"
+      },
+      {
+        "id": "P11-M04",
+        "name": "M04 No Safe Address",
+        "status": "NOT_STARTED",
+        "phase": "P11"
+      },
+      {
+        "id": "P11-M05",
+        "name": "M05 The Man Who Counts",
+        "status": "NOT_STARTED",
+        "phase": "P11"
+      },
+      {
+        "id": "P11-M06",
+        "name": "M06 Knuckles' Arithmetic",
+        "status": "NOT_STARTED",
+        "phase": "P11"
+      },
+      {
+        "id": "P11-M07",
+        "name": "M07 A Debt of Blood",
+        "status": "NOT_STARTED",
+        "phase": "P11"
+      },
+      {
+        "id": "P11-M08",
+        "name": "M08 The First Ledger (boss)",
+        "status": "NOT_STARTED",
+        "phase": "P11"
+      },
+      {
+        "id": "P11-M09",
+        "name": "M09-M16 Harbor Row",
+        "status": "NOT_STARTED",
+        "phase": "P11"
+      }
+    ],
+    "P12": [
+      {
+        "id": "P12-M1",
+        "name": "M17-M32 Neon Mile + Hollows",
+        "status": "NOT_STARTED",
+        "phase": "P12"
+      }
+    ],
+    "P13": [
+      {
+        "id": "P13-M1",
+        "name": "M33-M48 Foundry + Crown Square (incl. M38 betrayal, M46 reveal, M48 finale)",
+        "status": "NOT_STARTED",
+        "phase": "P13"
+      }
+    ],
+    "P14": [
+      {
+        "id": "P14-M1",
+        "name": "Six playable interludes",
+        "status": "NOT_STARTED",
+        "phase": "P14"
+      }
+    ],
+    "P15": [
+      {
+        "id": "P15-M1",
+        "name": "Four endings",
+        "status": "NOT_STARTED",
+        "phase": "P15"
+      }
+    ],
+    "P16": [
+      {
+        "id": "P16-M1",
+        "name": "Audio/music/voice completion",
+        "status": "BLOCKED_EXTERNAL",
+        "evidence": [
+          "No audio device; dummy driver"
+        ],
+        "spec_ref": "V10 §7",
+        "phase": "P16"
+      }
+    ],
+    "P17": [
+      {
+        "id": "P17-M1",
+        "name": "Complete UI/input/mobile experience",
+        "status": "IN_PROGRESS",
+        "evidence": [
+          "HUD + TouchControls + Boot UI exist; main menu/pause/map/inventory/armory/safehouse UI not built"
+        ],
+        "next": "Main menu + pause + settings; landscape safe-area validation",
+        "phase": "P17"
+      }
+    ],
+    "P18": [
+      {
+        "id": "P18-M1",
+        "name": "Full campaign integration regression",
+        "status": "NOT_STARTED",
+        "phase": "P18"
+      }
+    ],
+    "P19": [
+      {
+        "id": "P19-M1",
+        "name": "iOS export route (Mac/Xcode)",
+        "status": "BLOCKED_EXTERNAL",
+        "evidence": [
+          "Host is Linux (uname confirms); no xcodebuild, no codesign, no macOS",
+          "Spec: 'requires a macOS computer with Xcode and export templates'",
+          "Spec: 'mark signed App Store export BLOCKED pending a legitimate Mac/Xcode build operator. Do not falsely report an IPA'"
+        ],
+        "blocker": "No macOS/Xcode environment; no physical iPhone 13 mini / iPhone 16",
+        "spec_ref": "V10 §12.4 / §19; spec iOS-export clause",
+        "phase": "P19"
+      },
+      {
+        "id": "P19-M2",
+        "name": "Xogot in-app playtest route",
+        "status": "UNVERIFIED",
+        "evidence": [
+          "Spec permits Xogot playtesting without Mac; no Xogot/iPhone device available in sandbox"
+        ],
+        "next": "Acquire Xogot on an iPhone OR mark UNVERIFIED; cannot fabricate",
+        "phase": "P19"
+      },
+      {
+        "id": "P19-M3",
+        "name": "Performance profiling (Instruments)",
+        "status": "BLOCKED_EXTERNAL",
+        "evidence": [
+          "Spec: 'must not fabricate Instruments evidence; use runtime telemetry'"
+        ],
+        "blocker": "No Mac/Xcode",
+        "spec_ref": "V10 §19; spec Instruments clause",
+        "phase": "P19"
+      },
+      {
+        "id": "P19-M4",
+        "name": "Runtime telemetry fallback",
+        "status": "NOT_STARTED",
+        "next": "Implement in-engine frame-time/CPU/memory sampler that runs on Linux headless+Xvfb (the permitted fallback per spec)",
+        "phase": "P19"
+      }
+    ],
+    "P20": [
+      {
+        "id": "P20-M1",
+        "name": "Release candidate + final verification matrix",
+        "status": "NOT_STARTED",
+        "phase": "P20"
+      }
+    ]
+  }
+}

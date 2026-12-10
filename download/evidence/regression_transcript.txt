@@ -1,0 +1,20 @@
+=== LEVERAGE regression suite start ===
+RUN  save_blank_and_commit
+  PASS
+RUN  save_migration_rev0_to_1
+  PASS
+RUN  save_integrity_check
+  PASS
+RUN  mission_validator_m01_ok
+  PASS
+RUN  mission_validator_rejects_no_entry
+  PASS
+RUN  mission_state_machine_complete
+  PASS
+RUN  heat_incident_distinct_deltas
+  PASS
+RUN  openline_trust_gating
+  PASS
+RUN  ledger_debt_token
+  PASS
+=== 9 passed, 0 failed ===

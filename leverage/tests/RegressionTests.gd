@@ -1,0 +1,167 @@
+# RegressionTests.gd — headless automated regression suite (autoload runner)
+# LEVERAGE: CINDER CITY · V10.3 P03-M7
+#
+# Registered as a project autoload so all service autoloads are available.
+# Runs on _ready when the project is launched with --headless and the
+# RUN_REGRESSION env/feature flag set, then quits with the test exit code.
+#
+# Run:    godot --headless --path <project> -- --run-regression
+#   (the bare `--` arg is detected in _ready to gate execution so the suite
+#    does not run during normal gameplay.)
+#
+# Each test asserts the actual service behaviour (not mocks). Deterministic-logic
+# layer per V10 §13; complements — never replaces — interactive/visual/audio tests.
+extends Node
+
+var _passed: int = 0
+var _failed: int = 0
+var _results: Array = []
+var _test_failed: bool = false
+var _test_msg: String = ""
+
+func _ready() -> void:
+	# Only run when invoked explicitly via the command-line sentinel.
+	var run := false
+	for a in OS.get_cmdline_args():
+		if a == "--run-regression":
+			run = true
+	if not run:
+		queue_free()   # do nothing during normal game launch
+		return
+	print("=== LEVERAGE regression suite start ===")
+	_run("save_blank_and_commit", _test_save_blank_and_commit)
+	_run("save_migration_rev0_to_1", _test_save_migration)
+	_run("save_integrity_check", _test_save_integrity)
+	_run("mission_validator_m01_ok", _test_mission_validator_ok)
+	_run("mission_validator_rejects_no_entry", _test_mission_validator_rejects)
+	_run("mission_state_machine_complete", _test_mission_state_machine)
+	_run("heat_incident_distinct_deltas", _test_heat_distinct)
+	_run("openline_trust_gating", _test_openline_trust)
+	_run("ledger_debt_token", _test_ledger_token)
+	_write_xml()
+	print("=== %d passed, %d failed ===" % [_passed, _failed])
+	get_tree().quit(1 if _failed > 0 else 0)
+
+func _run(name: String, fn: Callable) -> void:
+	print("RUN  " + name)
+	# reset save to blank for deterministic tests
+	SaveService.set_state(SaveService.blank_state())
+	SaveService.commit("__test__")
+	LedgerService._load_from_save()
+	HeatService._load_from_save()
+	OpenLine._load_from_save()
+	MissionService._load_progress_from_save()
+	_test_failed = false
+	_test_msg = ""
+	fn.call()
+	if _test_failed:
+		_failed += 1
+		_results.append({"name": name, "status": "FAIL", "msg": _test_msg})
+		print("  FAIL: " + _test_msg)
+	else:
+		_passed += 1
+		_results.append({"name": name, "status": "PASS", "msg": ""})
+		print("  PASS")
+
+func _assert(cond: bool, msg: String = "assertion failed") -> void:
+	if not cond:
+		_test_failed = true
+		_test_msg = msg
+		push_error("ASSERT FAIL: " + msg)
+
+# ---- SaveService ----
+func _test_save_blank_and_commit() -> void:
+	var s := SaveService.blank_state()
+	_assert(s.has("schema_rev"), "blank state missing schema_rev")
+	_assert(s.has("campaign"), "blank state missing campaign")
+	_assert(s["heat"].size() == 6, "heat should have 6 districts")
+	_assert(s["bosses_defeated"] is Array, "bosses_defeated not array")
+	var ok := SaveService.commit("__test__")
+	_assert(ok, "commit returned false")
+	var ic := SaveService.integrity_check("__test__")
+	_assert(ic["valid"] == true, "integrity_check not valid after commit")
+	_assert(ic["schema_rev"] == SaveService.SCHEMA_REV, "schema rev mismatch")
+
+func _test_save_migration() -> void:
+	var old := SaveService.blank_state()
+	old["schema_rev"] = 0
+	old["heat"] = {"ASHFIELD": 5}
+	var migrated: Dictionary = SaveService._migrate(old.duplicate(true))
+	_assert(migrated["schema_rev"] == SaveService.SCHEMA_REV, "migration did not bump rev")
+	_assert(migrated["heat"].size() == 6, "migration did not add missing districts")
+
+func _test_save_integrity() -> void:
+	var ic := SaveService.integrity_check("__test__")
+	_assert(ic["exists"] == true, "test save should exist")
+	_assert(ic["valid"] == true, "test save should be valid")
+
+# ---- MissionService ----
+func _test_mission_validator_ok() -> void:
+	var f := FileAccess.open("res://data/missions/M01.json", FileAccess.READ)
+	var d: Variant = JSON.parse_string(f.get_as_text())
+	f.close()
+	_assert(MissionService.validate(d) == OK, "M01 should validate OK")
+
+func _test_mission_validator_rejects() -> void:
+	var bad := {
+		"id":"BAD","title":"Bad",
+		"objectives":[
+			{"id":"a","requires":[]},{"id":"b","requires":[]}
+		]
+	}
+	_assert(MissionService.validate(bad) != OK, "validator should reject two-root graph")
+
+func _test_mission_state_machine() -> void:
+	_assert(MissionService.start("M01") == true, "start M01 failed")
+	_assert(MissionService.active_id() == "M01", "active not M01")
+	MissionService.complete_objective("obj_enter_warehouse")
+	_assert(MissionService.completed_objectives("M01").has("obj_enter_warehouse"), "objective not recorded")
+	_assert(not MissionService.is_mission_complete("M01"), "M01 should not be complete yet")
+	for o in ["obj_search_room","obj_inspect_window","obj_yard_footprints","obj_phone_call","obj_question_mags","obj_question_calloway"]:
+		MissionService.complete_objective(o)
+	_assert(MissionService.is_mission_complete("M01"), "M01 should be complete after all required objectives")
+
+# ---- HeatService ----
+func _test_heat_distinct() -> void:
+	var r1 := HeatService.report_incident(HeatService.IncidentKind.PUBLIC_VIOLENCE, "ASHFIELD", 2)
+	var h_violence: int = r1["heat_delta"]
+	SaveService.set_state(SaveService.blank_state()); SaveService.commit("__test__")
+	HeatService._load_from_save()
+	var r2 := HeatService.report_incident(HeatService.IncidentKind.TRESPASS, "ASHFIELD", 2)
+	_assert(r2["heat_delta"] != h_violence, "public violence and trespass must differ in heat")
+	_assert(HeatService.heat("ASHFIELD") == r2["heat_delta"], "heat not recorded")
+
+# ---- OpenLine ----
+func _test_openline_trust() -> void:
+	_assert(OpenLine.place_call("Unknown") == true, "Unknown should pick up")
+	OpenLine.end_call()
+	_assert(OpenLine.place_call("Lila") == false, "Lila should not be reachable")
+	_assert(OpenLine.missed_calls().has("Lila"), "Lila should be in missed calls")
+	OpenLine.adjust_trust("Mags", 10)
+	_assert(OpenLine.trust_of("Mags") == 60, "Mags trust should be 60 after +10")
+
+# ---- LedgerService ----
+func _test_ledger_token() -> void:
+	var id := LedgerService.add_debt_token("test token")
+	_assert(not id.is_empty(), "debt token id empty")
+	_assert(LedgerService.count("TOKEN") >= 1, "token not counted")
+	var st := SaveService.get_state()
+	_assert(int(st["inventory"]["debt_tokens"]) >= 1, "debt_tokens not in inventory")
+	LedgerService.link_blue(id, id, "self-ref test")
+	_assert(LedgerService.blue_links().size() >= 1, "blue link not recorded")
+
+func _write_xml() -> void:
+	var dir := "user://logs/"
+	DirAccess.make_dir_recursive_absolute(dir)
+	var f := FileAccess.open(dir + "regression.xml", FileAccess.WRITE)
+	f.store_line('<?xml version="1.0" encoding="UTF-8"?>')
+	f.store_line('<testsuite name="leverage" tests="%d" failures="%d">' % [_results.size(), _failed])
+	for r in _results:
+		var esc: String = r["msg"].replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+		if r["status"] == "PASS":
+			f.store_line('  <testcase name="%s"/>' % r["name"])
+		else:
+			f.store_line('  <testcase name="%s"><failure message="%s"/></testcase>' % [r["name"], esc])
+	f.store_line('</testsuite>')
+	f.close()
+	print("regression XML -> user://logs/regression.xml")

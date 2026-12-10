@@ -8,13 +8,18 @@ extends Node
 
 var _shots: int = 0
 var _auto_timer: float = 0.0
+var _enabled: bool = true
 const AUTO_INTERVAL := 2.0
 const OUT_DIR := "user://screenshots/"
 
 func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(OUT_DIR)
+	# Disable entirely under --headless: the dummy renderer has no real viewport
+	# texture and get_image() errors out. Under Xvfb the DisplayServer is "x11".
+	_enabled = DisplayServer.get_name() != "headless"
 
 func _process(delta: float) -> void:
+	if not _enabled: return
 	_auto_timer += delta
 	if _auto_timer >= AUTO_INTERVAL:
 		_auto_timer = 0.0
@@ -22,12 +27,18 @@ func _process(delta: float) -> void:
 		_shots += 1
 
 func _input(event: InputEvent) -> void:
+	if not _enabled: return
 	if event is InputEventKey and event.pressed and event.keycode == KEY_F12:
 		capture("manual_%02d" % _shots)
 		_shots += 1
 
 func capture(name: String) -> void:
-	var img := get_viewport().get_texture().get_image()
+	var vp := get_viewport()
+	if vp == null: return
+	var tex := vp.get_texture()
+	if tex == null or tex.get_width() == 0: return
+	var img := tex.get_image()
+	if img == null: return
 	var path := OUT_DIR + name + ".png"
 	var err := img.save_png(path)
 	if err == OK:

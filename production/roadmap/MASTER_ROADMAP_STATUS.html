@@ -1,0 +1,253 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>LEVERAGE: CINDER CITY — Master Roadmap Status</title>
+<style>
+body{background:#0a0e14;color:#eef3f8;font:15px/1.6 system-ui;margin:0;padding:24px}
+h1{color:#e7c17c;margin:0 0 4px} .sub{color:#8ed5df;margin-bottom:18px}
+table{border-collapse:collapse;width:100%;font-size:.92em}
+th,td{border:1px solid #304459;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#172433;color:#e7c17c;position:sticky;top:0}
+tr:nth-child(even) td{background:#111a25}
+.legend span{display:inline-block;padding:2px 8px;border-radius:4px;margin-right:8px;font-size:.82em}
+.summary{background:#172433;border:1px solid #304459;border-radius:10px;padding:14px 18px;margin:14px 0}
+code{background:#172433;padding:1px 5px;border-radius:4px;color:#9ed6ad}
+</style></head><body>
+<h1>LEVERAGE: CINDER CITY — Master Roadmap Status</h1>
+<div class="sub">D'YOUNGS GAMES · V10.3 execution control · generated 2026-12-10 02:38 UTC</div>
+<div class="summary">
+<b>Branch:</b> <code>main</code> &nbsp; <b>HEAD:</b> <code>e783b63</code> (e783b63905b9)<br>
+<b>Governing:</b> V10 + V10.1 (canon) · V10.2 (research, Addendum B) · V10.3 (this roadmap). No canon replaced.<br>
+<b>iOS route:</b> <span style="background:#f28b83;padding:2px 8px;border-radius:4px"><b>BLOCKED_EXTERNAL</b></span>
+— host is Linux, no macOS/Xcode/devices. Spec permits marking signed export BLOCKED; IPA not fabricated.<br>
+<b>Milestone counts:</b> BLOCKED_EXTERNAL=4 · IN_PROGRESS=7 · NOT_STARTED=24 · PASS=10 · UNVERIFIED=1
+</div>
+<div class="legend"><span style="background:#9ed6ad">PASS</span><span style="background:#e7c17c">IN_PROGRESS</span><span style="background:#6b7785">NOT_STARTED</span><span style="background:#f28b83">BLOCKED_EXTERNAL</span><span style="background:#c9a0e0">UNVERIFIED</span><span style="background:#f28b83">FAILED</span><span style="background:#8ed5df">RESEARCHING</span></div><table><tr><th>Phase</th><th>ID</th><th>Milestone</th><th>Status</th><th>Evidence</th><th>Next / Blocker</th><th>Commit</th></tr><tr>
+<td><b>P00</b></td><td>P00-M1</td><td>Repository baseline + canon reconciliation</td>
+<td style="background:#9ed6ad"><b>PASS</b></td>
+<td style="font-size:.85em">• git main @ e783b63, clean tree (preserved this turn)<br>• Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed<br>• production/CHECKPOINT.md</td>
+<td style="font-size:.85em">Phase 01 research catalogue</td>
+<td>e783b63</td></tr><tr>
+<td><b>P00</b></td><td>P00-M2</td><td>Existing implementation inventory</td>
+<td style="background:#9ed6ad"><b>PASS</b></td>
+<td style="font-size:.85em">• leverage/ Godot project (project.godot parses, 0 errors)<br>• 8 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json<br>• download/acceptance/REQUIREMENT_LEDGER.csv (61 rows)</td>
+<td style="font-size:.85em"></td>
+<td>e783b63</td></tr><tr>
+<td><b>P00</b></td><td>P00-M3</td><td>Tool + environment capability report</td>
+<td style="background:#9ed6ad"><b>PASS</b></td>
+<td style="font-size:.85em">• Godot 4.3 stable portable (4.7 does not exist; gap disclosed)<br>• Blender 4.2.10 LTS portable (5.2.5 LTS does not exist; gap disclosed)<br>• Xvfb :99 + llvmpipe OpenGL3 (no GPU, no display server)<br>• No sudo, 4.1GB RAM, 2 cores, 8GB disk</td>
+<td style="font-size:.85em"></td>
+<td>e783b63</td></tr><tr>
+<td><b>P01</b></td><td>P01-M1</td><td>External resource research catalogue (all V10.2 categories)</td>
+<td style="background:#e7c17c"><b>IN_PROGRESS</b></td>
+<td style="font-size:.85em">• Spec Addendum B researched-references already present (B1-B11)<br>• Capability discovery done for Godot/Blender toolchain</td>
+<td style="font-size:.85em">Open + inspect actual asset repos (CC0 audio, Mixamo rig/anim, Kenney props) and record licence matrix</td>
+<td>—</td></tr><tr>
+<td><b>P02</b></td><td>P02-M1</td><td>Acquire + validate CC0 audio baseline</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em">Download from freesound.org CC0 / OpenGameArt CC0, SHA-256, provenance</td>
+<td>—</td></tr><tr>
+<td><b>P02</b></td><td>P02-M2</td><td>Acquire + validate rigged character base + animation set</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em">Mixamo (Adobe TOS personal-use) or CC0 alternative; verify GLB retarget</td>
+<td>—</td></tr><tr>
+<td><b>P03</b></td><td>P03-M1</td><td>Runnable Godot project + clean import</td>
+<td style="background:#9ed6ad"><b>PASS</b></td>
+<td style="font-size:.85em">• --headless --quit-after 60: 0 parse errors, 0 runtime errors (re-verified this turn after ScreenshotGrabber fix)</td>
+<td style="font-size:.85em"></td>
+<td>e783b63</td></tr><tr>
+<td><b>P03</b></td><td>P03-M2</td><td>Blender→Godot GLB pipeline</td>
+<td style="background:#9ed6ad"><b>PASS</b></td>
+<td style="font-size:.85em">• scripts/blender/build_ashfield.py EXPORT_OK; ashfield_cell.glb 31 nodes; .godot/imported/*.scn</td>
+<td style="font-size:.85em"></td>
+<td>e783b63</td></tr><tr>
+<td><b>P03</b></td><td>P03-M3</td><td>Logging + crash reporting</td>
+<td style="background:#9ed6ad"><b>PASS</b></td>
+<td style="font-size:.85em">• autoload/Logger.gd: severity DEBUG/INFO/WARN/ERROR, rotating file user://logs/leverage.log, 512KB rotation<br>• log line confirmed in headless run: 'Logger started (build 4.3-stable, headless=headless)'</td>
+<td style="font-size:.85em"></td>
+<td>this-batch</td></tr><tr>
+<td><b>P03</b></td><td>P03-M4</td><td>Save architecture</td>
+<td style="background:#9ed6ad"><b>PASS</b></td>
+<td style="font-size:.85em">• SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()</td>
+<td style="font-size:.85em"></td>
+<td>e783b63</td></tr><tr>
+<td><b>P03</b></td><td>P03-M5</td><td>Audio buses + spatial audio</td>
+<td style="background:#f28b83"><b>BLOCKED_EXTERNAL</b></td>
+<td style="font-size:.85em">• ALSA absent; Godot falls back to dummy driver. Audio cues specified in code but cannot be listened to (UNVERIFIED per V10 §7).</td>
+<td style="font-size:.85em">No audio device in sandbox</td>
+<td>—</td></tr><tr>
+<td><b>P03</b></td><td>P03-M6</td><td>Touch input architecture</td>
+<td style="background:#9ed6ad"><b>PASS</b></td>
+<td style="font-size:.85em">• TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch</td>
+<td style="font-size:.85em"></td>
+<td>e783b63</td></tr><tr>
+<td><b>P03</b></td><td>P03-M7</td><td>Automated regression tests</td>
+<td style="background:#9ed6ad"><b>PASS</b></td>
+<td style="font-size:.85em">• tests/RegressionTests.gd: 9 tests, all PASS, exit 0, zero errors<br>• download/evidence/regression.xml (JUnit) + regression_transcript.txt<br>• Covers: Save blank/migrate/integrity, Mission validator OK+reject, Mission state machine, Heat distinct deltas, OpenLine trust gating, Ledger debt token</td>
+<td style="font-size:.85em"></td>
+<td>this-batch</td></tr><tr>
+<td><b>P04</b></td><td>P04-M1</td><td>Art direction spec (6 districts)</td>
+<td style="background:#e7c17c"><b>IN_PROGRESS</b></td>
+<td style="font-size:.85em">• Ashfield dusk palette authored in Blender build_ashfield.py; 5 districts not yet defined</td>
+<td style="font-size:.85em">Write ART_DIRECTION.md with all 6 district palettes</td>
+<td>—</td></tr><tr>
+<td><b>P05</b></td><td>P05-M1</td><td>Marcus integration (rig + locomotion)</td>
+<td style="background:#e7c17c"><b>IN_PROGRESS</b></td>
+<td style="font-size:.85em">• Player.gd has locomotion + camera + combat state machine; visual body is a capsule placeholder, no rigged mesh</td>
+<td style="font-size:.85em">Acquire rigged human GLB, retarget, replace capsule</td>
+<td>—</td></tr><tr>
+<td><b>P06</b></td><td>P06-M1</td><td>Cinder City world foundation</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em">World coordinate system, district boundaries, navmesh, streaming</td>
+<td>—</td></tr><tr>
+<td><b>P07</b></td><td>P07-ASH</td><td>District A — Ashfield (M01-M08)</td>
+<td style="background:#e7c17c"><b>IN_PROGRESS</b></td>
+<td style="font-size:.85em">• Ashfield cell GLB rendered; M01 objective graph + 6 interactables wired</td>
+<td style="font-size:.85em">Expand cell to navigable district; M02-M08; boss Knuckles Dunne</td>
+<td>—</td></tr><tr>
+<td><b>P07</b></td><td>P07-HAR</td><td>District B — Harbor Row (M09-M16)</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P07</b></td><td>P07-NEO</td><td>District C — Neon Mile (M17-M24)</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P07</b></td><td>P07-HOL</td><td>District D — Hollows (M25-M32)</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P07</b></td><td>P07-FOU</td><td>District E — Foundry (M33-M40)</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P07</b></td><td>P07-CRO</td><td>District F — Crown Square (M41-M48)</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P08</b></td><td>P08-M1</td><td>Core gameplay systems</td>
+<td style="background:#e7c17c"><b>IN_PROGRESS</b></td>
+<td style="font-size:.85em">• Movement/camera/combat SM/Heat/Ledger/OpenLine/Cornered Fury/Mission SM all implemented as services<br>• Enemy AI, vehicles, traffic, inventory: NOT_STARTED</td>
+<td style="font-size:.85em">Enemy AI perception+nav; inventory; vehicles</td>
+<td>—</td></tr><tr>
+<td><b>P09</b></td><td>P09-M1</td><td>Warehouse safehouse</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em">Bed/workbench/phone/armory/punching bag/mirror/yard</td>
+<td>—</td></tr><tr>
+<td><b>P10</b></td><td>P10-M1</td><td>Opening + cinematic presentation</td>
+<td style="background:#e7c17c"><b>IN_PROGRESS</b></td>
+<td style="font-size:.85em">• Boot.tscn: D'YOUNGS→LEVERAGE→CINDER CITY→cinematic subtitle→Ashfield, advance/skip work; screenshots auto_00-09 captured<br>• Full ~30s cinematic with camera/dialogue/music: not produced</td>
+<td style="font-size:.85em">Expand cinematic to 30s+ with camera moves + dialogue + music cue</td>
+<td>—</td></tr><tr>
+<td><b>P11</b></td><td>P11-M01</td><td>M01 The Empty Room</td>
+<td style="background:#9ed6ad"><b>PASS</b></td>
+<td style="font-size:.85em">• data/missions/M01.json (7 objectives, branch, validator OK); 6 interactables wired in Ashfield.gd; debt-token consequence on complete</td>
+<td style="font-size:.85em"></td>
+<td>e783b63</td></tr><tr>
+<td><b>P11</b></td><td>P11-M02</td><td>M02 The Collection Route</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P11</b></td><td>P11-M03</td><td>M03 A Name in the Wall</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P11</b></td><td>P11-M04</td><td>M04 No Safe Address</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P11</b></td><td>P11-M05</td><td>M05 The Man Who Counts</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P11</b></td><td>P11-M06</td><td>M06 Knuckles' Arithmetic</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P11</b></td><td>P11-M07</td><td>M07 A Debt of Blood</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P11</b></td><td>P11-M08</td><td>M08 The First Ledger (boss)</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P11</b></td><td>P11-M09</td><td>M09-M16 Harbor Row</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P12</b></td><td>P12-M1</td><td>M17-M32 Neon Mile + Hollows</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P13</b></td><td>P13-M1</td><td>M33-M48 Foundry + Crown Square (incl. M38 betrayal, M46 reveal, M48 finale)</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P14</b></td><td>P14-M1</td><td>Six playable interludes</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P15</b></td><td>P15-M1</td><td>Four endings</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P16</b></td><td>P16-M1</td><td>Audio/music/voice completion</td>
+<td style="background:#f28b83"><b>BLOCKED_EXTERNAL</b></td>
+<td style="font-size:.85em">• No audio device; dummy driver</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P17</b></td><td>P17-M1</td><td>Complete UI/input/mobile experience</td>
+<td style="background:#e7c17c"><b>IN_PROGRESS</b></td>
+<td style="font-size:.85em">• HUD + TouchControls + Boot UI exist; main menu/pause/map/inventory/armory/safehouse UI not built</td>
+<td style="font-size:.85em">Main menu + pause + settings; landscape safe-area validation</td>
+<td>—</td></tr><tr>
+<td><b>P18</b></td><td>P18-M1</td><td>Full campaign integration regression</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr><tr>
+<td><b>P19</b></td><td>P19-M1</td><td>iOS export route (Mac/Xcode)</td>
+<td style="background:#f28b83"><b>BLOCKED_EXTERNAL</b></td>
+<td style="font-size:.85em">• Host is Linux (uname confirms); no xcodebuild, no codesign, no macOS<br>• Spec: 'requires a macOS computer with Xcode and export templates'<br>• Spec: 'mark signed App Store export BLOCKED pending a legitimate Mac/Xcode build operator. Do not falsely report an IPA'</td>
+<td style="font-size:.85em">No macOS/Xcode environment; no physical iPhone 13 mini / iPhone 16</td>
+<td>—</td></tr><tr>
+<td><b>P19</b></td><td>P19-M2</td><td>Xogot in-app playtest route</td>
+<td style="background:#c9a0e0"><b>UNVERIFIED</b></td>
+<td style="font-size:.85em">• Spec permits Xogot playtesting without Mac; no Xogot/iPhone device available in sandbox</td>
+<td style="font-size:.85em">Acquire Xogot on an iPhone OR mark UNVERIFIED; cannot fabricate</td>
+<td>—</td></tr><tr>
+<td><b>P19</b></td><td>P19-M3</td><td>Performance profiling (Instruments)</td>
+<td style="background:#f28b83"><b>BLOCKED_EXTERNAL</b></td>
+<td style="font-size:.85em">• Spec: 'must not fabricate Instruments evidence; use runtime telemetry'</td>
+<td style="font-size:.85em">No Mac/Xcode</td>
+<td>—</td></tr><tr>
+<td><b>P19</b></td><td>P19-M4</td><td>Runtime telemetry fallback</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em">Implement in-engine frame-time/CPU/memory sampler that runs on Linux headless+Xvfb (the permitted fallback per spec)</td>
+<td>—</td></tr><tr>
+<td><b>P20</b></td><td>P20-M1</td><td>Release candidate + final verification matrix</td>
+<td style="background:#6b7785"><b>NOT_STARTED</b></td>
+<td style="font-size:.85em">—</td>
+<td style="font-size:.85em"></td>
+<td>—</td></tr></table></body></html>
