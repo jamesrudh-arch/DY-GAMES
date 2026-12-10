@@ -1,0 +1,129 @@
+{
+  "id": "M38",
+  "title": "The Switch",
+  "district": "FOUNDRY",
+  "act": 3,
+  "canon_purpose": "THE BETRAYAL. Nina Okafor (Switch) has been Marcus's ally since M13. But Vane has her sister. Vane forces Nina to bring Marcus to a Foundry catwalk trap. Nina fights Marcus (Grappling, her discipline) under Vane's coercion \u2014 she apologises the entire time. Boss fight: Nina. Marcus CANNOT kill her (game prevents it \u2014 she surrenders at 0 health). After the fight, Vane's men take Marcus's Blue Ledger evidence and Theo's ledger scraps. Marcus loses a major asset. Nina escapes, ashamed. THE CAMPAIGN PIVOTS HERE.",
+  "characters": [
+    "Marcus",
+    "Nina Okafor (Switch)",
+    "Vane's men x2 (cutscene)",
+    "Vane (voice over comms)"
+  ],
+  "location": "Foundry catwalk, high above the main floor",
+  "min_duration_min": 15,
+  "objectives": [
+    {
+      "id": "obj_nina_calls_meet",
+      "text": "Nina Open Lines Marcus \u2014 urgent meet at Foundry catwalk",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_go_to_catwalk",
+      "text": "Go to the Foundry catwalk",
+      "requires": [
+        "obj_nina_calls_meet"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_meet_nina",
+      "text": "Meet Nina \u2014 she's shaking, armed",
+      "requires": [
+        "obj_go_to_catwalk"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_nina_confession",
+      "text": "Nina confesses: Vane has her sister; she has to fight Marcus",
+      "requires": [
+        "obj_meet_nina"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_phase_1_grappling",
+      "text": "Phase 1: Nina Grappling \u2014 she apologises throughout",
+      "requires": [
+        "obj_nina_confession"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_phase_2_desperate",
+      "text": "Phase 2: Nina fights desperately (Vane watching)",
+      "requires": [
+        "obj_phase_1_grappling"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_phase_3_cornered",
+      "text": "Phase 3: forced Cornered Fury \u2014 but Marcus cannot kill Nina",
+      "requires": [
+        "obj_phase_2_desperate"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_nina_surrenders",
+      "text": "Nina surrenders at 0 health \u2014 Vane's men take the Blue Ledger evidence",
+      "requires": [
+        "obj_phase_3_cornered"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_vane_taunt",
+      "text": "Hear Vane's voice over comms \u2014 'Thank you, Marcus. You've been very useful.'",
+      "requires": [
+        "obj_nina_surrenders"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_nina_escapes",
+      "text": "Nina escapes, ashamed \u2014 Marcus loses major assets",
+      "requires": [
+        "obj_vane_taunt"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_aftermath_alone",
+      "text": "Aftermath: Marcus is alone on the catwalk \u2014 campaign pivots",
+      "requires": [
+        "obj_nina_escapes"
+      ],
+      "kind": "interact"
+    }
+  ],
+  "required_objectives": [
+    "obj_nina_calls_meet",
+    "obj_go_to_catwalk",
+    "obj_meet_nina",
+    "obj_nina_confession",
+    "obj_phase_1_grappling",
+    "obj_phase_2_desperate",
+    "obj_phase_3_cornered",
+    "obj_nina_surrenders",
+    "obj_vane_taunt",
+    "obj_nina_escapes",
+    "obj_aftermath_alone"
+  ],
+  "branch": null,
+  "persistent_consequence": "PERMANENT. Marcus loses the Blue Ledger evidence + Theo's ledger scraps. Nina trust set to -10 (she betrayed him, even under coercion). Story flag m38_nina_betrayal = true. The m13_help_switch flag matters here: if Marcus helped Nina in M13, the post-betrayal dialogue is different (she cries; she promises to make it right). M44 (Crown Square) will check m38_nina_betrayal + m13_help_switch to determine if Nina returns. M39 unlocks: Marcus must recover from the loss.",
+  "gameplay_tags": [
+    "boss_grappling",
+    "cornered_fury_forced",
+    "permanent",
+    "story_flag:m38_nina_betrayal",
+    "the_betrayal",
+    "campaign_pivot",
+    "no_kill_boss",
+    "conditional_dialogue:m13_help_switch"
+  ],
+  "asset_requirements": "Foundry catwalk (high, dramatic lighting); Nina NPC (boss, Grappling, emotional variant); Vane's men NPCs (cutscene only); voice-over audio for Vane (BLOCKED \u2014 text subtitle fallback)."
+}

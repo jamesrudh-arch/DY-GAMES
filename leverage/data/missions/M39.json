@@ -1,0 +1,121 @@
+{
+  "id": "M39",
+  "title": "Aftermath",
+  "district": "FOUNDRY",
+  "act": 3,
+  "canon_purpose": "Marcus recovers. He's lost the Blue Ledger evidence, but he still has his contacts. Linh, Big Pete, Mendez, Mags, Salim, Yuki (if M15 ally), Diego (if M07 spare), Pulse (if M21 rescue) \u2014 Marcus's network is still intact. Marcus calls them all. They agree to help him rebuild. Linh reveals Sully's vulnerability: Sully has a daughter in a Crown Square private school \u2014 leverage.",
+  "characters": [
+    "Marcus",
+    "Linh",
+    "Big Pete",
+    "Father Mendez",
+    "Mags",
+    "Salim",
+    "Yuki (conditional)",
+    "Diego (conditional)",
+    "DJ Pulse (conditional)"
+  ],
+  "location": "Union hall (rally point)",
+  "min_duration_min": 10,
+  "objectives": [
+    {
+      "id": "obj_return_union_hall",
+      "text": "Return to the union hall",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_call_linh",
+      "text": "Call Linh \u2014 she's still in",
+      "requires": [
+        "obj_return_union_hall"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_call_big_pete",
+      "text": "Call Big Pete \u2014 union backs Marcus",
+      "requires": [
+        "obj_return_union_hall"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_call_mendez",
+      "text": "Call Mendez \u2014 Hollows backs Marcus",
+      "requires": [
+        "obj_return_union_hall"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_call_mags",
+      "text": "Call Mags \u2014 Ashfield backs Marcus",
+      "requires": [
+        "obj_return_union_hall"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_call_salim",
+      "text": "Call Salim \u2014 Harbor Row backs Marcus",
+      "requires": [
+        "obj_return_union_hall"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_call_yuki",
+      "text": "[If M15 ally] Call Yuki \u2014 she's still in",
+      "requires": [
+        "obj_return_union_hall"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_call_diego",
+      "text": "[If M07 spare] Call Diego \u2014 Harbor Row backchannels open",
+      "requires": [
+        "obj_return_union_hall"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_call_pulse",
+      "text": "[If M21 rescue] Call Pulse \u2014 Neon Mile backchannels open",
+      "requires": [
+        "obj_return_union_hall"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_linh_sully_vulnerability",
+      "text": "Linh reveals Sully's vulnerability: his daughter in Crown Square private school",
+      "requires": [
+        "obj_call_linh"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_return_union_hall",
+    "obj_call_linh",
+    "obj_call_big_pete",
+    "obj_call_mendez",
+    "obj_call_mags",
+    "obj_call_salim",
+    "obj_linh_sully_vulnerability"
+  ],
+  "branch": null,
+  "persistent_consequence": "Marcus's network confirmed. Sully's vulnerability (his daughter) becomes leverage for M40 boss fight. Conditional contacts (Yuki, Diego, Pulse) appear in M44 Crown Square if their flags are set. Story thread sully_vulnerability opened.",
+  "gameplay_tags": [
+    "recovery",
+    "dialogue",
+    "network_rally",
+    "conditional_dialogue:m15_yuki_ally",
+    "conditional_dialogue:m07_spare",
+    "conditional_dialogue:m21_pulse_rescue",
+    "story_thread:sully_vulnerability"
+  ],
+  "asset_requirements": "Union hall (return visit); phone-call UI for 5-8 contacts; no combat."
+}

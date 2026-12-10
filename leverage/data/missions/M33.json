@@ -1,0 +1,110 @@
+{
+  "id": "M33",
+  "title": "Iron Mountain",
+  "district": "FOUNDRY",
+  "act": 3,
+  "canon_purpose": "Act 3 opens. Marcus arrives in Foundry \u2014 the industrial heart of Cinder City. Big Pete is the union foreman; Linh is a welder and union organiser (M11 intel route OR M29 absolve route gives her contact). The union is being crushed by Vane's man Sully (M23 deal route OR M26 Sook confirms name). Marcus's goal: build leverage on Sully to find the shipments ledger. First Foundry mission: meet Linh, win the union's trust by helping break up a Vane scab confrontation.",
+  "characters": [
+    "Marcus",
+    "Big Pete",
+    "Linh",
+    "Vane scabs x2"
+  ],
+  "location": "Foundry main gate + union hall",
+  "min_duration_min": 12,
+  "objectives": [
+    {
+      "id": "obj_arrive_foundry",
+      "text": "Arrive at Foundry (interlude I4 transition)",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_find_union_hall",
+      "text": "Find the union hall",
+      "requires": [
+        "obj_arrive_foundry"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_meet_big_pete",
+      "text": "Meet Big Pete (union foreman)",
+      "requires": [
+        "obj_find_union_hall"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_hear_union_brief",
+      "text": "Hear the union brief: Vane scabs breaking the strike",
+      "requires": [
+        "obj_meet_big_pete"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_meet_linh",
+      "text": "Meet Linh (welder, organiser) \u2014 she recognises Marcus if M11 intel or M29 absolve",
+      "requires": [
+        "obj_hear_union_brief"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_go_to_main_gate",
+      "text": "Go to the Foundry main gate \u2014 Vane scabs confronting workers",
+      "requires": [
+        "obj_meet_linh"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_scab_combat",
+      "text": "Fight off 2 Vane scabs",
+      "requires": [
+        "obj_go_to_main_gate"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_report_pete",
+      "text": "Report back to Pete \u2014 union trust +5",
+      "requires": [
+        "obj_scab_combat"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_linh_sully_hook",
+      "text": "Linh gives Marcus the Sully hook \u2014 he runs the Foundry for Vane",
+      "requires": [
+        "obj_report_pete"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_arrive_foundry",
+    "obj_find_union_hall",
+    "obj_meet_big_pete",
+    "obj_hear_union_brief",
+    "obj_meet_linh",
+    "obj_go_to_main_gate",
+    "obj_scab_combat",
+    "obj_report_pete",
+    "obj_linh_sully_hook"
+  ],
+  "branch": null,
+  "persistent_consequence": "Foundry arc opened. Linh trust +5 (Open Line). Sully identified as the Vane Foundry lieutenant. Big Pete becomes a recurring contact. M34 unlocks: Linh knows about the Engineer.",
+  "gameplay_tags": [
+    "investigate",
+    "combat",
+    "act_3_opening",
+    "introduce_npc:big_pete",
+    "introduce_npc:linh_confirmed",
+    "introduce_district:foundry",
+    "story_thread:sully_confirmed"
+  ],
+  "asset_requirements": "Foundry main gate (industrial, smokestacks); union hall interior; 2 scab NPCs (Brawler variants); Big Pete NPC (large, tired); Linh NPC (welder, mid-30s)."
+}

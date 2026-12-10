@@ -1,0 +1,101 @@
+{
+  "id": "M37",
+  "title": "The Long Shift",
+  "district": "FOUNDRY",
+  "act": 3,
+  "canon_purpose": "Industrial set-piece. Marcus, Linh, and 2 union workers infiltrate the Foundry during a shift change to steal the Engineer's furnace component manifest. The Foundry is fully operational \u2014 molten metal, conveyor lines, sparks. Marcus must use environmental combat (Grappling throws into machinery, Weapon Fighting with pipes) to clear a path. The manifest reveals the furnace is for cremating bodies \u2014 Vane's 'special shipments' are people.",
+  "characters": [
+    "Marcus",
+    "Linh",
+    "Union workers x2",
+    "Sully's enforcers x4"
+  ],
+  "location": "Foundry main floor (operational)",
+  "min_duration_min": 14,
+  "objectives": [
+    {
+      "id": "obj_plan_shift_infiltration",
+      "text": "Plan the shift-change infiltration with Linh",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_enter_foundry_shift",
+      "text": "Enter the Foundry during shift change",
+      "requires": [
+        "obj_plan_shift_infiltration"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_combat_conveyor",
+      "text": "Combat: clear the conveyor line area (2 enforcers)",
+      "requires": [
+        "obj_enter_foundry_shift"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_combat_molten",
+      "text": "Combat: clear the molten metal pour area (2 enforcers) \u2014 environmental kills possible",
+      "requires": [
+        "obj_combat_conveyor"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_find_manifest_office",
+      "text": "Find the manifest office",
+      "requires": [
+        "obj_combat_molten"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_steal_manifest",
+      "text": "Steal the furnace component manifest",
+      "requires": [
+        "obj_find_manifest_office"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_read_manifest_horror",
+      "text": "Read the manifest \u2014 the furnace is for cremating bodies. Vane's 'special shipments' are people.",
+      "requires": [
+        "obj_steal_manifest"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_escape_foundry_active",
+      "text": "Escape the active Foundry (alarm raised)",
+      "requires": [
+        "obj_read_manifest_horror"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_plan_shift_infiltration",
+    "obj_enter_foundry_shift",
+    "obj_combat_conveyor",
+    "obj_combat_molten",
+    "obj_find_manifest_office",
+    "obj_steal_manifest",
+    "obj_read_manifest_horror",
+    "obj_escape_foundry_active"
+  ],
+  "branch": null,
+  "persistent_consequence": "HORROR REVELATION: Vane's 'special shipments' are people. The furnace is for body disposal. Theo was investigating this \u2014 that's why he was disappeared. Story thread theo_shipment_confirmed becomes theo_shipment_horror. Blue Ledger link added. M38 unlocks: Marcus knows too much \u2014 Vane moves against him through Nina.",
+  "gameplay_tags": [
+    "combat",
+    "weapon:pipe",
+    "environmental_combat",
+    "revelation",
+    "blue_ledger_link",
+    "story_thread:theo_shipment_horror",
+    "horror_revelation"
+  ],
+  "asset_requirements": "Operational Foundry floor (molten metal, conveyors, sparks); 4 enforcer NPCs; manifest document prop; environmental hazards (molten pit, conveyor, steam pipes)."
+}

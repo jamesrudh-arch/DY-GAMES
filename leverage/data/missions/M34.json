@@ -1,0 +1,109 @@
+{
+  "id": "M34",
+  "title": "The Engineer",
+  "district": "FOUNDRY",
+  "act": 3,
+  "canon_purpose": "Linh tells Marcus about the Engineer \u2014 a mysterious Vane operative building something in the Foundry basement. Marcus infiltrates the Foundry at night to find out what. Stealth mission: avoid Sully's patrols, reach the basement, observe the Engineer at work. The Engineer is building an industrial furnace \u2014 for what? Marcus photographs the plans. The Engineer notices something \u2014 Marcus must escape before being identified.",
+  "characters": [
+    "Marcus",
+    "Linh (radio)",
+    "The Engineer",
+    "Sully's patrols x2"
+  ],
+  "location": "Foundry interior + basement engineering lab",
+  "min_duration_min": 13,
+  "objectives": [
+    {
+      "id": "obj_linh_engineer_brief",
+      "text": "Linh briefs Marcus on the Engineer \u2014 building something in the basement",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_infiltrate_foundry_night",
+      "text": "Infiltrate the Foundry at night",
+      "requires": [
+        "obj_linh_engineer_brief"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_avoid_patrol_1",
+      "text": "Avoid Sully's patrol 1 (factory floor)",
+      "requires": [
+        "obj_infiltrate_foundry_night"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_avoid_patrol_2",
+      "text": "Avoid Sully's patrol 2 (stairwell)",
+      "requires": [
+        "obj_avoid_patrol_1"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_find_basement",
+      "text": "Find the basement engineering lab",
+      "requires": [
+        "obj_avoid_patrol_2"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_observe_engineer",
+      "text": "Observe the Engineer at work \u2014 building an industrial furnace",
+      "requires": [
+        "obj_find_basement"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_photograph_plans",
+      "text": "Photograph the furnace plans (5 pages)",
+      "requires": [
+        "obj_observe_engineer"
+      ],
+      "kind": "interact_count",
+      "count": 5
+    },
+    {
+      "id": "obj_engineer_alert",
+      "text": "The Engineer notices something \u2014 escape!",
+      "requires": [
+        "obj_photograph_plans"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_escape_foundry",
+      "text": "Escape the Foundry before being identified",
+      "requires": [
+        "obj_engineer_alert"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_linh_engineer_brief",
+    "obj_infiltrate_foundry_night",
+    "obj_avoid_patrol_1",
+    "obj_avoid_patrol_2",
+    "obj_find_basement",
+    "obj_observe_engineer",
+    "obj_photograph_plans",
+    "obj_engineer_alert",
+    "obj_escape_foundry"
+  ],
+  "branch": null,
+  "persistent_consequence": "Marcus has photographs of the furnace plans \u2014 but doesn't yet know what they're for. Blue Ledger link added. The Engineer is now a known entity (M40 boss). Story thread opened: vane_furnace_project.",
+  "gameplay_tags": [
+    "stealth",
+    "infiltrate",
+    "introduce_npc:the_engineer",
+    "blue_ledger_link",
+    "story_thread:vane_furnace_project"
+  ],
+  "asset_requirements": "Foundry interior at night (industrial, dim, sparks); 2 patrol NPCs; basement lab (workbench, furnace prototype, blueprints); Engineer NPC (masked, focused); 5 photographable plans."
+}

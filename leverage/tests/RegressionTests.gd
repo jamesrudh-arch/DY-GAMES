@@ -44,6 +44,7 @@ func _ready() -> void:
         _run("mission_validator_m09_m16_ok", _test_mission_validator_m09_m16_ok)
         _run("mission_validator_m17_m24_ok", _test_mission_validator_m17_m24_ok)
         _run("mission_validator_m25_m32_ok", _test_mission_validator_m25_m32_ok)
+        _run("mission_validator_m33_m40_ok", _test_mission_validator_m33_m40_ok)
         _run("mission_validator_rejects_no_entry", _test_mission_validator_rejects)
         _run("mission_state_machine_complete", _test_mission_state_machine)
         _run("mission_m02_state_machine", _test_m02_state_machine)
@@ -56,6 +57,7 @@ func _ready() -> void:
         _run("mission_m09_m16_state_machine", _test_m09_m16_state_machine)
         _run("mission_m17_m24_state_machine", _test_m17_m24_state_machine)
         _run("mission_m25_m32_state_machine", _test_m25_m32_state_machine)
+        _run("mission_m33_m40_state_machine", _test_m33_m40_state_machine)
         _run("heat_incident_distinct_deltas", _test_heat_distinct)
         _run("openline_trust_gating", _test_openline_trust)
         _run("ledger_debt_token", _test_ledger_token)
@@ -474,6 +476,65 @@ func _test_m25_m32_state_machine() -> void:
                 "M30": ["obj_enter_pit","obj_meet_bookmaker","obj_match_1","obj_match_2","obj_match_3_drunken_master","obj_drunken_master_teaches","obj_bookmaker_trust","obj_leave_pit"],
                 "M31": ["obj_get_sook_betrayal_evidence","obj_confront_sook","obj_hear_sook_explanation","obj_decide_sook_fate","obj_leave_sook_apartment"],
                 "M32": ["obj_return_to_shelter","obj_hali_taunt","obj_guards_combat","obj_phase_1_staff","obj_phase_2_yard","obj_phase_3_cornered","obj_take_hali_ledger","obj_decide_hali_fate","obj_mendez_call","obj_leave_hollows"]
+        }
+        for mid in mission_required.keys():
+                _assert(MissionService.start(mid) == true, "start " + mid + " failed")
+                _assert(MissionService.active_id() == mid, "active not " + mid)
+                for o in mission_required[mid]:
+                        MissionService.complete_objective(o)
+                        _assert(MissionService.completed_objectives(mid).has(o), mid + " objective not recorded: " + o)
+                _assert(MissionService.is_mission_complete(mid), mid + " should be complete after all required objectives")
+
+func _test_mission_validator_m33_m40_ok() -> void:
+        # Sweep-validate all 8 Foundry missions — including M38 THE BETRAYAL
+        var branch_keys := {
+                "M33": null,                          # linear
+                "M34": null,                          # linear stealth
+                "M35": null,                          # linear dialogue
+                "M36": null,                          # linear combat tutorial
+                "M37": null,                          # linear environmental combat
+                "M38": null,                          # THE BETRAYAL — linear boss (no kill, no branch)
+                "M39": null,                          # linear recovery
+                "M40": "m40_sully_fate"               # dual-boss branch
+        }
+        for mid in ["M33","M34","M35","M36","M37","M38","M39","M40"]:
+                var path: String = "res://data/missions/" + mid + ".json"
+                var f := FileAccess.open(path, FileAccess.READ)
+                _assert(f != null, mid + ".json could not be opened")
+                if f == null: continue
+                var d: Variant = JSON.parse_string(f.get_as_text())
+                f.close()
+                _assert(d != null, mid + ".json could not be parsed")
+                if d == null: continue
+                _assert(MissionService.validate(d) == OK, mid + " should validate OK")
+                var dd: Dictionary = d
+                var expected: Variant = branch_keys[mid]
+                if expected == null:
+                        _assert(dd.get("branch", null) == null, mid + " should have null branch")
+                else:
+                        _assert(dd.has("branch") and dd["branch"].has("key"), mid + " missing branch key")
+                        _assert(dd["branch"]["key"] == expected, mid + " branch key mismatch")
+                _assert(dd["district"] == "FOUNDRY", mid + " should be in FOUNDRY district")
+                _assert(dd.has("canon_purpose") and dd["canon_purpose"].length() > 50, mid + " canon_purpose too short (stub?)")
+                _assert(dd.has("persistent_consequence") and dd["persistent_consequence"].length() > 30, mid + " missing persistent_consequence")
+                # M38-specific: verify THE BETRAYAL tags
+                if mid == "M38":
+                        _assert(dd["gameplay_tags"].has("the_betrayal"), "M38 must tag the_betrayal")
+                        _assert(dd["gameplay_tags"].has("campaign_pivot"), "M38 must tag campaign_pivot")
+                        _assert(dd["gameplay_tags"].has("no_kill_boss"), "M38 must tag no_kill_boss")
+                        _assert(dd["gameplay_tags"].has("story_flag:m38_nina_betrayal"), "M38 must set story_flag:m38_nina_betrayal")
+
+func _test_m33_m40_state_machine() -> void:
+        # Sweep-test all 8 Foundry missions
+        var mission_required := {
+                "M33": ["obj_arrive_foundry","obj_find_union_hall","obj_meet_big_pete","obj_hear_union_brief","obj_meet_linh","obj_go_to_main_gate","obj_scab_combat","obj_report_pete","obj_linh_sully_hook"],
+                "M34": ["obj_linh_engineer_brief","obj_infiltrate_foundry_night","obj_avoid_patrol_1","obj_avoid_patrol_2","obj_find_basement","obj_observe_engineer","obj_photograph_plans","obj_engineer_alert","obj_escape_foundry"],
+                "M35": ["obj_linh_sully_location","obj_go_to_canteen","obj_observe_sully","obj_approach_sully","obj_sully_offer","obj_refuse_sully","obj_sully_theo_hint","obj_leave_canteen"],
+                "M36": ["obj_linh_proposes_training","obj_accept_training","obj_training_round_1","obj_training_round_2","obj_training_round_3","obj_unlock_grappling","obj_live_exercise","obj_linh_thanks"],
+                "M37": ["obj_plan_shift_infiltration","obj_enter_foundry_shift","obj_combat_conveyor","obj_combat_molten","obj_find_manifest_office","obj_steal_manifest","obj_read_manifest_horror","obj_escape_foundry_active"],
+                "M38": ["obj_nina_calls_meet","obj_go_to_catwalk","obj_meet_nina","obj_nina_confession","obj_phase_1_grappling","obj_phase_2_desperate","obj_phase_3_cornered","obj_nina_surrenders","obj_vane_taunt","obj_nina_escapes","obj_aftermath_alone"],
+                "M39": ["obj_return_union_hall","obj_call_linh","obj_call_big_pete","obj_call_mendez","obj_call_mags","obj_call_salim","obj_linh_sully_vulnerability"],
+                "M40": ["obj_use_sully_daughter_leverage","obj_sully_refuses","obj_engineer_phase_1","obj_engineer_defeated","obj_sully_phase_2","obj_sully_phase_3","obj_take_foundry_ledger","obj_shut_down_furnace","obj_decide_sully_fate","obj_linh_call","obj_leave_foundry"]
         }
         for mid in mission_required.keys():
                 _assert(MissionService.start(mid) == true, "start " + mid + " failed")

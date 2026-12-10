@@ -1,0 +1,138 @@
+{
+  "id": "M40",
+  "title": "Engineer's End",
+  "district": "FOUNDRY",
+  "act": 3,
+  "canon_purpose": "Boss fight: The Engineer AND Sully. Marcus uses Sully's daughter as leverage (parley first, then combat when Sully refuses). The fight has two phases: Engineer first (with prototype furnace weapons), then Sully (Grappling + Weapon Fighting pipe). After the fight, Marcus takes the Foundry ledger \u2014 Foundry is unlocked past. The furnace is shut down (lives saved going forward). Campaign transitions to Crown Square (M41).",
+  "characters": [
+    "Marcus",
+    "The Engineer",
+    "Sully",
+    "Linh (radio support)",
+    "Big Pete (radio support)"
+  ],
+  "location": "Foundry basement + main floor (boss arena)",
+  "min_duration_min": 17,
+  "objectives": [
+    {
+      "id": "obj_use_sully_daughter_leverage",
+      "text": "Use Sully's daughter as leverage (parley attempt)",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_sully_refuses",
+      "text": "Sully refuses \u2014 combat begins",
+      "requires": [
+        "obj_use_sully_daughter_leverage"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_engineer_phase_1",
+      "text": "Phase 1: The Engineer with prototype furnace weapons \u2014 deplete to 0",
+      "requires": [
+        "obj_sully_refuses"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_engineer_defeated",
+      "text": "Engineer defeated",
+      "requires": [
+        "obj_engineer_phase_1"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_sully_phase_2",
+      "text": "Phase 2: Sully (Grappling + pipe) \u2014 deplete to 40%",
+      "requires": [
+        "obj_engineer_defeated"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_sully_phase_3",
+      "text": "Phase 3: Sully Cornered Fury \u2014 finish him",
+      "requires": [
+        "obj_sully_phase_2"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_take_foundry_ledger",
+      "text": "Take the Foundry ledger (district complete token)",
+      "requires": [
+        "obj_sully_phase_3"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_shut_down_furnace",
+      "text": "Shut down the furnace \u2014 lives saved going forward",
+      "requires": [
+        "obj_take_foundry_ledger"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_decide_sully_fate",
+      "text": "DECIDE: kill Sully or spare him (use daughter leverage)",
+      "requires": [
+        "obj_shut_down_furnace"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_linh_call",
+      "text": "Linh Open Lines \u2014 Foundry is ours; union celebrates",
+      "requires": [
+        "obj_decide_sully_fate"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_leave_foundry",
+      "text": "Leave Foundry for Crown Square (campaign transition)",
+      "requires": [
+        "obj_linh_call"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_use_sully_daughter_leverage",
+    "obj_sully_refuses",
+    "obj_engineer_phase_1",
+    "obj_engineer_defeated",
+    "obj_sully_phase_2",
+    "obj_sully_phase_3",
+    "obj_take_foundry_ledger",
+    "obj_shut_down_furnace",
+    "obj_decide_sully_fate",
+    "obj_linh_call",
+    "obj_leave_foundry"
+  ],
+  "branch": {
+    "key": "m40_sully_fate",
+    "prompt": "Kill Sully (closure, Heat +5, Exposure +1, leverage token) or spare him (use daughter leverage; he gives you Vane's Crown Square security protocols)?",
+    "options": {
+      "kill": "Kill Sully. Foundry Heat +5. Exposure +1. Leverage token. No Vane security protocols.",
+      "spare": "Spare Sully. Use daughter leverage. He gives you Vane's Crown Square security protocols (M45 easier). Mercy token."
+    }
+  },
+  "persistent_consequence": "Boss The Engineer AND Sully defeated \u2014 fifth district boss clear (dual boss). Foundry district 'unlocked past'. Furnace shut down \u2014 Vane's body disposal operation disrupted. Campaign transitions to Crown Square (M41). If spare route: Vane security protocols gained (M45 easier).",
+  "gameplay_tags": [
+    "boss_weapon:firearm",
+    "boss_grappling",
+    "cornered_fury_forced",
+    "branch:m40_sully_fate",
+    "district_complete:foundry",
+    "unlock_district:crown_square",
+    "transition_act_3",
+    "furnace_shut_down",
+    "dual_boss"
+  ],
+  "asset_requirements": "Foundry basement (return visit, boss arena); Engineer NPC (boss, furnace weapons); Sully NPC (boss, Grappling + pipe); furnace prop (shut-down interaction); Foundry ledger prop; campaign-transition cutscene."
+}

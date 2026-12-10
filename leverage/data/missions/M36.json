@@ -1,0 +1,99 @@
+{
+  "id": "M36",
+  "title": "Weld and Wire",
+  "district": "FOUNDRY",
+  "act": 3,
+  "canon_purpose": "Linh proposes the union teach Marcus Grappling discipline (the 5th and final combat discipline). Foundry workers use Grappling \u2014 close-quarters throws and slams, ideal for the Foundry's tight spaces. Marcus trains with Linh and a union wrestler. Three training rounds, then a 'live exercise' \u2014 a Vane scab tries to jump the union hall, Marcus must use Grappling to subdue without killing (no Heat spike).",
+  "characters": [
+    "Marcus",
+    "Linh",
+    "Union wrestler",
+    "Vane scab"
+  ],
+  "location": "Union hall back room (training mat)",
+  "min_duration_min": 11,
+  "objectives": [
+    {
+      "id": "obj_linh_proposes_training",
+      "text": "Linh proposes Grappling training \u2014 Foundry close-quarters style",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_accept_training",
+      "text": "Accept the training",
+      "requires": [
+        "obj_linh_proposes_training"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_training_round_1",
+      "text": "Training round 1: basic throws with the union wrestler",
+      "requires": [
+        "obj_accept_training"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_training_round_2",
+      "text": "Training round 2: counters and slams",
+      "requires": [
+        "obj_training_round_1"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_training_round_3",
+      "text": "Training round 3: environmental throws (using union hall props)",
+      "requires": [
+        "obj_training_round_2"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_unlock_grappling",
+      "text": "Grappling discipline unlocks",
+      "requires": [
+        "obj_training_round_3"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_live_exercise",
+      "text": "Live exercise: Vane scab jumps the union hall \u2014 subdue with Grappling (no kill)",
+      "requires": [
+        "obj_unlock_grappling"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_linh_thanks",
+      "text": "Linh thanks Marcus \u2014 union trust +10",
+      "requires": [
+        "obj_live_exercise"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_linh_proposes_training",
+    "obj_accept_training",
+    "obj_training_round_1",
+    "obj_training_round_2",
+    "obj_training_round_3",
+    "obj_unlock_grappling",
+    "obj_live_exercise",
+    "obj_linh_thanks"
+  ],
+  "branch": null,
+  "persistent_consequence": "Grappling discipline unlocked \u2014 5th and final discipline. Marcus now has all 5: Brawler, Kickboxing, Weapon Fighting, Drunken, Grappling. Linh trust +10 (high). Union becomes a strong ally. M37 unlocks: an industrial set-piece using environmental combat.",
+  "gameplay_tags": [
+    "combat_tutorial",
+    "grappling",
+    "unlock_discipline:grappling",
+    "trust:linh",
+    "union_ally"
+  ],
+  "asset_requirements": "Union hall back room (training mat, props for environmental throws); union wrestler NPC; Vane scab NPC; Grappling animations (throws, slams, counters)."
+}

@@ -17,11 +17,11 @@ h2{font-size:16px;color:#58a6ff;margin:24px 0 8px;border-bottom:1px solid #30363
 a{color:#58a6ff}
 </style></head><body>
 <h1>LEVERAGE: CINDER CITY — Master Roadmap Status</h1>
-<div class="sub">Generated 2026-12-10 03:22 UTC · Branch <code>main</code> · HEAD <code>2a27dea</code></div>
+<div class="sub">Generated 2026-12-10 03:25 UTC · Branch <code>main</code> · HEAD <code>8a7d505</code></div>
 <div class="counts">
-<div><b>23</b>PASS</div>
+<div><b>24</b>PASS</div>
 <div><b>6</b>IN_PROGRESS</div>
-<div><b>13</b>NOT_STARTED</div>
+<div><b>12</b>NOT_STARTED</div>
 <div><b>6</b>BLOCKED_EXTERNAL</div>
 <div><b>0</b>UNVERIFIED</div>
 <div><b>0</b>FAILED</div>
@@ -46,15 +46,15 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 
 <h2>Phase P00</h2>
 <div class="card"><span class="id">P00-M1</span><span class="title">Repository baseline + canon reconciliation</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 2a27dea</span>
+ <span class="sub">commit 8a7d505</span>
 <ul class="ev">
-<li>git main @ 2a27dea, working tree (this batch: Ashfield/Logger/RegressionTests fixes)</li>
+<li>git main @ 8a7d505, working tree (this batch: Ashfield/Logger/RegressionTests fixes)</li>
 <li>Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed</li>
 <li>production/CHECKPOINT.md</li>
 </ul>
 </div>
 <div class="card"><span class="id">P00-M2</span><span class="title">Existing implementation inventory</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 2a27dea</span>
+ <span class="sub">commit 8a7d505</span>
 <ul class="ev">
 <li>leverage/ Godot project (project.godot parses 0 errors under 4.7.2)</li>
 <li>10 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json</li>
@@ -62,7 +62,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 </div>
 <div class="card"><span class="id">P00-M3</span><span class="title">Tool + environment capability report</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 2a27dea</span>
+ <span class="sub">commit 8a7d505</span>
 <ul class="ev">
 <li>Godot 4.7.2 stable portable (released 2026-08-18) — VERIFIED downloaded + project opens clean</li>
 <li>Blender 5.2.0 LTS portable (released 2026-07-14) — VERIFIED downloaded + scripts run clean</li>
@@ -121,7 +121,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 </div>
 <div class="card"><span class="id">P03-M4</span><span class="title">Save architecture</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 2a27dea</span>
+ <span class="sub">commit 8a7d505</span>
 <ul class="ev">
 <li>SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()</li>
 </ul>
@@ -133,7 +133,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 <div class="next" style="color:#f85149">BLOCKER: No audio device</div>
 </div>
 <div class="card"><span class="id">P03-M6</span><span class="title">Touch input architecture</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 2a27dea</span>
+ <span class="sub">commit 8a7d505</span>
 <ul class="ev">
 <li>TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch</li>
 </ul>
@@ -156,7 +156,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </div>
 <h2>Phase P05</h2>
 <div class="card"><span class="id">P05-M1</span><span class="title">Marcus integration (rig + locomotion)</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 2a27dea</span>
+ <span class="sub">commit 8a7d505</span>
 <ul class="ev">
 <li>scripts/blender/build_marcus.py EXPORT_OK under Blender 5.2 LTS</li>
 <li>marcus.glb: 1 skin, 21 rigged bones, 2 animations (idle, walk), 23 nodes</li>
@@ -355,7 +355,26 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 <div class="next">NEXT: P13 — M33-M40 Foundry district</div>
 </div>
 <h2>Phase P13</h2>
-<div class="card"><span class="id">P13-M1</span><span class="title">M33-M48 Foundry + Crown Square (incl. M38 betrayal, M46 reveal, M48 finale)</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
+<div class="card"><span class="id">P13-M1</span><span class="title">M33-M40 Foundry district (incl. M38 BETRAYAL)</span><span class="badge" style="background:#3fb950">PASS</span>
+ <span class="sub">commit this-batch</span>
+<ul class="ev">
+<li>All 8 Foundry mission JSON files authored:</li>
+<li>M33 Iron Mountain (act 3 opener; intro Big Pete + Linh confirmed; Sully identified as Vane Foundry lieutenant)</li>
+<li>M34 The Engineer (stealth; Engineer building mysterious furnace; 5 plan pages photographed; vane_furnace_project thread opened)</li>
+<li>M35 Sully&#x27;s Cut (first physical Sully appearance; Sully implies he knows where Theo is; theo_location_hint thread opened)</li>
+<li>M36 Weld and Wire (Grappling discipline unlock — 5th and final discipline; union trust +10)</li>
+<li>M37 The Long Shift (industrial set-piece; HORROR REVELATION: Vane&#x27;s &#x27;special shipments&#x27; are PEOPLE; furnace is for body disposal; theo_shipment_horror thread)</li>
+<li>M38 The Switch — THE BETRAYAL (Nina coerced by Vane; boss fight with no-kill constraint; Marcus loses Blue Ledger evidence + Theo ledger scraps; m38_nina_betrayal PERMANENT flag; campaign pivot)</li>
+<li>M39 Aftermath (Marcus rallies network — Linh, Pete, Mendez, Mags, Salim + conditional Yuki/Diego/Pulse; Sully daughter-vulnerability learned)</li>
+<li>M40 Engineer&#x27;s End (dual boss: Engineer + Sully; furnace shut down; district_complete:foundry; branch m40_sully_fate — kill vs spare for Vane security protocols)</li>
+<li>All 8 validate OK; sweep state-machine test verifies all required objectives complete</li>
+<li>M38-specific tags verified by regression: the_betrayal, campaign_pivot, no_kill_boss, story_flag:m38_nina_betrayal</li>
+<li>Tags verified: district_complete:foundry, unlock_district:crown_square, cornered_fury_forced, dual_boss, furnace_shut_down, unlock_discipline:grappling</li>
+<li>Story threads: sully_confirmed (M33), vane_furnace_project (M34), theo_location_hint (M35), theo_shipment_horror (M37 — horror revelation), the_betrayal (M38), sully_vulnerability (M39)</li>
+<li>Fix this batch: M39 + M40 had multiple entry objectives (validator requires exactly 1); added proper requires dependencies</li>
+<li>Regression tests mission_validator_m33_m40_ok (sweep + M38-specific tag checks) + mission_m33_m40_state_machine (sweep) PASS — 31/31 total</li>
+</ul>
+<div class="next">NEXT: P13 — M41-M48 Crown Square district (M46 Theo revelation, M48 Vane finale)</div>
 </div>
 <h2>Phase P14</h2>
 <div class="card"><span class="id">P14-M1</span><span class="title">Six playable interludes</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>

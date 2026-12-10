@@ -1,0 +1,98 @@
+{
+  "id": "M35",
+  "title": "Sully's Cut",
+  "district": "FOUNDRY",
+  "act": 3,
+  "canon_purpose": "Sully (Vane Foundry lieutenant) makes his first physical appearance. He's at the Foundry workers' canteen, openly intimidating union leaders. Marcus goes to read him \u2014 to find leverage. Sully is calm, dangerous, well-dressed. He notices Marcus immediately. The conversation is a knife-fight in dialogue: Sully reveals he knows about Marcus's Ashfield/Harbor Row/Neon Mile/Hollows work. Sully offers Marcus a job \u2014 come work for Vane. Marcus refuses. Sully implies he knows where Theo is.",
+  "characters": [
+    "Marcus",
+    "Sully",
+    "Union leaders (background)"
+  ],
+  "location": "Foundry workers' canteen",
+  "min_duration_min": 9,
+  "objectives": [
+    {
+      "id": "obj_linh_sully_location",
+      "text": "Linh tells Marcus Sully is at the canteen",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_go_to_canteen",
+      "text": "Go to the workers' canteen",
+      "requires": [
+        "obj_linh_sully_location"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_observe_sully",
+      "text": "Observe Sully intimidating union leaders",
+      "requires": [
+        "obj_go_to_canteen"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_approach_sully",
+      "text": "Approach Sully \u2014 he's been expecting you",
+      "requires": [
+        "obj_observe_sully"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_sully_offer",
+      "text": "Hear Sully's offer: work for Vane",
+      "requires": [
+        "obj_approach_sully"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_refuse_sully",
+      "text": "Refuse Sully's offer",
+      "requires": [
+        "obj_sully_offer"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_sully_theo_hint",
+      "text": "Sully implies he knows where Theo is",
+      "requires": [
+        "obj_refuse_sully"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_leave_canteen",
+      "text": "Leave the canteen \u2014 Sully lets you walk (for now)",
+      "requires": [
+        "obj_sully_theo_hint"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_linh_sully_location",
+    "obj_go_to_canteen",
+    "obj_observe_sully",
+    "obj_approach_sully",
+    "obj_sully_offer",
+    "obj_refuse_sully",
+    "obj_sully_theo_hint",
+    "obj_leave_canteen"
+  ],
+  "branch": null,
+  "persistent_consequence": "Sully is now Marcus's personal enemy. Sully's Theo hint feeds M38 (Nina will reveal what Sully knows). The vane_furnace_project is still mysterious. M36 unlocks: Linh proposes the union help Marcus learn Grappling.",
+  "gameplay_tags": [
+    "dialogue",
+    "intimidation",
+    "introduce_npc:sully_confirmed",
+    "story_thread:theo_location_hint",
+    "story_thread:sully_enemy"
+  ],
+  "asset_requirements": "Canteen interior (industrial, fluorescent); Sully NPC (well-dressed, calm, dangerous); union leader NPCs (background)."
+}
