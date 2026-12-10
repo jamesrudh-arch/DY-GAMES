@@ -1,0 +1,31 @@
+{
+  "id": "M06",
+  "title": "Knuckles' Arithmetic",
+  "district": "ASHFIELD",
+  "act": 1,
+  "canon_purpose": "Marcus goes to the tannery Pratt named. Knuckles Dunne introduces himself personally — a huge, calm man who explains 'the arithmetic' of debt collection: every debt has a price, and Theo's debt was knowledge. Knuckles offers Marcus a job: collect on three of Knuckles's own outstanding debts to prove loyalty, in exchange for Theo's location. Marcus refuses. Knuckles's men jump him. This is the campaign's enforced combat tutorial — Kickboxing discipline unlocks mid-fight after Marcus takes his first hit.",
+  "characters": ["Marcus", "Knuckles Dunne (first physical appearance)", "Tannery Thug x3"],
+  "location": "Old tannery, east edge of Ashfield",
+  "min_duration_min": 14,
+  "objectives": [
+    { "id": "obj_approach_tannery", "text": "Approach the tannery (cautious entry)", "requires": [], "kind": "reach_trigger" },
+    { "id": "obj_meet_knuckles", "text": "Meet Knuckles Dunne inside", "requires": ["obj_approach_tannery"], "kind": "interact" },
+    { "id": "obj_hear_arithmetic", "text": "Hear Knuckles's 'arithmetic' speech (the price of debt)", "requires": ["obj_meet_knuckles"], "kind": "dialogue" },
+    { "id": "obj_refuse_offer", "text": "Refuse Knuckles's offer to collect for him", "requires": ["obj_hear_arithmetic"], "kind": "dialogue" },
+    { "id": "obj_first_ambush", "text": "Survive the first wave (3 thugs) — COMBAT TUTORIAL", "requires": ["obj_refuse_offer"], "kind": "combat" },
+    { "id": "obj_unlock_kickboxing", "text": "Kickboxing discipline unlocks after first hit taken", "requires": ["obj_first_ambush"], "kind": "interact" },
+    { "id": "obj_second_ambush", "text": "Survive the second wave (2 thugs + baton) using Kickboxing", "requires": ["obj_unlock_kickboxing"], "kind": "combat" },
+    { "id": "obj_face_knuckles", "text": "Face Knuckles directly — he tests Marcus himself (no win condition; lasts 20 seconds)", "requires": ["obj_second_ambush"], "kind": "combat" },
+    { "id": "obj_knuckles_stops", "text": "Knuckles stops the fight — 'You count. I'll remember that.'", "requires": ["obj_face_knuckles"], "kind": "dialogue" },
+    { "id": "obj_leave_tannery", "text": "Leave the tannery (Knuckles lets you walk)", "requires": ["obj_knuckles_stops"], "kind": "reach_trigger" }
+  ],
+  "required_objectives": [
+    "obj_approach_tannery","obj_meet_knuckles","obj_hear_arithmetic","obj_refuse_offer",
+    "obj_first_ambush","obj_unlock_kickboxing","obj_second_ambush","obj_face_knuckles",
+    "obj_knuckles_stops","obj_leave_tannery"
+  ],
+  "branch": null,
+  "persistent_consequence": "Kickboxing discipline unlocked (added to player.discipline_unlocked). Knuckles respects Marcus (story flag m06_knuckles_respect) — this gates a later dialogue option at M08 boss fight. Knuckles knows Marcus won't be collected from; he becomes a personal target. M07 (A Debt of Blood) unlocks.",
+  "gameplay_tags": ["combat_tutorial", "unlock_discipline:kickboxing", "introduce_boss:knuckles", "story_flag:m06_knuckles_respect", "no_branch"],
+  "asset_requirements": "Tannery interior (industrial, dim, single hanging bulb); Knuckles NPC (huge, calm — unique Blender-authored mesh); 5 thug NPC spawns; combat arena with environmental props (hooks, chains, tables); tutorial UI prompts for Brawler→Kickboxing switch; 20-second survival timer for the Knuckles phase."
+}

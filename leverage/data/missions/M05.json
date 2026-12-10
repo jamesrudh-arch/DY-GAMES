@@ -1,0 +1,35 @@
+{
+  "id": "M05",
+  "title": "The Man Who Counts",
+  "district": "ASHFIELD",
+  "act": 1,
+  "canon_purpose": "Calloway's boss surfaces — a thin, nervous man named Pratt who runs collections on behalf of Knuckles Dunne. Marcus arranges a meeting at the Ashfield diner. Pratt tries to intimidate Marcus with the Vane name; Marcus uses the Theo ledger (from M03) to flip the conversation. Pratt reveals Knuckles runs collections out of the old tannery on the district's east edge, and that Theo was asking questions about a 'shipment' before he vanished.",
+  "characters": ["Marcus", "Calloway", "Pratt", "Diner Owner (Mrs. Reyes)"],
+  "location": "Ashfield diner, booth 4",
+  "min_duration_min": 9,
+  "objectives": [
+    { "id": "obj_get_call_from_calloway", "text": "Receive Calloway's call over the Open Line — he's scared", "requires": [], "kind": "dialogue" },
+    { "id": "obj_go_to_diner", "text": "Walk to the Ashfield diner (Calloway's call gives address)", "requires": ["obj_get_call_from_calloway"], "kind": "reach_trigger" },
+    { "id": "obj_find_booth_4", "text": "Find booth 4 — Pratt is already there", "requires": ["obj_go_to_diner"], "kind": "interact" },
+    { "id": "obj_sit_down", "text": "Sit down across from Pratt", "requires": ["obj_find_booth_4"], "kind": "interact" },
+    { "id": "obj_pry_for_knuckles", "text": "Pry Pratt for Knuckles's location (3 dialogue rounds)", "requires": ["obj_sit_down"], "kind": "interact_count", "count": 3 },
+    { "id": "obj_use_ledger_leverage", "text": "Use the Theo ledger (from M03) as leverage", "requires": ["obj_pry_for_knuckles"], "kind": "dialogue" },
+    { "id": "obj_learn_tannery", "text": "Learn the tannery location from Pratt", "requires": ["obj_use_ledger_leverage"], "kind": "interact" },
+    { "id": "obj_learn_shipment", "text": "Learn Theo was asking about a 'shipment' before he vanished", "requires": ["obj_use_ledger_leverage"], "kind": "interact" }
+  ],
+  "required_objectives": [
+    "obj_get_call_from_calloway","obj_go_to_diner","obj_find_booth_4","obj_sit_down",
+    "obj_pry_for_knuckles","obj_use_ledger_leverage","obj_learn_tannery","obj_learn_shipment"
+  ],
+  "branch": {
+    "key": "m05_pratt_fate",
+    "prompt": "Let Pratt walk (he owes you now), or make sure he can't warn Knuckles?",
+    "options": {
+      "let_walk": "Pratt owes Marcus a favour. Pratt trust +5. Pratt will warn Marcus before Knuckles's tannery ambush in M06.",
+      "silence": "Pratt is silenced (non-lethal). Heat +2. No warning for M06. Heat tier raised for next 2 missions."
+    }
+  },
+  "persistent_consequence": "Marcus learns the tannery location (unlocks M06). Theo's 'shipment' thread is opened — feeds the M38 betrayal revelation late game. Pratt becomes a recurring NPC if 'let_walk' was chosen.",
+  "gameplay_tags": ["dialogue", "intimidation", "introduce_npc:pratt", "branch:m05_pratt_fate", "unlock:m06_tannery", "story_thread:theo_shipment"],
+  "asset_requirements": "Diner interior (booth, counter, kitchen pass); Pratt NPC (thin, nervous variant); 3 dialogue rounds UI; leverage prompt modal; tannery location reveal notification."
+}
