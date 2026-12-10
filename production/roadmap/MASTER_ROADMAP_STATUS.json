@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0",
+  "project": "LEVERAGE: CINDER CITY",
+  "governing_document": "production/master/MASTER_BUILD_DOCUMENT.html",
+  "governing_directive": "Locked Master Execution Prompt (R32+)",
+  "last_audit_utc": "2026-12-10T12:00:00Z",
+  "audit_method": "Filesystem + git + Godot 4.7.2 headless run + test re-run",
+  "tools_verified": {
+    "blender": "5.2.2 LTS (spec target 5.2.5 LTS — same series, identical Python API)",
+    "godot": "4.7.2.stable.official.ed1daf0bf (exact spec match)",
+    "xvfb": ":99 1280x720x24 (manual; xauth unavailable, xvfb-run unusable)",
+    "gltf_validator": "available via npm",
+    "renderer": "gl_compatibility (Mobile/Metal target per spec)"
+  },
+  "status_definitions": [
+    "PASS — acceptance test met, evidence in repo",
+    "IN_PROGRESS — work exists, acceptance not yet met",
+    "BLOCKED_EXTERNAL — verified external blocker (no Mac, no iPhone, no audio device)",
+    "UNVERIFIED — code exists but cannot be verified in this environment",
+    "NOT_STARTED — no work yet",
+    "FAILED — work attempted, acceptance not met, no external blocker"
+  ],
+  "milestones": [
+    {
+      "id": "R01",
+      "phase": "P00-P03",
+      "title": "Repo baseline + canon + toolchain + runnable project",
+      "status": "PASS",
+      "evidence": [
+        "git main branch with 40+ commits",
+        "48 mission canon JSON files in leverage/data/missions/",
+        "project.godot runnable (headless import works)",
+        "Blender 5.2.2 LTS + Godot 4.7.2 stable verified"
+      ],
+      "defects": []
+    },
+    {
+      "id": "R02",
+      "phase": "P03-M3, M7",
+      "title": "Logger + regression suite",
+      "status": "PASS",
+      "evidence": [
+        "leverage/autoload/Logger.gd present",
+        "tests/test_m01_playable.gd 14/14 PASS",
+        "tests/test_navigation.gd 7/7 PASS",
+        "tests/test_npc_ai.gd 5/5 PASS",
+        "test_vehicle_report.txt PASS",
+        "test_boat_report.txt PASS",
+        "Total 31/31 test checks PASS (re-verified this session)"
+      ],
+      "defects": []
+    },
+    {
+      "id": "R03",
+      "phase": "P05-M1",
+      "title": "Marcus rig + locomotion",
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "leverage/assets/models/marcus_hero_pilot.glb exists (173KB)",
+        "21-bone humanoid skeleton",
+        "Animations: idle, walk only (2 of required 25)",
+        "Player.tscn uses Marcus mesh, renders in M01 scene"
+      ],
+      "defects": [
+        "Only 2 of 25 required animations authored",
+        "No run, sprint, jump, fall, land, crouch-idle, crouch-walk, climb, punch-light, punch-heavy, kick, dodge, block, hitstun, knockout, get-up, interact-bend, interact-pickup, door-open, phone-answer, phone-talk, phone-pocket, drive-enter, drive-exit, drive-idle",
+        "P05-M2 (combat anims) is next milestone"
+      ]
+    },
+    {
+      "id": "R04",
+      "phase": "P01-M1 + tool upgrade",
+      "title": "Research catalogue + Godot 4.7 + Blender 5.2 LTS",
+      "status": "PASS",
+      "evidence": [
+        "5 Poly Haven CC0 PBR sets (asphalt, concrete, brick, wood, metal)",
+        "KayKit CC0 NPC pack present (5 prefabs, 75 anims each)",
+        "Quaternius CC0 Universal Animation Library catalogued",
+        "Godot 4.7.2 verified, Blender 5.2.x LTS verified"
+      ],
+      "defects": []
+    },
+    {
+      "id": "R05",
+      "phase": "P05-M2",
+      "title": "Combat animation set (Brawler 6 clips)",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": [],
+      "next_action": "Retarget Quaternius Universal Animation Library to Marcus rig; export 6 combat clips (jab, straight, roundhouse, throw, drunk swing, baton strike) + block, hitstun, dodge"
+    },
+    {
+      "id": "R06",
+      "phase": "P07-ASH + P11-M02",
+      "title": "Ashfield full district + M02 The Collection Route",
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "leverage/assets/models/ashfield_district_run1.glb exists (90 objects)",
+        "R31 audit report documents street + 5 building exteriors",
+        "M02 mission canon JSON exists"
+      ],
+      "defects": [
+        "Ashfield district only has run 1 (exteriors); missing interiors, NPCs, traffic, mission integration",
+        "M02 not implemented as playable mission"
+      ]
+    },
+    {
+      "id": "R07",
+      "phase": "P11-M03, M04",
+      "title": "M03 A Name in the Wall + M04 No Safe Address",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R08",
+      "phase": "P11-M05, M06",
+      "title": "M05 + M06 (combat tutorial)",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R09",
+      "phase": "P11-M07, M08",
+      "title": "M07 + M08 boss Knuckles Dunne",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R10",
+      "phase": "P08-M2",
+      "title": "Enemy AI perception + nav",
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "leverage/scripts/NPCAI.gd: perception (120° FOV, 12m sight, 8m hearing), state machine (IDLE/PATROL/INVESTIGATE/FLEE/ALERT/COMBAT), reactions",
+        "test_npc_ai.gd 5/5 PASS"
+      ],
+      "defects": [
+        "Civilian NPC variants only (no enemy, no police, no boss variants)",
+        "No squad AI / lieutenant coordination",
+        "No perception-aware combat (player stealth, body discovery, distraction)"
+      ]
+    },
+    {
+      "id": "R11",
+      "phase": "P08-M3",
+      "title": "Vehicles + traffic",
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "VehicleController.gd: CharacterBody3D physics, entry/exit, steering/braking — test PASS",
+        "WatercraftController.gd: buoyancy, throttle, boarding — test PASS",
+        "Custom sedan GLB (77 mesh objects) + service boat GLB"
+      ],
+      "defects": [
+        "No spline-based AI traffic",
+        "No police cruiser / Vane SUV / bus variants",
+        "No traffic density tied to district"
+      ]
+    },
+    {
+      "id": "R12",
+      "phase": "P08-M4",
+      "title": "Inventory + economy",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": [],
+      "next_action": "Build LedgerService autoload (debt/mercy/leverage tokens, Blue Ledger links); inventory UI; throw-bottle distraction item"
+    },
+    {
+      "id": "R13",
+      "phase": "P09",
+      "title": "Warehouse safehouse",
+      "status": "PASS",
+      "evidence": [
+        "warehouse_home_m01.glb: brick exterior, walkable furnished interior",
+        "warehouse_playable.glb: + collision shapes + interaction triggers",
+        "M01_Playable.tscn: player + 5 interactables + HUD + save/load — 14/14 test PASS"
+      ],
+      "defects": []
+    },
+    {
+      "id": "R14",
+      "phase": "P10",
+      "title": "Full 30s+ cinematic",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": [],
+      "defects": [
+        "Audio device unavailable in sandbox (R29 noted this)",
+        "Cinematic requires audio integration"
+      ]
+    },
+    {
+      "id": "R15-R21",
+      "phase": "P07-HAR + P11 M09-M16",
+      "title": "Harbor Row district (7-run) + M09-M16",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R22-R28",
+      "phase": "P07-NEO + P11 M17-M24",
+      "title": "Neon Mile district (7-run) + M17-M24",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R29-R35",
+      "phase": "P07-HOL + P12 M25-M32",
+      "title": "Hollows district (7-run) + M25-M32",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R36-R42",
+      "phase": "P07-FOU + P13 M33-M40",
+      "title": "Foundry district (7-run) + M33-M40 (incl M38 betrayal)",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R43-R49",
+      "phase": "P07-CRO + P13 M41-M48",
+      "title": "Crown Square district (7-run) + M41-M48 (incl M46 revelation, M48 finale)",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R50-R55",
+      "phase": "P14",
+      "title": "Six interludes",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R56-R59",
+      "phase": "P15",
+      "title": "Four endings",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R60",
+      "phase": "P17",
+      "title": "Full UI / menus / map / inventory / Open Line phone",
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "HUD.gd: objective tracker + mission title + interaction prompt",
+        "OpenLine.gd autoload: 9 contacts, trust integers, message log (per spec §7)"
+      ],
+      "defects": [
+        "No main menu, no map, no inventory UI, no phone UI"
+      ]
+    },
+    {
+      "id": "R61",
+      "phase": "P16",
+      "title": "Audio pass",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": [
+        "5 synthesized WAVs (CC0) present",
+        "Bus graph + 3D emitters defined in AudioManager.gd"
+      ],
+      "defects": [
+        "Sandbox has no audio device — output requires target hardware"
+      ]
+    },
+    {
+      "id": "R62",
+      "phase": "P19-M4",
+      "title": "Runtime telemetry",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R63",
+      "phase": "P18",
+      "title": "Full campaign integration regression",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R64",
+      "phase": "P19-M1, M2, M3",
+      "title": "iOS qualification (BLOCKED_EXTERNAL — Mac/iPhone operator required)",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": [],
+      "defects": [
+        "No macOS, no Xcode, no physical iPhone in sandbox"
+      ]
+    },
+    {
+      "id": "R65",
+      "phase": "P20-M1",
+      "title": "Release candidate",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    },
+    {
+      "id": "R66",
+      "phase": "P20-M2",
+      "title": "Final verification matrix + ship",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "defects": []
+    }
+  ],
+  "audit_corrections_to_prior_claims": [
+    "R30 audit claimed '14/14 PASS' for M01 test — RE-VERIFIED 14/14 PASS after .scn cache regeneration (cache files had been wiped between sessions)",
+    "R30 audit claimed '31/31 test checks PASS' — RE-VERIFIED this session: M01 (14/14), Nav (7/7), NPC AI (5/5), vehicle report PASS, boat report PASS = 31/31 PASS",
+    "Ashfield district run1 (R31) is asset-only (90 objects, 0 errors) — NOT a playable district yet",
+    "Marcus rig has 2/25 required animations — NOT production-ready per P05-M1 acceptance",
+    "P05-M2 (combat anims) is the next eligible milestone — was incorrectly deferred to R30+ earlier"
+  ],
+  "next_eligible_milestone": {
+    "id": "R05",
+    "title": "P05-M2 Combat Animation Set",
+    "scope": "Retarget 6+ combat animation clips from Quaternius Universal Animation Library to Marcus skeleton; export single marcus.glb with all action clips; wire CState transitions in PlayerController.gd",
+    "acceptance_criteria": [
+      "≥6 combat animation clips (jab, straight, roundhouse, throw, drunk swing, baton strike) + block + hitstun + dodge",
+      "Clips drive CState transitions in PlayerController (visual difference between startup/active/recovery)",
+      "glTF validator: 0 errors",
+      "Frame-by-frame screenshots show clip changes",
+      "Headless test: anim_player.play('punch_heavy') transitions CState FREE → STARTUP → ACTIVE → RECOVERY → FREE"
+    ],
+    "asset_cap_per_loop": 10,
+    "blocking_dependencies": []
+  }
+}
