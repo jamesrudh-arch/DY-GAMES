@@ -1,0 +1,11 @@
+BOAT BUOYANCY + DRIVING TEST
+Date: { "year": 2026, "month": 12, "day": 10, "weekday": 4, "hour": 9, "minute": 41, "second": 47, "dst": false }
+
+max_speed_kmh: 43.2
+total_distance_m: 33.68
+y_range: -0.08 to 0.20
+floats: PASS
+moved_gt_3m: PASS
+accelerated_gt_5kmh: PASS
+
+OVERALL: PASS
