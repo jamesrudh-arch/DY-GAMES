@@ -1,0 +1,12 @@
+NPC AI PERCEPTION + STATE MACHINE TEST
+Date: { "year": 2026, "month": 12, "day": 10, "weekday": 4, "hour": 9, "minute": 57, "second": 9, "dst": false }
+
+patrol_start: PASS: NPC entered PATROL state
+no_omniscience: PASS: NPC doesn't see player at 20m (beyond range)
+perceives_player: PASS: NPC state=flee after seeing player
+state_transitions: PASS: 4 state transitions: idle->patrol, patrol->investigate, investigate->flee, flee->alert
+flee_reaction: PASS: NPC reached flee/patrol state (state=flee)
+
+state_log: idle->patrol, patrol->investigate, investigate->flee, flee->alert
+
+OVERALL: PASS
