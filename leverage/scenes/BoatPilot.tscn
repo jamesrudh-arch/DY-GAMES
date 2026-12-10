@@ -1,0 +1,59 @@
+[gd_scene load_steps=5 format=3 uid="uid://boatpilot01"]
+
+[ext_resource type="PackedScene" path="res://assets/models/service_boat_pilot.glb" id="1"]
+[ext_resource type="Shader" path="res://assets/shaders/water.gdshader" id="2"]
+[ext_resource type="Script" path="res://scripts/BoatPilotCam.gd" id="3"]
+
+[sub_resource type="ShaderMaterial" id="WaterMat"]
+render_priority = 0
+shader = ExtResource("2")
+shader_parameter/water_deep = Color(0.02, 0.06, 0.12, 1)
+shader_parameter/water_shallow = Color(0.08, 0.18, 0.28, 1)
+shader_parameter/foam_color = Color(0.85, 0.9, 0.95, 1)
+shader_parameter/wave_height = 0.25
+shader_parameter/wave_freq = 0.8
+shader_parameter/wave_speed = 0.8
+shader_parameter/foam_threshold = 0.7
+shader_parameter/time_scale = 1.0
+
+[sub_resource type="PlaneMesh" id="WaterPlane"]
+size = Vector2(60, 60)
+subdivide_width = 40
+subdivide_depth = 40
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.05, 0.08, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.15, 0.18, 0.22, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.2
+
+[node name="BoatPilot" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.6, 0.4, -0.7, 0, 0.8, 0.6, 0.7, -0.5, 0.4, 10, -10, 15)
+light_energy = 1.2
+light_color = Color(0.7, 0.75, 0.85, 1)
+shadow_enabled = true
+
+[node name="WaterSurface" type="MeshInstance3D" parent="."]
+mesh = SubResource("WaterPlane")
+material_override = SubResource("WaterMat")
+
+[node name="Shoreline" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+size = Vector3(60, 2, 5)
+material = SubResource("WaterMat")
+
+[node name="Boat" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -6, 4)
+script = ExtResource("3")
