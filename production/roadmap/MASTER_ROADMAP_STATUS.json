@@ -22,8 +22,8 @@
   },
   "status_counts": {
     "PASS": 4,
-    "IN_PROGRESS": 60,
-    "NOT_STARTED": 27,
+    "IN_PROGRESS": 72,
+    "NOT_STARTED": 15,
     "BLOCKED_EXTERNAL": 0,
     "UNVERIFIED": 0,
     "FAILED": 0,
@@ -276,9 +276,9 @@
       "id": "ASHFIELD",
       "missions": "M01-M08",
       "data_complete": true,
-      "scene_built": "PARTIAL (single test cell only)",
+      "scene_built": "YES (R16 ashfield_district.glb: 264 meshes, 5 mission locations)",
       "status": "IN_PROGRESS",
-      "tier_note": "T1+T2+T5_data for M01-M08; T3 only for M01 (test cell); R16 builds real district"
+      "tier_note": "T3 scene built (R16) + NPCs/vehicle spawned (R17/R18); T4 playable partial (M01); T5/T6 pending"
     },
     {
       "id": "HARBOR_ROW",
@@ -368,49 +368,49 @@
       "id": "I1",
       "name": "Prologue \u2014 Marcus intro",
       "canon_mention": "implied",
-      "scene_built": false,
-      "status": "NOT_STARTED",
-      "tier_note": "R15 builds playable scene"
+      "scene_built": true,
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (launches, advance/skip); T5/T6 pending"
     },
     {
       "id": "I2",
       "name": "M08\u2192M09 Harbor Row bus",
       "canon_mention": "YES (M09 canon_purpose)",
-      "scene_built": false,
-      "status": "NOT_STARTED",
-      "tier_note": "R15 builds playable scene"
+      "scene_built": true,
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (launches, advance/skip); T5/T6 pending"
     },
     {
       "id": "I3",
       "name": "M16\u2192M17 Neon Mile",
       "canon_mention": "implied",
-      "scene_built": false,
-      "status": "NOT_STARTED",
-      "tier_note": "R15 builds playable scene"
+      "scene_built": true,
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (launches, advance/skip); T5/T6 pending"
     },
     {
       "id": "I4",
       "name": "M24\u2192M25 Hollows",
       "canon_mention": "implied",
-      "scene_built": false,
-      "status": "NOT_STARTED",
-      "tier_note": "R15 builds playable scene"
+      "scene_built": true,
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (launches, advance/skip); T5/T6 pending"
     },
     {
       "id": "I5",
       "name": "M32\u2192M33 Foundry",
       "canon_mention": "implied",
-      "scene_built": false,
-      "status": "NOT_STARTED",
-      "tier_note": "R15 builds playable scene"
+      "scene_built": true,
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (launches, advance/skip); T5/T6 pending"
     },
     {
       "id": "I6",
       "name": "M40\u2192M41 Crown Square",
       "canon_mention": "implied",
-      "scene_built": false,
-      "status": "NOT_STARTED",
-      "tier_note": "R15 builds playable scene"
+      "scene_built": true,
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 scene built + T4 playable (launches, advance/skip); T5/T6 pending"
     }
   ],
   "gameplay_systems": [
@@ -428,7 +428,7 @@
       "data": true,
       "runtime": "PARTIAL (CState machine + 6 Brawler clips wired)",
       "status": "IN_PROGRESS",
-      "tier_note": "T4 partial \u2014 clips play; enemy AI not integrated"
+      "tier_note": "T4 \u2014 player melee hit detection damages NPCs; Heat raised on attack"
     },
     {
       "id": "SYS_FIREARMS",
@@ -443,8 +443,8 @@
       "name": "Stealth + detection",
       "data": false,
       "runtime": "NO",
-      "status": "NOT_STARTED",
-      "tier_note": "R18"
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 \u2014 crouch toggle + stealth_modifier reduces NPC sight range"
     },
     {
       "id": "SYS_COVER_TAKEDOWNS",
@@ -460,7 +460,7 @@
       "data": true,
       "runtime": "NO (HeatService data only)",
       "status": "IN_PROGRESS",
-      "tier_note": "T1+T2 only; runtime PENDING (R17)"
+      "tier_note": "T3+T4 \u2014 police spawn reactive to Heat>=20 in NPCSpawner.gd"
     },
     {
       "id": "SYS_HEAT",
@@ -475,40 +475,40 @@
       "name": "NPC perception + AI",
       "data": false,
       "runtime": "NO",
-      "status": "NOT_STARTED",
-      "tier_note": "R17"
+      "status": "IN_PROGRESS",
+      "tier_note": "T3+T4 \u2014 NPC.gd + NPCSpawner.gd runtime; civilians wander/flee, enemies aggro, police reactive to Heat"
     },
     {
       "id": "SYS_CIVILIAN_AI",
       "name": "Civilian AI",
       "data": false,
       "runtime": "NO",
-      "status": "NOT_STARTED",
-      "tier_note": "R17"
+      "status": "IN_PROGRESS",
+      "tier_note": "T3+T4 \u2014 civilian wander/flee in NPC.gd; 6 spawned in Ashfield"
     },
     {
       "id": "SYS_ENEMY_AI",
       "name": "Enemy AI",
       "data": false,
       "runtime": "NO",
-      "status": "NOT_STARTED",
-      "tier_note": "R17 (KayKit NPC prefabs available, 76 anims each)"
+      "status": "IN_PROGRESS",
+      "tier_note": "T3+T4 \u2014 enemy patrol/aggro/attack in NPC.gd; 3 spawned in Ashfield"
     },
     {
       "id": "SYS_TRAFFIC",
       "name": "Traffic + vehicles",
       "data": false,
       "runtime": "NO",
-      "status": "NOT_STARTED",
-      "tier_note": "R18"
+      "status": "IN_PROGRESS",
+      "tier_note": "T3 \u2014 Vehicle.gd + Vehicle.tscn; 1 vehicle spawned in Ashfield"
     },
     {
       "id": "SYS_DRIVING",
       "name": "Vehicle entry/exit/driving",
       "data": false,
       "runtime": "NO",
-      "status": "NOT_STARTED",
-      "tier_note": "R18"
+      "status": "IN_PROGRESS",
+      "tier_note": "T3+T4 \u2014 entry/exit/driving via interact; camera follows"
     },
     {
       "id": "SYS_INVENTORY",
@@ -639,5 +639,6 @@
     "R19: mission scene production + playable campaign integration",
     "R20: remaining 5 districts + activities",
     "R21: 4 ending sequences + UI + audio + final integration"
-  ]
+  ],
+  "r17_r18_progress": "R17 NPC AI + R18 combat/stealth/vehicle integrated. Ashfield spawns 6 civilians + 3 enemies + 1 vehicle; police reactive to Heat. Player melee hits NPCs; crouch enables stealth."
 }

@@ -94,6 +94,7 @@ const INTERACTABLES_M08 := [
 var player: Node = null
 var _branch_shown: bool = false
 var _active_mission: String = "M01"
+var _npc_spawner: Node = null
 
 const MISSION_INTERACTABLES := {
 	"M01": INTERACTABLES_M01,
@@ -143,6 +144,20 @@ func _ready() -> void:
 	Events.notification_shown.emit("%s · %s" % [_active_mission, MISSION_TITLES.get(_active_mission, "")])
 	Events.mission_completed.connect(_on_mission_complete)
 	Events.mission_objective_completed.connect(_on_obj_complete)
+	# R17: spawn the district's NPC population (civilians + enemies; police reactive to Heat)
+	_npc_spawner = load("res://scripts/NPCSpawner.gd").new()
+	add_child(_npc_spawner)
+	_npc_spawner.setup("ASHFIELD")
+	print("[ASHFIELD] NPCs spawned: ", _npc_spawner.npc_counts())
+	# R18: spawn a drivable vehicle on the main street + set district override for Heat
+	if player and player.has_method("set_district"):
+		player.set_district("ASHFIELD")
+	var vsc := load("res://scenes/Vehicle.tscn")
+	if vsc:
+		var vehicle: CharacterBody3D = vsc.instantiate()
+		vehicle.global_position = Vector3(-10, 0.5, 0)
+		add_child(vehicle)
+		print("[ASHFIELD] Vehicle spawned at main street")
 
 func _pick_next_mission(done: Array) -> String:
 	# Walk the Ashfield arc in order; start the first not-yet-completed mission.
