@@ -1,0 +1,49 @@
+mission,title,district,act,T1_canon_complete,T2_data_complete,T3_scene_implemented,T4_playable,T5_tested,T6_accepted,objectives,has_branch,has_consequence,characters
+M01,The Empty Room,ASHFIELD,1,YES,YES,scene_partial,playable_partial,tested_data_only,not_accepted,7,Y,Y,4
+M02,The Collection Route,ASHFIELD,1,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,7,Y,Y,6
+M03,A Name in the Wall,ASHFIELD,1,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,7,Y,Y,3
+M04,No Safe Address,ASHFIELD,1,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,Y,Y,4
+M05,The Man Who Counts,ASHFIELD,1,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,Y,Y,4
+M06,Knuckles' Arithmetic,ASHFIELD,1,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,10,N,Y,3
+M07,A Debt of Blood,ASHFIELD,1,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,Y,Y,3
+M08,The First Ledger,ASHFIELD,1,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,10,Y,Y,4
+M09,Salt and Steel,HARBOR_ROW,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,7,N,Y,3
+M10,The Long Shore,HARBOR_ROW,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,N,Y,4
+M11,Brandt's Tab,HARBOR_ROW,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,9,Y,Y,3
+M12,Cold Storage,HARBOR_ROW,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,N,Y,3
+M13,Switch's Marks,HARBOR_ROW,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,9,Y,Y,3
+M14,The Captain's Books,HARBOR_ROW,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,Y,Y,3
+M15,Salt in the Wound,HARBOR_ROW,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,Y,Y,3
+M16,Harbor Master,HARBOR_ROW,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,10,Y,Y,3
+M17,Neon Pulse,NEON_MILE,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,7,N,Y,3
+M18,The Lana Star,NEON_MILE,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,Y,Y,4
+M19,Rex's Rules,NEON_MILE,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,7,N,Y,3
+M20,Mr. Kim's Margin,NEON_MILE,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,9,Y,Y,3
+M21,The Pulse Drops,NEON_MILE,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,11,Y,Y,3
+M22,Strobe and Shadow,NEON_MILE,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,10,N,Y,4
+M23,Star Power,NEON_MILE,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,7,Y,Y,3
+M24,Last Call,NEON_MILE,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,10,Y,Y,3
+M25,Saints and Sinners,HOLLOWS,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,9,N,Y,4
+M26,Old Sook's Tale,HOLLOWS,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,9,N,Y,4
+M27,The Warden's Eye,HOLLOWS,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,10,N,Y,3
+M28,Mara's Run,HOLLOWS,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,9,N,Y,4
+M29,Confession,HOLLOWS,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,7,Y,Y,2
+M30,The Hollows Pit,HOLLOWS,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,N,Y,4
+M31,Sook's Last Hand,HOLLOWS,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,7,Y,Y,4
+M32,Warden's Verdict,HOLLOWS,2,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,11,Y,Y,4
+M33,Iron Mountain,FOUNDRY,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,9,N,Y,4
+M34,The Engineer,FOUNDRY,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,9,N,Y,4
+M35,Sully's Cut,FOUNDRY,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,N,Y,3
+M36,Weld and Wire,FOUNDRY,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,N,Y,4
+M37,The Long Shift,FOUNDRY,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,N,Y,4
+M38,The Switch,FOUNDRY,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,11,N,Y,4
+M39,Aftermath,FOUNDRY,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,10,N,Y,9
+M40,Engineer's End,FOUNDRY,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,11,Y,Y,5
+M41,The Old Money,CROWN_SQUARE,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,10,N,Y,5
+M42,Rhee's Bargain,CROWN_SQUARE,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,6,Y,Y,2
+M43,The Long Walk,CROWN_SQUARE,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,7,N,Y,4
+M44,Switch Returns,CROWN_SQUARE,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,9,Y,Y,3
+M45,Vane's Door,CROWN_SQUARE,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,10,N,Y,3
+M46,Brother,CROWN_SQUARE,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,9,Y,Y,3
+M47,Reckoning,CROWN_SQUARE,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,8,Y,Y,4
+M48,Cinder,CROWN_SQUARE,3,YES,YES,scene_none,not_playable,tested_data_only,not_accepted,12,Y,Y,4
