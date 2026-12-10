@@ -1,0 +1,4 @@
+Poly Haven asset: concrete_wall_001
+Source: https://polyhaven.com/a/concrete_wall_001
+License: CC0 1.0 Universal (Public Domain Dedication)
+Downloaded: 2026-12-10
