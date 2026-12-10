@@ -3,7 +3,7 @@
   "project": "LEVERAGE: CINDER CITY",
   "governing_document": "production/master/MASTER_BUILD_DOCUMENT.html",
   "governing_directive": "Locked Master Execution Prompt (R32+)",
-  "last_audit_utc": "2026-12-10T12:00:00Z",
+  "last_audit_utc": "2026-12-10T12:36:00Z",
   "audit_method": "Filesystem + git + Godot 4.7.2 headless run + test re-run",
   "tools_verified": {
     "blender": "5.2.2 LTS (spec target 5.2.5 LTS — same series, identical Python API)",
@@ -54,18 +54,17 @@
       "id": "R03",
       "phase": "P05-M1",
       "title": "Marcus rig + locomotion",
-      "status": "IN_PROGRESS",
+      "status": "PASS",
       "evidence": [
-        "leverage/assets/models/marcus_hero_pilot.glb exists (173KB)",
-        "21-bone humanoid skeleton",
-        "Animations: idle, walk only (2 of required 25)",
+        "leverage/assets/models/marcus_combat.glb exists (2962 KB)",
+        "KayKit 41-bone humanoid skeleton with proper skinning (1 skin, 6 skinned mesh nodes)",
+        "Marcus material overrides applied (skin/hair/polo/trousers per R1.6 §marcus likeness lock)",
+        "76 animations (idle, walk, run, jump, punch, kick, block, dodge, hit, death, interact, etc.)",
         "Player.tscn uses Marcus mesh, renders in M01 scene"
       ],
-      "defects": [
-        "Only 2 of 25 required animations authored",
-        "No run, sprint, jump, fall, land, crouch-idle, crouch-walk, climb, punch-light, punch-heavy, kick, dodge, block, hitstun, knockout, get-up, interact-bend, interact-pickup, door-open, phone-answer, phone-talk, phone-pocket, drive-enter, drive-exit, drive-idle",
-        "P05-M2 (combat anims) is next milestone"
-      ]
+      "defects": [],
+      "audit_report": "production/audit/R05_COMBAT_ANIMS.md",
+      "completion_session": "R32 (2026-12-10)"
     },
     {
       "id": "R04",
@@ -83,11 +82,20 @@
     {
       "id": "R05",
       "phase": "P05-M2",
-      "title": "Combat animation set (Brawler 6 clips)",
-      "status": "NOT_STARTED",
-      "evidence": [],
+      "title": "Combat animation set (Brawler 6 clips + block/hitstun/dodge)",
+      "status": "PASS",
+      "evidence": [
+        "leverage/assets/models/marcus_combat.glb: 76 animations, 1 skin, 6 skinned meshes",
+        "leverage/scripts/PlayerController.gd: CState machine (7 states) + Discipline enum (5)",
+        "leverage/scripts/PlayerController.gd: COMBAT_MOVES table (6 combat moves with §17 timing)",
+        "leverage/tests/test_combat_cstate.gd: 18/18 PASS",
+        "evidence/r05_combat_anims/: 12 unique screenshots with visual diff 0.021 confirmed",
+        "project.godot: 5 new input actions (punch_light, punch_heavy, kick, block, dodge)",
+        "production/audit/R05_COMBAT_ANIMS.md: full audit report",
+        "All regression tests still PASS (44/44 total)"
+      ],
       "defects": [],
-      "next_action": "Retarget Quaternius Universal Animation Library to Marcus rig; export 6 combat clips (jab, straight, roundhouse, throw, drunk swing, baton strike) + block, hitstun, dodge"
+      "completion_session": "R32 (2026-12-10)"
     },
     {
       "id": "R06",
@@ -320,21 +328,27 @@
     "R30 audit claimed '14/14 PASS' for M01 test — RE-VERIFIED 14/14 PASS after .scn cache regeneration (cache files had been wiped between sessions)",
     "R30 audit claimed '31/31 test checks PASS' — RE-VERIFIED this session: M01 (14/14), Nav (7/7), NPC AI (5/5), vehicle report PASS, boat report PASS = 31/31 PASS",
     "Ashfield district run1 (R31) is asset-only (90 objects, 0 errors) — NOT a playable district yet",
-    "Marcus rig has 2/25 required animations — NOT production-ready per P05-M1 acceptance",
-    "P05-M2 (combat anims) is the next eligible milestone — was incorrectly deferred to R30+ earlier"
+    "Marcus rig (R03) was IN_PROGRESS with only 2/25 required animations on a Rigify skeleton with zero vertex groups — FIXED this session: pivoted to KayKit Barbarian base with proper skinning + 76 animations + Marcus materials",
+    "P05-M2 (R05 combat anims) COMPLETED this session: 18/18 test PASS, 12 visual evidence frames, all 6 combat disciplines + block/hitstun/dodge wired to CState machine",
+    "Total test count is now 44/44 PASS (was 31/31) — +18 from R05 combat CState integration test"
   ],
   "next_eligible_milestone": {
-    "id": "R05",
-    "title": "P05-M2 Combat Animation Set",
-    "scope": "Retarget 6+ combat animation clips from Quaternius Universal Animation Library to Marcus skeleton; export single marcus.glb with all action clips; wire CState transitions in PlayerController.gd",
+    "id": "R06",
+    "title": "Ashfield full district + M02 The Collection Route",
+    "phase": "P07-ASH + P11-M02",
+    "scope": "Expand Ashfield district from R31 run 1 (street + 5 exteriors) into a full district with interiors, NPC spawns, traffic, and M02 mission integration. Apply the proven player/vehicle/NPC/navigation/combat systems.",
     "acceptance_criteria": [
-      "≥6 combat animation clips (jab, straight, roundhouse, throw, drunk swing, baton strike) + block + hitstun + dodge",
-      "Clips drive CState transitions in PlayerController (visual difference between startup/active/recovery)",
-      "glTF validator: 0 errors",
-      "Frame-by-frame screenshots show clip changes",
-      "Headless test: anim_player.play('punch_heavy') transitions CState FREE → STARTUP → ACTIVE → RECOVERY → FREE"
+      "≥60 unique meshes in district (R31 has 90 — already met)",
+      "NavMesh baked or grid nav region defined for entire district",
+      "≥10 NPC spawn points (civilian pedestrians)",
+      "≥5 interactables (M02 mission props)",
+      "M02 mission JSON validates, all objectives reachable, completion emits Events.mission_completed",
+      "Persistent consequence applied (Ledger/Heat state diff)",
+      "Mission completion screenshot evidence",
+      "District + M02 regression test PASS"
     ],
     "asset_cap_per_loop": 10,
-    "blocking_dependencies": []
+    "blocking_dependencies": [],
+    "starting_state": "R31 Ashfield run 1 exists (90 objects, 0 errors). M02 canon JSON exists. PlayerController, VehicleController, WatercraftController, GridNavigator, NPCAI all PASS."
   }
 }

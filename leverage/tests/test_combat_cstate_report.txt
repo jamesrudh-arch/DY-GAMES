@@ -1,0 +1,23 @@
+R05 COMBAT CSTATE INTEGRATION TEST
+Date: { "year": 2026, "month": 12, "day": 10, "weekday": 4, "hour": 12, "minute": 34, "second": 22, "dst": false }
+
+glb_load: PASS: marcus_combat.glb loaded + instantiated
+anim_player: PASS: AnimationPlayer found: AnimationPlayer
+required_anims: PASS: all 28 required anims present
+anim_play: PASS: current_animation = Idle
+anim_clips_play: PASS: all 10 combat clips play correctly
+player_load: PASS: Player.tscn loaded + instantiated
+cstate_api: PASS: Player has CState API
+initial_free: PASS: Player starts in FREE state (cstate=0)
+punch_light_flow: PASS: CState transitions: FREE→STARTUP→ACTIVE→RECOVERY→FREE ([1, 2, 3, 0])
+punch_heavy_flow: PASS: CState transitions OK: [1, 2, 3, 0]
+kick_flow: PASS: CState transitions OK: [1, 2, 3, 0]
+baton_strike_flow: PASS: CState transitions OK: [1, 2, 3, 0]
+block_state: PASS: Block entered BLOCK state (cstate=4)
+block_expire: PASS: Block expired back to FREE
+hitstun: PASS: take_hit triggered HITSTUN (cstate=5)
+hitstun_recover: PASS: HITSTUN recovered back to FREE
+stamina_consume: PASS: stamina consumed: 100.0 → 86.0
+health_reduce: PASS: health reduced: 100.0 → 50.0
+
+OVERALL: PASS
