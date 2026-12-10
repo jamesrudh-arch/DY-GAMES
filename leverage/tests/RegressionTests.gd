@@ -34,8 +34,10 @@ func _ready() -> void:
         _run("save_migration_rev0_to_1", _test_save_migration)
         _run("save_integrity_check", _test_save_integrity)
         _run("mission_validator_m01_ok", _test_mission_validator_ok)
+        _run("mission_validator_m02_ok", _test_mission_validator_m02_ok)
         _run("mission_validator_rejects_no_entry", _test_mission_validator_rejects)
         _run("mission_state_machine_complete", _test_mission_state_machine)
+        _run("mission_m02_state_machine", _test_m02_state_machine)
         _run("heat_incident_distinct_deltas", _test_heat_distinct)
         _run("openline_trust_gating", _test_openline_trust)
         _run("ledger_debt_token", _test_ledger_token)
@@ -103,6 +105,18 @@ func _test_mission_validator_ok() -> void:
         f.close()
         _assert(MissionService.validate(d) == OK, "M01 should validate OK")
 
+func _test_mission_validator_m02_ok() -> void:
+        var f := FileAccess.open("res://data/missions/M02.json", FileAccess.READ)
+        var d: Variant = JSON.parse_string(f.get_as_text())
+        f.close()
+        _assert(d != null, "M02.json could not be parsed")
+        _assert(MissionService.validate(d) == OK, "M02 should validate OK")
+        # also assert M02 has the branch key spec requires
+        var dd: Dictionary = d
+        _assert(dd.has("branch"), "M02 missing branch block")
+        _assert(dd["branch"].has("key") and dd["branch"]["key"] == "m02_intervention", "M02 branch key mismatch")
+        _assert(dd.has("persistent_consequence"), "M02 missing persistent_consequence")
+
 func _test_mission_validator_rejects() -> void:
         var bad := {
                 "id":"BAD","title":"Bad",
@@ -121,6 +135,17 @@ func _test_mission_state_machine() -> void:
         for o in ["obj_search_room","obj_inspect_window","obj_yard_footprints","obj_phone_call","obj_question_mags","obj_question_calloway"]:
                 MissionService.complete_objective(o)
         _assert(MissionService.is_mission_complete("M01"), "M01 should be complete after all required objectives")
+
+func _test_m02_state_machine() -> void:
+        _assert(MissionService.start("M02") == true, "start M02 failed")
+        _assert(MissionService.active_id() == "M02", "active not M02")
+        # walk M02's objective graph in dependency order
+        var order := ["obj_leave_warehouse","obj_follow_receipt","obj_observe_collection",
+                      "obj_identify_thugs","obj_witness_mags","obj_decide_intervention","obj_aftermath"]
+        for o in order:
+                MissionService.complete_objective(o)
+                _assert(MissionService.completed_objectives("M02").has(o), "M02 objective not recorded: " + o)
+        _assert(MissionService.is_mission_complete("M02"), "M02 should be complete after all required objectives")
 
 # ---- HeatService ----
 func _test_heat_distinct() -> void:

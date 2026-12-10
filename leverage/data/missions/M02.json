@@ -1,0 +1,39 @@
+{
+  "id": "M02",
+  "title": "The Collection Route",
+  "district": "ASHFIELD",
+  "act": 1,
+  "canon_purpose": "Marcus follows the delivery receipt from M01 to a forced collection in progress at Calloway's depot. He witnesses two of Knuckles Dunne's men shaking down a shopkeeper. Mags, the mechanic whose workshop backs onto the alley, intervenes and is targeted. Marcus chooses: intervene openly (raises Heat), or stay hidden and learn the route (gains intel token).",
+  "characters": ["Marcus", "Calloway", "Mags", "Knuckles' Thug A", "Knuckles' Thug B", "Shopkeeper Reyes"],
+  "location": "Calloway's depot, Ashfield back alley, Mags's workshop",
+  "min_duration_min": 10,
+  "objectives": [
+    { "id": "obj_leave_warehouse", "text": "Leave the warehouse via the back door", "requires": [], "kind": "reach_trigger" },
+    { "id": "obj_follow_receipt", "text": "Follow the address on Calloway's receipt to the depot", "requires": ["obj_leave_warehouse"], "kind": "reach_trigger" },
+    { "id": "obj_observe_collection", "text": "Observe the collection in progress without being seen", "requires": ["obj_follow_receipt"], "kind": "interact" },
+    { "id": "obj_identify_thugs", "text": "Identify the two thugs (witness Knuckles' name)", "requires": ["obj_observe_collection"], "kind": "interact_count", "count": 2 },
+    { "id": "obj_witness_mags", "text": "Witness Mags intervene from her workshop", "requires": ["obj_observe_collection"], "kind": "interact" },
+    { "id": "obj_decide_intervention", "text": "Decide: intervene openly, or stay hidden and learn the route", "requires": ["obj_witness_mags"], "kind": "dialogue" },
+    { "id": "obj_aftermath", "text": "Talk to Mags after the confrontation", "requires": ["obj_decide_intervention"], "kind": "dialogue" }
+  ],
+  "required_objectives": [
+    "obj_leave_warehouse",
+    "obj_follow_receipt",
+    "obj_observe_collection",
+    "obj_identify_thugs",
+    "obj_witness_mags",
+    "obj_decide_intervention",
+    "obj_aftermath"
+  ],
+  "branch": {
+    "key": "m02_intervention",
+    "prompt": "Intervene openly to protect Mags (raises Ashfield Heat), or stay hidden and learn the collection route (gains intel token)?",
+    "options": {
+      "intervene": "Marcus steps in. Combat encounter with 2 thugs. Mags's trust +5. Ashfield Heat +2.",
+      "hidden":   "Marcus stays hidden. He learns the route's next stop. Intel token gained. Mags is roughed up but survives. Mags's trust 0 (she doesn't know he was there)."
+    }
+  },
+  "persistent_consequence": "Marcus learns the name 'Knuckles Dunne' for the first time. The collection route becomes a known entity, opening M03 (A Name in the Wall) and feeding the M08 boss confrontation. If 'intervene' was chosen, Mags becomes an active ally (unlocks her workshop as a future safehouse fast-travel point).",
+  "gameplay_tags": ["tail", "investigate", "low_pressure_encounter", "branch:m02_intervention", "introduce_npc:mags"],
+  "asset_requirements": "Back alley behind the warehouse; Calloway's depot (loading bay, two thugs, a shopkeeper); Mags's workshop (roller door, tool bench, vehicle on blocks); 2 enemy NPC spawns (Brawler anims); 1 civilian NPC (Mags); contextual prompts for the tail and the intervention choice."
+}

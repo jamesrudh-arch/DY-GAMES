@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-10 03:06 UTC",
+  "generated": "2026-12-10 03:11 UTC",
   "branch": "main",
-  "head_commit": "6787869a17370658cef8963e7fc3daf468cdc540",
-  "head_short": "6787869",
+  "head_commit": "a1d68ad59cece07670014a81cde6c2cb359f1c40",
+  "head_short": "a1d68ad",
   "governing_directives": [
     "V10",
     "V10.1",
@@ -42,9 +42,9 @@
   },
   "master_build_document": "production/master/MASTER_BUILD_DOCUMENT.html",
   "status_counts": {
-    "PASS": 13,
+    "PASS": 14,
     "IN_PROGRESS": 6,
-    "NOT_STARTED": 22,
+    "NOT_STARTED": 21,
     "BLOCKED_EXTERNAL": 6,
     "UNVERIFIED": 0,
     "FAILED": 0,
@@ -57,11 +57,11 @@
         "name": "Repository baseline + canon reconciliation",
         "status": "PASS",
         "evidence": [
-          "git main @ 6787869, working tree (this batch: Ashfield/Logger/RegressionTests fixes)",
+          "git main @ a1d68ad, working tree (this batch: Ashfield/Logger/RegressionTests fixes)",
           "Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed",
           "production/CHECKPOINT.md"
         ],
-        "commit": "6787869",
+        "commit": "a1d68ad",
         "phase": "P00"
       },
       {
@@ -73,7 +73,7 @@
           "10 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json",
           "download/acceptance/REQUIREMENT_LEDGER.csv"
         ],
-        "commit": "6787869",
+        "commit": "a1d68ad",
         "phase": "P00"
       },
       {
@@ -87,7 +87,7 @@
           "CORRECTION: previous '4.7/5.2.5 do not exist' was wrong; both shipped in 2026",
           "Source: github.com/godotengine/godot/releases/tag/4.7.2-stable, blender.org/releases/5-2"
         ],
-        "commit": "6787869",
+        "commit": "a1d68ad",
         "phase": "P00"
       }
     ],
@@ -173,7 +173,7 @@
         "evidence": [
           "SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()"
         ],
-        "commit": "6787869",
+        "commit": "a1d68ad",
         "phase": "P03"
       },
       {
@@ -193,7 +193,7 @@
         "evidence": [
           "TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch"
         ],
-        "commit": "6787869",
+        "commit": "a1d68ad",
         "phase": "P03"
       },
       {
@@ -233,7 +233,7 @@
           "Player.tscn instances MarcusRig; Player.gd drives idle/walk by horizontal speed",
           "Ashfield screenshot auto_07-10 under 4.7.2: cov\u22480.56-1.0 (scene renders)"
         ],
-        "commit": "6787869",
+        "commit": "a1d68ad",
         "phase": "P05"
       },
       {
@@ -355,7 +355,18 @@
       {
         "id": "P11-M02",
         "name": "M02 The Collection Route",
-        "status": "NOT_STARTED",
+        "status": "PASS",
+        "evidence": [
+          "data/missions/M02.json authored (7 objectives, branch m02_intervention, persistent_consequence)",
+          "MissionService.validate(M02) == OK (regression test mission_validator_m02_ok PASS)",
+          "M02 state machine walk-through test (regression test mission_m02_state_machine PASS): all 7 objectives reachable in dependency order, mission_complete fires",
+          "Ashfield.gd refactored: save-state-aware mission loading \u2014 if save.campaign.completed_missions has M01 but not M02, M02 activates and 8 M02 interactables spawn",
+          "8 M02 interactable props placed: m02_back_door (reach_trigger), m02_depot_gate (reach_trigger), m02_peek_window (interact), m02_thug_a/b (interact_count=2), m02_mags_workshop (interact), m02_decision_point (dialogue), m02_aftermath_mags (dialogue)",
+          "M02 completion wiring: add_debt_token('M02 \u2014 Knuckles Dunne...'), OpenLine.adjust_trust('Mags', +3), OpenLine.send_message from Mags, M03 unlocked notification",
+          "Graphical launch with save pre-set: log shows '[ASHFIELD] Active mission set to M02'; 11 screenshots captured (evidence/v47_m02_active/), cov 0.57-1.00"
+        ],
+        "commit": "this-batch",
+        "next": "P11-M03 A Name in the Wall",
         "phase": "P11"
       },
       {
