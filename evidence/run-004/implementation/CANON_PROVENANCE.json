@@ -1,0 +1,1515 @@
+{
+  "authoritative_documents": [
+    {
+      "id": "DOC-01",
+      "name": "LEVERAGE Locked Master Production Spec",
+      "path": "upload/LEVERAGE_CINDER_CITY_LOCKED_MASTER_PRODUCTION_SPEC.html",
+      "authority": "Permanent governing authority"
+    },
+    {
+      "id": "DOC-02",
+      "name": "V10 Implementation Encyclopedia",
+      "path": "upload/LEVERAGE_CINDER_CITY_V10_IMPLEMENTATION_ENCYCLOPEDIA_COMPANION.html",
+      "authority": "Authoritative for canon and mission dossiers"
+    },
+    {
+      "id": "DOC-03",
+      "name": "R1.6 Asset-First Production Directive",
+      "path": "upload/LEVERAGE_CINDER_CITY_R1.6_COMPLETE_ASSET_FIRST_PRODUCTION_DIRECTIVE.html",
+      "authority": "Authoritative for asset research and production method"
+    },
+    {
+      "id": "DOC-04",
+      "name": "Complete 66-Run Production Roadmap",
+      "path": "upload/LEVERAGE_CINDER_CITY_COMPLETE_PRODUCTION_ROADMAP.html",
+      "authority": "Authoritative for chronological production execution"
+    },
+    {
+      "id": "DOC-05",
+      "name": "Master Build Document (HTML)",
+      "path": "production/master/MASTER_BUILD_DOCUMENT.html",
+      "authority": "Production spec extracted from above"
+    }
+  ],
+  "conflict_resolution_hierarchy": [
+    "1. Locked Master (highest)",
+    "2. V10 Encyclopedia (canon/missions)",
+    "3. R1.6 Directive (assets/method)",
+    "4. 66-Run Roadmap (chronological)",
+    "5. Master Build Document (extracted spec)"
+  ],
+  "canon_elements": {
+    "missions": [
+      {
+        "id": "M01",
+        "title": "The Empty Room"
+      },
+      {
+        "id": "M02",
+        "title": "The Collection Route"
+      },
+      {
+        "id": "M03",
+        "title": "A Name in the Wall"
+      },
+      {
+        "id": "M04",
+        "title": "No Safe Address"
+      },
+      {
+        "id": "M05",
+        "title": "The Man Who Counts"
+      },
+      {
+        "id": "M06",
+        "title": "Knuckles' Arithmetic"
+      },
+      {
+        "id": "M07",
+        "title": "A Debt of Blood"
+      },
+      {
+        "id": "M08",
+        "title": "The First Ledger"
+      },
+      {
+        "id": "M09",
+        "title": "Low Water Mark"
+      },
+      {
+        "id": "M10",
+        "title": "Manifest of Names"
+      },
+      {
+        "id": "M11",
+        "title": "The Night Shift"
+      },
+      {
+        "id": "M12",
+        "title": "Cargo Without a Number"
+      },
+      {
+        "id": "M13",
+        "title": "The Passenger List"
+      },
+      {
+        "id": "M14",
+        "title": "Anchor's Toll"
+      },
+      {
+        "id": "M15",
+        "title": "The Moving Warehouse"
+      },
+      {
+        "id": "M16",
+        "title": "The Dockmaster's Due"
+      },
+      {
+        "id": "M17",
+        "title": "House Lights"
+      },
+      {
+        "id": "M18",
+        "title": "The Velvet Queue"
+      },
+      {
+        "id": "M19",
+        "title": "Names on the Guest List"
+      },
+      {
+        "id": "M20",
+        "title": "A Beautiful Lie"
+      },
+      {
+        "id": "M21",
+        "title": "The Quiet Auction"
+      },
+      {
+        "id": "M22",
+        "title": "The Cost of Applause"
+      },
+      {
+        "id": "M23",
+        "title": "Switchboard"
+      },
+      {
+        "id": "M24",
+        "title": "The Last Table"
+      },
+      {
+        "id": "M25",
+        "title": "Public Record"
+      },
+      {
+        "id": "M26",
+        "title": "The Witness Room"
+      },
+      {
+        "id": "M27",
+        "title": "A Lawful Threat"
+      },
+      {
+        "id": "M28",
+        "title": "Blue Copy"
+      },
+      {
+        "id": "M29",
+        "title": "The Search Pattern"
+      },
+      {
+        "id": "M30",
+        "title": "The Unmarked Unit"
+      },
+      {
+        "id": "M31",
+        "title": "The People Who Sign"
+      },
+      {
+        "id": "M32",
+        "title": "The Commissioner's Seal"
+      },
+      {
+        "id": "M33",
+        "title": "Heat Signature"
+      },
+      {
+        "id": "M34",
+        "title": "Shift Change"
+      },
+      {
+        "id": "M35",
+        "title": "The Night Furnace"
+      },
+      {
+        "id": "M36",
+        "title": "Pressure Test"
+      },
+      {
+        "id": "M37",
+        "title": "A Familiar Voice"
+      },
+      {
+        "id": "M38",
+        "title": "Switch"
+      },
+      {
+        "id": "M39",
+        "title": "False Exit"
+      },
+      {
+        "id": "M40",
+        "title": "The Cost of Truth"
+      },
+      {
+        "id": "M41",
+        "title": "Glass District"
+      },
+      {
+        "id": "M42",
+        "title": "The Quiet Floor"
+      },
+      {
+        "id": "M43",
+        "title": "Terms of Entry"
+      },
+      {
+        "id": "M44",
+        "title": "The Other Ledger"
+      },
+      {
+        "id": "M45",
+        "title": "The Witness Protocol"
+      },
+      {
+        "id": "M46",
+        "title": "The Truth About Theo"
+      },
+      {
+        "id": "M47",
+        "title": "The Open Account"
+      },
+      {
+        "id": "M48",
+        "title": "Vane's Last Offer"
+      }
+    ],
+    "interludes": [
+      {
+        "id": "I1",
+        "title": "The Kitchen Light"
+      },
+      {
+        "id": "I2",
+        "title": "Tide Table"
+      },
+      {
+        "id": "I3",
+        "title": "After the Applause"
+      },
+      {
+        "id": "I4",
+        "title": "Public Record"
+      },
+      {
+        "id": "I5",
+        "title": "Dead Air"
+      },
+      {
+        "id": "I6",
+        "title": "The Quiet Room"
+      }
+    ],
+    "endings": [
+      {
+        "id": "E1",
+        "title": "Clean Hands"
+      },
+      {
+        "id": "E2",
+        "title": "Iron Hand"
+      },
+      {
+        "id": "E3",
+        "title": "Burn It Down"
+      },
+      {
+        "id": "E4",
+        "title": "Debt Paid \u00b7 Hidden"
+      }
+    ],
+    "districts": [
+      {
+        "id": "D1",
+        "name": "Ashfield",
+        "missions": "M01-M08",
+        "power_figure": "Knuckles Dunne",
+        "runs": "18-24"
+      },
+      {
+        "id": "D2",
+        "name": "Harbor Row",
+        "missions": "M09-M16",
+        "power_figure": "Tom \"Anchor\" Kessler",
+        "runs": "25-31"
+      },
+      {
+        "id": "D3",
+        "name": "Neon Mile",
+        "missions": "M17-M24",
+        "power_figure": "Madame Odessa Sable",
+        "runs": "32-38"
+      },
+      {
+        "id": "D4",
+        "name": "Hollows",
+        "missions": "M25-M32",
+        "power_figure": "Commissioner Corvin Hale",
+        "runs": "39-45"
+      },
+      {
+        "id": "D5",
+        "name": "Foundry",
+        "missions": "M33-M40",
+        "power_figure": "Dr. Elias Brandt",
+        "runs": "46-52"
+      },
+      {
+        "id": "D6",
+        "name": "Crown Square",
+        "missions": "M41-M48",
+        "power_figure": "Augustin Vane",
+        "runs": "53-59"
+      }
+    ],
+    "characters": [
+      {
+        "id": "C01",
+        "name": "Marcus",
+        "role": "Playable protagonist",
+        "implementation": "Full body/face rig, combat states, dialogue, phone, persistent knowledge"
+      },
+      {
+        "id": "C02",
+        "name": "Theo",
+        "role": "Marcus's younger brother, kidnapped",
+        "implementation": "Distinct appearance, voice, captivity, M46 reveal"
+      },
+      {
+        "id": "C03",
+        "name": "Nina Okafor (Switch)",
+        "role": "Open Line contact, betrays in M38",
+        "implementation": "Distinct voice, phone-routing, trust state, M38 betrayal"
+      },
+      {
+        "id": "C04",
+        "name": "Calloway",
+        "role": "Debt broker, collection tally keeper",
+        "implementation": "Trust, debt, witness states; counting-room scene"
+      },
+      {
+        "id": "C05",
+        "name": "Hanlon",
+        "role": "Field supervisor for Dunne",
+        "implementation": "Enemy tactics, collection route, post-boss response"
+      },
+      {
+        "id": "C06",
+        "name": "Maddox",
+        "role": "Neon Mile connector",
+        "implementation": "Social access, trust, evidence state"
+      },
+      {
+        "id": "C07",
+        "name": "Lila Voss",
+        "role": "Investigative journalist",
+        "implementation": "Evidence chain, redaction, public release"
+      },
+      {
+        "id": "C08",
+        "name": "Mags",
+        "role": "Workshop owner, Ashfield safe contact",
+        "implementation": "Functional workshop services, relationship state"
+      },
+      {
+        "id": "C09",
+        "name": "Ruiz",
+        "role": "Driver and boat operator",
+        "implementation": "Vehicle/boat support, route knowledge"
+      },
+      {
+        "id": "C10",
+        "name": "Knuckles Dunne",
+        "role": "Ashfield power figure / M08 boss",
+        "implementation": "Boss with phases, collection crews, permanent consequence"
+      },
+      {
+        "id": "C11",
+        "name": "Tom \"Anchor\" Kessler",
+        "role": "Harbor Row power figure / M16 boss",
+        "implementation": "Water/land boss, shipping records, route consequence"
+      },
+      {
+        "id": "C12",
+        "name": "Madame Odessa Sable",
+        "role": "Neon Mile power figure / M24 boss",
+        "implementation": "Social-to-combat escalation, event AI"
+      },
+      {
+        "id": "C13",
+        "name": "Commissioner Corvin Hale",
+        "role": "Hollows power figure / M32 boss",
+        "implementation": "Surveillance hazards, police state"
+      },
+      {
+        "id": "C14",
+        "name": "Dr. Elias Brandt",
+        "role": "Foundry power figure / M40 boss",
+        "implementation": "Industrial hazards, adaptive combat, M38 betrayal continuity"
+      },
+      {
+        "id": "C15",
+        "name": "Augustin Vane",
+        "role": "Crown Square power figure / M48 final boss",
+        "implementation": "Final boss, four endings, persistent branches"
+      }
+    ],
+    "systems": [
+      {
+        "id": "S01",
+        "name": "Leverage Strikes",
+        "category": "Combat",
+        "spec_ref": "V10 \u00a705"
+      },
+      {
+        "id": "S02",
+        "name": "Ledger / Blue Ledger",
+        "category": "Persistence",
+        "spec_ref": "V10 \u00a705"
+      },
+      {
+        "id": "S03",
+        "name": "Exposure / Heat",
+        "category": "World state",
+        "spec_ref": "V10 \u00a705"
+      },
+      {
+        "id": "S04",
+        "name": "Cornered Fury",
+        "category": "Combat",
+        "spec_ref": "V10 \u00a705"
+      },
+      {
+        "id": "S05",
+        "name": "Open Line",
+        "category": "Phone/contacts",
+        "spec_ref": "V10 \u00a705"
+      },
+      {
+        "id": "S06",
+        "name": "Permanent boss consequences",
+        "category": "Persistence",
+        "spec_ref": "V10 \u00a705 (M08/M16/M24/M32/M40/M48)"
+      },
+      {
+        "id": "S07",
+        "name": "Unreliable HUD after M38",
+        "category": "UI/Persistence",
+        "spec_ref": "V10 \u00a705 (Nina betrayal)"
+      },
+      {
+        "id": "S08",
+        "name": "Mission and world state",
+        "category": "Persistence",
+        "spec_ref": "V10 \u00a705"
+      },
+      {
+        "id": "S09",
+        "name": "CState machine (7 states)",
+        "category": "Combat",
+        "spec_ref": "Locked Master \u00a77"
+      },
+      {
+        "id": "S10",
+        "name": "Five combat disciplines",
+        "category": "Combat",
+        "spec_ref": "Locked Master \u00a77 (Brawler/Kickboxing/Grappling/Drunken/Weapon)"
+      },
+      {
+        "id": "S11",
+        "name": "Player controller",
+        "category": "Locomotion",
+        "spec_ref": "Locked Master \u00a79.1"
+      },
+      {
+        "id": "S12",
+        "name": "NPC AI (perception + state machine)",
+        "category": "AI",
+        "spec_ref": "Locked Master \u00a75.1/\u00a715"
+      },
+      {
+        "id": "S13",
+        "name": "Navigation (grid A*)",
+        "category": "AI",
+        "spec_ref": "Locked Master \u00a79.1"
+      },
+      {
+        "id": "S14",
+        "name": "Vehicle driving",
+        "category": "Transport",
+        "spec_ref": "Locked Master \u00a75.4/\u00a716"
+      },
+      {
+        "id": "S15",
+        "name": "Watercraft buoyancy",
+        "category": "Transport",
+        "spec_ref": "Locked Master \u00a75.5"
+      },
+      {
+        "id": "S16",
+        "name": "Save/load (versioned, atomic)",
+        "category": "Persistence",
+        "spec_ref": "Locked Master \u00a720"
+      },
+      {
+        "id": "S17",
+        "name": "Interaction framework",
+        "category": "World",
+        "spec_ref": "Locked Master \u00a79.1"
+      },
+      {
+        "id": "S18",
+        "name": "Mission state machine",
+        "category": "Campaign",
+        "spec_ref": "Locked Master \u00a79.1/\u00a714"
+      },
+      {
+        "id": "S19",
+        "name": "HUD (objectives, prompts)",
+        "category": "UI",
+        "spec_ref": "Locked Master \u00a79.1"
+      },
+      {
+        "id": "S20",
+        "name": "Audio manager (buses, 3D emitters)",
+        "category": "Audio",
+        "spec_ref": "Locked Master \u00a719"
+      }
+    ]
+  },
+  "mission_json_status": [
+    {
+      "id": "M01",
+      "title_v10": "The Empty Room",
+      "title_json": "The Empty Room",
+      "title_match": true,
+      "district": "ASHFIELD",
+      "objectives_count": 7,
+      "required_objectives": [
+        "obj_enter_warehouse",
+        "obj_search_room",
+        "obj_inspect_window",
+        "obj_yard_footprints",
+        "obj_phone_call",
+        "obj_question_mags",
+        "obj_question_calloway"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M01.json"
+    },
+    {
+      "id": "M02",
+      "title_v10": "The Collection Route",
+      "title_json": "The Collection Route",
+      "title_match": true,
+      "district": "ASHFIELD",
+      "objectives_count": 7,
+      "required_objectives": [
+        "obj_leave_warehouse",
+        "obj_follow_receipt",
+        "obj_observe_collection",
+        "obj_identify_thugs",
+        "obj_witness_mags",
+        "obj_decide_intervention",
+        "obj_aftermath"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M02.json"
+    },
+    {
+      "id": "M03",
+      "title_v10": "A Name in the Wall",
+      "title_json": "A Name in the Wall",
+      "title_match": true,
+      "district": "ASHFIELD",
+      "objectives_count": 7,
+      "required_objectives": [
+        "obj_return_warehouse",
+        "obj_find_boiler",
+        "obj_move_boiler",
+        "obj_read_wall",
+        "obj_find_vane_name",
+        "obj_find_circled_date",
+        "obj_call_switch"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M03.json"
+    },
+    {
+      "id": "M04",
+      "title_v10": "No Safe Address",
+      "title_json": "No Safe Address",
+      "title_match": true,
+      "district": "ASHFIELD",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_hear_alarm",
+        "obj_run_to_workshop",
+        "obj_find_mags",
+        "obj_assess_threat",
+        "obj_decide_escort",
+        "obj_safehouse_arrival"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M04.json"
+    },
+    {
+      "id": "M05",
+      "title_v10": "The Man Who Counts",
+      "title_json": "The Man Who Counts",
+      "title_match": true,
+      "district": "ASHFIELD",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_get_call_from_calloway",
+        "obj_go_to_diner",
+        "obj_find_booth_4",
+        "obj_sit_down",
+        "obj_pry_for_knuckles",
+        "obj_use_ledger_leverage",
+        "obj_learn_tannery",
+        "obj_learn_shipment"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M05.json"
+    },
+    {
+      "id": "M06",
+      "title_v10": "Knuckles' Arithmetic",
+      "title_json": "Knuckles' Arithmetic",
+      "title_match": true,
+      "district": "ASHFIELD",
+      "objectives_count": 10,
+      "required_objectives": [
+        "obj_approach_tannery",
+        "obj_meet_knuckles",
+        "obj_hear_arithmetic",
+        "obj_refuse_offer",
+        "obj_first_ambush",
+        "obj_unlock_kickboxing",
+        "obj_second_ambush",
+        "obj_face_knuckles",
+        "obj_knuckles_stops",
+        "obj_leave_tannery"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M06.json"
+    },
+    {
+      "id": "M07",
+      "title_v10": "A Debt of Blood",
+      "title_json": "A Debt of Blood",
+      "title_match": true,
+      "district": "ASHFIELD",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_get_knuckles_message",
+        "obj_return_tannery",
+        "obj_find_diego",
+        "obj_hear_knuckles_offer",
+        "obj_decide_diego_fate"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M07.json"
+    },
+    {
+      "id": "M08",
+      "title_v10": "The First Ledger",
+      "title_json": "The First Ledger",
+      "title_match": true,
+      "district": "ASHFIELD",
+      "objectives_count": 10,
+      "required_objectives": [
+        "obj_enter_arena",
+        "obj_knuckles_taunt",
+        "obj_phase_1_brawl",
+        "obj_phase_2_chain",
+        "obj_phase_3_cornered",
+        "obj_take_knuckles_ledger",
+        "obj_decide_knuckles_fate",
+        "obj_mags_call",
+        "obj_leave_ashfield"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M08.json"
+    },
+    {
+      "id": "M09",
+      "title_v10": "Low Water Mark",
+      "title_json": "Low Water Mark",
+      "title_match": true,
+      "district": "HARBOR_ROW",
+      "objectives_count": 7,
+      "required_objectives": [
+        "obj_arrive_bus",
+        "obj_meet_salim",
+        "obj_hear_theft_brief",
+        "obj_walk_docks_night",
+        "obj_find_inside_evidence",
+        "obj_watchman_challenge",
+        "obj_report_salim"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M09.json"
+    },
+    {
+      "id": "M10",
+      "title_v10": "Manifest of Names",
+      "title_json": "Manifest of Names",
+      "title_match": true,
+      "district": "HARBOR_ROW",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_salim_names_yuki",
+        "obj_find_yuki_office",
+        "obj_tail_yuki_start",
+        "obj_tail_checkpoint_1",
+        "obj_tail_checkpoint_2",
+        "obj_tail_checkpoint_3",
+        "obj_witness_brandt_meeting",
+        "obj_hear_captain_name"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M10.json"
+    },
+    {
+      "id": "M11",
+      "title_v10": "The Night Shift",
+      "title_json": "The Night Shift",
+      "title_match": true,
+      "district": "HARBOR_ROW",
+      "objectives_count": 9,
+      "required_objectives": [
+        "obj_set_up_meet",
+        "obj_arrive_bar",
+        "obj_sit_with_brandt",
+        "obj_play_recording",
+        "obj_brandt_offers_bribe",
+        "obj_demand_intel",
+        "obj_decide_bribe_or_intel"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M11.json"
+    },
+    {
+      "id": "M12",
+      "title_v10": "Cargo Without a Number",
+      "title_json": "Cargo Without a Number",
+      "title_match": true,
+      "district": "HARBOR_ROW",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_salim_tip",
+        "obj_approach_pier_9",
+        "obj_find_entry",
+        "obj_avoid_guard_1",
+        "obj_avoid_guard_2",
+        "obj_find_manifest",
+        "obj_read_manifest",
+        "obj_escape_cold_storage"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M12.json"
+    },
+    {
+      "id": "M13",
+      "title_v10": "The Passenger List",
+      "title_json": "The Passenger List",
+      "title_match": true,
+      "district": "HARBOR_ROW",
+      "objectives_count": 9,
+      "required_objectives": [
+        "obj_switch_call",
+        "obj_meet_switch",
+        "obj_hear_proposal",
+        "obj_decide_help"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M13.json"
+    },
+    {
+      "id": "M14",
+      "title_v10": "Anchor's Toll",
+      "title_json": "Anchor's Toll",
+      "title_match": true,
+      "district": "HARBOR_ROW",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_get_office_location",
+        "obj_infiltrate_admin_building",
+        "obj_find_office",
+        "obj_pick_lock",
+        "obj_decide_copy_or_destroy",
+        "obj_escape_before_return"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M14.json"
+    },
+    {
+      "id": "M15",
+      "title_v10": "The Moving Warehouse",
+      "title_json": "The Moving Warehouse",
+      "title_match": true,
+      "district": "HARBOR_ROW",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_switch_brokers_meet",
+        "obj_arrive_container_yard",
+        "obj_meet_yuki",
+        "obj_hear_yuki_grievance",
+        "obj_yuki_proposal",
+        "obj_decide_yuki_loyalty"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M15.json"
+    },
+    {
+      "id": "M16",
+      "title_v10": "The Dockmaster's Due",
+      "title_json": "The Dockmaster's Due",
+      "title_match": true,
+      "district": "HARBOR_ROW",
+      "objectives_count": 10,
+      "required_objectives": [
+        "obj_board_ship",
+        "obj_deck_ambush",
+        "obj_captain_taunt",
+        "obj_phase_1_chain",
+        "obj_phase_2_hold",
+        "obj_phase_3_cornered",
+        "obj_take_captain_ledger",
+        "obj_decide_captain_fate",
+        "obj_leave_harbor_row"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M16.json"
+    },
+    {
+      "id": "M17",
+      "title_v10": "House Lights",
+      "title_json": "House Lights",
+      "title_match": true,
+      "district": "NEON_MILE",
+      "objectives_count": 7,
+      "required_objectives": [
+        "obj_arrive_neon_mile",
+        "obj_find_pulse_office",
+        "obj_meet_pulse",
+        "obj_hear_brief",
+        "obj_walk_strip",
+        "obj_find_rex_car",
+        "obj_search_car"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M17.json"
+    },
+    {
+      "id": "M18",
+      "title_v10": "The Velvet Queue",
+      "title_json": "The Velvet Queue",
+      "title_match": true,
+      "district": "NEON_MILE",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_take_card_to_club",
+        "obj_get_past_bouncer",
+        "obj_enter_vip",
+        "obj_meet_lana",
+        "obj_hear_lana_offer",
+        "obj_decide_lana_job"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M18.json"
+    },
+    {
+      "id": "M19",
+      "title_v10": "Names on the Guest List",
+      "title_json": "Names on the Guest List",
+      "title_match": true,
+      "district": "NEON_MILE",
+      "objectives_count": 7,
+      "required_objectives": [
+        "obj_find_rex_back_office",
+        "obj_rex_proposes_fight",
+        "obj_accept_rules",
+        "obj_combat_phase_1",
+        "obj_unlock_weapon_fighting",
+        "obj_combat_phase_2",
+        "obj_rex_talks"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M19.json"
+    },
+    {
+      "id": "M20",
+      "title_v10": "A Beautiful Lie",
+      "title_json": "A Beautiful Lie",
+      "title_match": true,
+      "district": "NEON_MILE",
+      "objectives_count": 9,
+      "required_objectives": [
+        "obj_find_kim_office",
+        "obj_meet_kim",
+        "obj_kim_terms",
+        "obj_decide_payment",
+        "obj_kim_reveals"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M20.json"
+    },
+    {
+      "id": "M21",
+      "title_v10": "The Quiet Auction",
+      "title_json": "The Quiet Auction",
+      "title_match": true,
+      "district": "NEON_MILE",
+      "objectives_count": 11,
+      "required_objectives": [
+        "obj_pulse_silent",
+        "obj_go_to_club_88",
+        "obj_search_club",
+        "obj_find_pulse_signal",
+        "obj_go_to_alley",
+        "obj_observe_pulse_captive",
+        "obj_decide_pulse_rescue"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M21.json"
+    },
+    {
+      "id": "M22",
+      "title_v10": "The Cost of Applause",
+      "title_json": "The Cost of Applause",
+      "title_match": true,
+      "district": "NEON_MILE",
+      "objectives_count": 10,
+      "required_objectives": [
+        "obj_use_client_list",
+        "obj_enter_club",
+        "obj_blend_with_crowd",
+        "obj_avoid_bouncer_1",
+        "obj_avoid_bouncer_2",
+        "obj_find_manager_office",
+        "obj_pick_office_lock",
+        "obj_photograph_ledger",
+        "obj_avoid_bouncer_3",
+        "obj_exit_club"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M22.json"
+    },
+    {
+      "id": "M23",
+      "title_v10": "Switchboard",
+      "title_json": "Switchboard",
+      "title_match": true,
+      "district": "NEON_MILE",
+      "objectives_count": 7,
+      "required_objectives": [
+        "obj_lana_call",
+        "obj_return_to_vip",
+        "obj_lana_offer",
+        "obj_decide_lana_deal"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M23.json"
+    },
+    {
+      "id": "M24",
+      "title_v10": "The Last Table",
+      "title_json": "The Last Table",
+      "title_match": true,
+      "district": "NEON_MILE",
+      "objectives_count": 10,
+      "required_objectives": [
+        "obj_enter_closed_club",
+        "obj_lana_taunt",
+        "obj_bodyguard_ambush",
+        "obj_phase_1_grappling",
+        "obj_phase_2_bar",
+        "obj_phase_3_cornered",
+        "obj_take_lana_ledger",
+        "obj_decide_lana_fate",
+        "obj_leave_neon_mile"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M24.json"
+    },
+    {
+      "id": "M25",
+      "title_v10": "Public Record",
+      "title_json": "Public Record",
+      "title_match": true,
+      "district": "HOLLOWS",
+      "objectives_count": 9,
+      "required_objectives": [
+        "obj_arrive_hollows",
+        "obj_find_church",
+        "obj_meet_mendez",
+        "obj_hear_brief",
+        "obj_start_escort",
+        "obj_escort_checkpoint_1",
+        "obj_escort_combat",
+        "obj_escort_checkpoint_2",
+        "obj_arrive_secondary_shelter"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M25.json"
+    },
+    {
+      "id": "M26",
+      "title_v10": "The Witness Room",
+      "title_json": "The Witness Room",
+      "title_match": true,
+      "district": "HOLLOWS",
+      "objectives_count": 9,
+      "required_objectives": [
+        "obj_mendez_vouch",
+        "obj_find_sook_apartment",
+        "obj_meet_sook",
+        "obj_sook_price",
+        "obj_accept_price",
+        "obj_hear_sook_tale",
+        "obj_get_sully_name",
+        "obj_get_pit_location",
+        "obj_deliver_package"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M26.json"
+    },
+    {
+      "id": "M27",
+      "title_v10": "A Lawful Threat",
+      "title_json": "A Lawful Threat",
+      "title_match": true,
+      "district": "HOLLOWS",
+      "objectives_count": 10,
+      "required_objectives": [
+        "obj_get_shelter_location",
+        "obj_approach_shelter",
+        "obj_find_entry",
+        "obj_avoid_guard_1",
+        "obj_find_office",
+        "obj_pick_office_lock",
+        "obj_avoid_guard_2",
+        "obj_find_prisoner_ledger",
+        "obj_photograph_ledger",
+        "obj_escape_shelter"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M27.json"
+    },
+    {
+      "id": "M28",
+      "title_v10": "Blue Copy",
+      "title_json": "Blue Copy",
+      "title_match": true,
+      "district": "HOLLOWS",
+      "objectives_count": 9,
+      "required_objectives": [
+        "obj_warn_mara",
+        "obj_plan_route",
+        "obj_start_run",
+        "obj_run_checkpoint_1",
+        "obj_run_checkpoint_2",
+        "obj_run_checkpoint_3",
+        "obj_arrive_church",
+        "obj_mendez_thanks"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M28.json"
+    },
+    {
+      "id": "M29",
+      "title_v10": "The Search Pattern",
+      "title_json": "The Search Pattern",
+      "title_match": true,
+      "district": "HOLLOWS",
+      "objectives_count": 7,
+      "required_objectives": [
+        "obj_mendez_invites",
+        "obj_enter_confessional",
+        "obj_hear_confession",
+        "obj_hear_vane_name",
+        "obj_hear_penthouse",
+        "obj_hear_shipments_ledger",
+        "obj_decide_absolve"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M29.json"
+    },
+    {
+      "id": "M30",
+      "title_v10": "The Unmarked Unit",
+      "title_json": "The Unmarked Unit",
+      "title_match": true,
+      "district": "HOLLOWS",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_enter_pit",
+        "obj_meet_bookmaker",
+        "obj_match_1",
+        "obj_match_2",
+        "obj_match_3_drunken_master",
+        "obj_drunken_master_teaches",
+        "obj_bookmaker_trust",
+        "obj_leave_pit"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M30.json"
+    },
+    {
+      "id": "M31",
+      "title_v10": "The People Who Sign",
+      "title_json": "The People Who Sign",
+      "title_match": true,
+      "district": "HOLLOWS",
+      "objectives_count": 7,
+      "required_objectives": [
+        "obj_get_sook_betrayal_evidence",
+        "obj_confront_sook",
+        "obj_hear_sook_explanation",
+        "obj_decide_sook_fate",
+        "obj_leave_sook_apartment"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M31.json"
+    },
+    {
+      "id": "M32",
+      "title_v10": "The Commissioner's Seal",
+      "title_json": "The Commissioner's Seal",
+      "title_match": true,
+      "district": "HOLLOWS",
+      "objectives_count": 11,
+      "required_objectives": [
+        "obj_return_to_shelter",
+        "obj_hali_taunt",
+        "obj_guards_combat",
+        "obj_phase_1_staff",
+        "obj_phase_2_yard",
+        "obj_phase_3_cornered",
+        "obj_take_hali_ledger",
+        "obj_decide_hali_fate",
+        "obj_mendez_call",
+        "obj_leave_hollows"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M32.json"
+    },
+    {
+      "id": "M33",
+      "title_v10": "Heat Signature",
+      "title_json": "Heat Signature",
+      "title_match": true,
+      "district": "FOUNDRY",
+      "objectives_count": 9,
+      "required_objectives": [
+        "obj_arrive_foundry",
+        "obj_find_union_hall",
+        "obj_meet_big_pete",
+        "obj_hear_union_brief",
+        "obj_meet_linh",
+        "obj_go_to_main_gate",
+        "obj_scab_combat",
+        "obj_report_pete",
+        "obj_linh_sully_hook"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M33.json"
+    },
+    {
+      "id": "M34",
+      "title_v10": "Shift Change",
+      "title_json": "Shift Change",
+      "title_match": true,
+      "district": "FOUNDRY",
+      "objectives_count": 9,
+      "required_objectives": [
+        "obj_linh_engineer_brief",
+        "obj_infiltrate_foundry_night",
+        "obj_avoid_patrol_1",
+        "obj_avoid_patrol_2",
+        "obj_find_basement",
+        "obj_observe_engineer",
+        "obj_photograph_plans",
+        "obj_engineer_alert",
+        "obj_escape_foundry"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M34.json"
+    },
+    {
+      "id": "M35",
+      "title_v10": "The Night Furnace",
+      "title_json": "The Night Furnace",
+      "title_match": true,
+      "district": "FOUNDRY",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_linh_sully_location",
+        "obj_go_to_canteen",
+        "obj_observe_sully",
+        "obj_approach_sully",
+        "obj_sully_offer",
+        "obj_refuse_sully",
+        "obj_sully_theo_hint",
+        "obj_leave_canteen"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M35.json"
+    },
+    {
+      "id": "M36",
+      "title_v10": "Pressure Test",
+      "title_json": "Pressure Test",
+      "title_match": true,
+      "district": "FOUNDRY",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_linh_proposes_training",
+        "obj_accept_training",
+        "obj_training_round_1",
+        "obj_training_round_2",
+        "obj_training_round_3",
+        "obj_unlock_grappling",
+        "obj_live_exercise",
+        "obj_linh_thanks"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M36.json"
+    },
+    {
+      "id": "M37",
+      "title_v10": "A Familiar Voice",
+      "title_json": "A Familiar Voice",
+      "title_match": true,
+      "district": "FOUNDRY",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_plan_shift_infiltration",
+        "obj_enter_foundry_shift",
+        "obj_combat_conveyor",
+        "obj_combat_molten",
+        "obj_find_manifest_office",
+        "obj_steal_manifest",
+        "obj_read_manifest_horror",
+        "obj_escape_foundry_active"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M37.json"
+    },
+    {
+      "id": "M38",
+      "title_v10": "Switch",
+      "title_json": "Switch",
+      "title_match": true,
+      "district": "FOUNDRY",
+      "objectives_count": 11,
+      "required_objectives": [
+        "obj_nina_calls_meet",
+        "obj_go_to_catwalk",
+        "obj_meet_nina",
+        "obj_nina_confession",
+        "obj_phase_1_grappling",
+        "obj_phase_2_desperate",
+        "obj_phase_3_cornered",
+        "obj_nina_surrenders",
+        "obj_vane_taunt",
+        "obj_nina_escapes",
+        "obj_aftermath_alone"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M38.json"
+    },
+    {
+      "id": "M39",
+      "title_v10": "False Exit",
+      "title_json": "False Exit",
+      "title_match": true,
+      "district": "FOUNDRY",
+      "objectives_count": 10,
+      "required_objectives": [
+        "obj_return_union_hall",
+        "obj_call_linh",
+        "obj_call_big_pete",
+        "obj_call_mendez",
+        "obj_call_mags",
+        "obj_call_salim",
+        "obj_linh_sully_vulnerability"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M39.json"
+    },
+    {
+      "id": "M40",
+      "title_v10": "The Cost of Truth",
+      "title_json": "The Cost of Truth",
+      "title_match": true,
+      "district": "FOUNDRY",
+      "objectives_count": 11,
+      "required_objectives": [
+        "obj_use_sully_daughter_leverage",
+        "obj_sully_refuses",
+        "obj_engineer_phase_1",
+        "obj_engineer_defeated",
+        "obj_sully_phase_2",
+        "obj_sully_phase_3",
+        "obj_take_foundry_ledger",
+        "obj_shut_down_furnace",
+        "obj_decide_sully_fate",
+        "obj_linh_call",
+        "obj_leave_foundry"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M40.json"
+    },
+    {
+      "id": "M41",
+      "title_v10": "Glass District",
+      "title_json": "Glass District",
+      "title_match": true,
+      "district": "CROWN_SQUARE",
+      "objectives_count": 10,
+      "required_objectives": [
+        "obj_arrive_crown_square",
+        "obj_mags_cover",
+        "obj_enter_venue",
+        "obj_find_holloway",
+        "obj_observe_lawyer_meet",
+        "obj_photograph_meeting",
+        "obj_plant_bug",
+        "obj_escape_venue",
+        "obj_hear_bug_audio"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M41.json"
+    },
+    {
+      "id": "M42",
+      "title_v10": "The Quiet Floor",
+      "title_json": "The Quiet Floor",
+      "title_match": true,
+      "district": "CROWN_SQUARE",
+      "objectives_count": 6,
+      "required_objectives": [
+        "obj_rhee_call",
+        "obj_meet_rhee",
+        "obj_hear_rhee_offer",
+        "obj_decide_rhee_deal"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M42.json"
+    },
+    {
+      "id": "M43",
+      "title_v10": "Terms of Entry",
+      "title_json": "Terms of Entry",
+      "title_match": true,
+      "district": "CROWN_SQUARE",
+      "objectives_count": 7,
+      "required_objectives": [
+        "obj_walk_to_plaza",
+        "obj_meet_intermediary",
+        "obj_ambush_wave_1",
+        "obj_ambush_wave_2",
+        "obj_ambush_wave_3",
+        "obj_civilian_reaction",
+        "obj_escape_plaza"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M43.json"
+    },
+    {
+      "id": "M44",
+      "title_v10": "The Other Ledger",
+      "title_json": "The Other Ledger",
+      "title_match": true,
+      "district": "CROWN_SQUARE",
+      "objectives_count": 9,
+      "required_objectives": [
+        "obj_nina_calls_again",
+        "obj_decide_meet_nina"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M44.json"
+    },
+    {
+      "id": "M45",
+      "title_v10": "The Witness Protocol",
+      "title_json": "The Witness Protocol",
+      "title_match": true,
+      "district": "CROWN_SQUARE",
+      "objectives_count": 10,
+      "required_objectives": [
+        "obj_get_building_codes",
+        "obj_enter_building",
+        "obj_avoid_floor_1",
+        "obj_avoid_floor_2",
+        "obj_combat_floor_3",
+        "obj_enter_penthouse",
+        "obj_search_office",
+        "obj_find_ledger",
+        "obj_find_theo_file",
+        "obj_escape_penthouse"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M45.json"
+    },
+    {
+      "id": "M46",
+      "title_v10": "The Truth About Theo",
+      "title_json": "The Truth About Theo",
+      "title_match": true,
+      "district": "CROWN_SQUARE",
+      "objectives_count": 9,
+      "required_objectives": [
+        "obj_go_to_theo_apartment",
+        "obj_knock_door",
+        "obj_see_theo_alive",
+        "obj_hear_theo_confession",
+        "obj_theo_pleads",
+        "obj_decide_theo_response"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M46.json"
+    },
+    {
+      "id": "M47",
+      "title_v10": "The Open Account",
+      "title_json": "The Open Account",
+      "title_match": true,
+      "district": "CROWN_SQUARE",
+      "objectives_count": 8,
+      "required_objectives": [
+        "obj_return_safehouse",
+        "obj_decide_finale_path"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M47.json"
+    },
+    {
+      "id": "M48",
+      "title_v10": "Vane's Last Offer",
+      "title_json": "Vane's Last Offer",
+      "title_match": true,
+      "district": "CROWN_SQUARE",
+      "objectives_count": 12,
+      "required_objectives": [
+        "obj_finale_start",
+        "obj_ending_resolution"
+      ],
+      "has_branch": true,
+      "has_persistent_consequence": true,
+      "json_path": "/home/z/my-project/leverage/data/missions/M48.json"
+    }
+  ],
+  "conflicts_detected": [],
+  "change_control": "Canon changes require an explicit proposal and owner approval. No invented canon."
+}

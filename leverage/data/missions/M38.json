@@ -1,6 +1,6 @@
 {
   "id": "M38",
-  "title": "The Switch",
+  "title": "Switch",
   "district": "FOUNDRY",
   "act": 3,
   "canon_purpose": "THE BETRAYAL. Nina Okafor (Switch) has been Marcus's ally since M13. But Vane has her sister. Vane forces Nina to bring Marcus to a Foundry catwalk trap. Nina fights Marcus (Grappling, her discipline) under Vane's coercion \u2014 she apologises the entire time. Boss fight: Nina. Marcus CANNOT kill her (game prevents it \u2014 she surrenders at 0 health). After the fight, Vane's men take Marcus's Blue Ledger evidence and Theo's ledger scraps. Marcus loses a major asset. Nina escapes, ashamed. THE CAMPAIGN PIVOTS HERE.",
@@ -125,5 +125,10 @@
     "no_kill_boss",
     "conditional_dialogue:m13_help_switch"
   ],
-  "asset_requirements": "Foundry catwalk (high, dramatic lighting); Nina NPC (boss, Grappling, emotional variant); Vane's men NPCs (cutscene only); voice-over audio for Vane (BLOCKED \u2014 text subtitle fallback)."
+  "asset_requirements": "Foundry catwalk (high, dramatic lighting); Nina NPC (boss, Grappling, emotional variant); Vane's men NPCs (cutscene only); voice-over audio for Vane (BLOCKED \u2014 text subtitle fallback).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "The Switch"
+  }
 }

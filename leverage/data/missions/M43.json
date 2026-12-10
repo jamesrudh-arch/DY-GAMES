@@ -1,6 +1,6 @@
 {
   "id": "M43",
-  "title": "The Long Walk",
+  "title": "Terms of Entry",
   "district": "CROWN_SQUARE",
   "act": 3,
   "canon_purpose": "Public set-piece. Marcus walks through Crown Square's main plaza to meet a Vane intermediary who claims to want peace. It's a trap \u2014 Vane's enforcers attack in the open, in front of civilians. Police response escalates Heat. Marcus must fight through 3 waves + escape. The civilians react (some film, some flee, some help). Exposure tier rises by 1.",
@@ -87,5 +87,10 @@
     "public_set_piece",
     "story_flag:m43_public_exposure"
   ],
-  "asset_requirements": "Crown Square main plaza (open, marble, fountain); 6 enforcer NPCs (3 waves); civilian NPCs (filming, fleeing); police NPCs (Heat response); escape route."
+  "asset_requirements": "Crown Square main plaza (open, marble, fountain); 6 enforcer NPCs (3 waves); civilian NPCs (filming, fleeing); police NPCs (Heat response); escape route.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "The Long Walk"
+  }
 }

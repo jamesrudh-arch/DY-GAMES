@@ -1,6 +1,6 @@
 {
   "id": "M46",
-  "title": "Brother",
+  "title": "The Truth About Theo",
   "district": "CROWN_SQUARE",
   "act": 3,
   "canon_purpose": "THE REVELATION. Marcus goes to the location from Vane's file \u2014 a Crown Square apartment. Theo opens the door. He's alive. He's not a prisoner. He's been working with Vane the entire time. THEO WAS COMPLICIT. Theo explains: he discovered the shipments operation, but instead of stopping it, he partnered with Vane to control it \u2014 to 'minimise harm'. Marcus is horrified. Theo begs Marcus to take the Vane deal (Vane will let Marcus walk if Marcus hands over the shipments ledger). Choice: accept Theo's plea (hand over ledger; Vane wins; Hidden Debt Paid ending path) or reject (confront Theo; the actual debt is Theo's, not Vane's).",
@@ -111,5 +111,10 @@
     "campaign_pivot",
     "no_combat"
   ],
-  "asset_requirements": "Theo's apartment (modest, Crown Square middle-class); Theo NPC (alive, calm, guilty); no combat; voice-over for Vane (text subtitle fallback)."
+  "asset_requirements": "Theo's apartment (modest, Crown Square middle-class); Theo NPC (alive, calm, guilty); no combat; voice-over for Vane (text subtitle fallback).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Brother"
+  }
 }

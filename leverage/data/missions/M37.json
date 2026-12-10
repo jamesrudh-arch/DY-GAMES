@@ -1,6 +1,6 @@
 {
   "id": "M37",
-  "title": "The Long Shift",
+  "title": "A Familiar Voice",
   "district": "FOUNDRY",
   "act": 3,
   "canon_purpose": "Industrial set-piece. Marcus, Linh, and 2 union workers infiltrate the Foundry during a shift change to steal the Engineer's furnace component manifest. The Foundry is fully operational \u2014 molten metal, conveyor lines, sparks. Marcus must use environmental combat (Grappling throws into machinery, Weapon Fighting with pipes) to clear a path. The manifest reveals the furnace is for cremating bodies \u2014 Vane's 'special shipments' are people.",
@@ -97,5 +97,10 @@
     "story_thread:theo_shipment_horror",
     "horror_revelation"
   ],
-  "asset_requirements": "Operational Foundry floor (molten metal, conveyors, sparks); 4 enforcer NPCs; manifest document prop; environmental hazards (molten pit, conveyor, steam pipes)."
+  "asset_requirements": "Operational Foundry floor (molten metal, conveyors, sparks); 4 enforcer NPCs; manifest document prop; environmental hazards (molten pit, conveyor, steam pipes).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "The Long Shift"
+  }
 }

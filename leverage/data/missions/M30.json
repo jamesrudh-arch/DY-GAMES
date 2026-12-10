@@ -1,6 +1,6 @@
 {
   "id": "M30",
-  "title": "The Hollows Pit",
+  "title": "The Unmarked Unit",
   "district": "HOLLOWS",
   "act": 2,
   "canon_purpose": "Marcus goes to the Hollows Pit (M26 location) \u2014 an underground fighting ring run by Vane loyalists. He fights in 3 matches to earn the trust of the Pit's bookmaker, who knows where the shipments ledger is kept. Third match is against a Drunken Fighting master \u2014 Marcus gets beaten, then taught: Drunken Fighting discipline unlocks. The bookmaker gives Marcus the location of the shipments ledger's next move.",
@@ -95,5 +95,10 @@
     "story_thread:vane_shipments_ledger_location",
     "unlock:side_activity:pit_fighting"
   ],
-  "asset_requirements": "Pit interior (concrete, single bulb, chain-link); 3 pit fighter NPCs (escalating difficulty); Drunken master NPC (old, wiry); bookmaker NPC; crowd ambient NPCs."
+  "asset_requirements": "Pit interior (concrete, single bulb, chain-link); 3 pit fighter NPCs (escalating difficulty); Drunken master NPC (old, wiry); bookmaker NPC; crowd ambient NPCs.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "The Hollows Pit"
+  }
 }

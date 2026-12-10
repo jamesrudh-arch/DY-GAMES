@@ -1,6 +1,6 @@
 {
   "id": "M18",
-  "title": "The Lana Star",
+  "title": "The Velvet Queue",
   "district": "NEON_MILE",
   "act": 2,
   "canon_purpose": "Marcus takes Lana Star's calling card to her club \u2014 The Lana Star. The club is a front for Vane money laundering. Lana is polished, dangerous, and immediately figures out Marcus isn't a customer. She offers him a job: find Rex (yes, the same Rex) before her people do. She knows Marcus has been asking. Choice: take Lana's job (cover to investigate) or refuse (open hostility from her goons).",
@@ -102,5 +102,10 @@
     "blue_ledger_link",
     "story_thread:vane_money_laundering"
   ],
-  "asset_requirements": "Club interior (main floor + VIP lounge); bouncer NPC; Lana Star NPC (polished, dangerous); 2 goon NPCs; calling card prop; bribe cash prop."
+  "asset_requirements": "Club interior (main floor + VIP lounge); bouncer NPC; Lana Star NPC (polished, dangerous); 2 goon NPCs; calling card prop; bribe cash prop.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "The Lana Star"
+  }
 }

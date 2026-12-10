@@ -1,6 +1,6 @@
 {
   "id": "M22",
-  "title": "Strobe and Shadow",
+  "title": "The Cost of Applause",
   "district": "NEON_MILE",
   "act": 2,
   "canon_purpose": "Pure stealth mission. Marcus uses Pulse's client list to infiltrate a working nightclub \u2014 Neon Mile's hottest spot, Club Euphoria \u2014 to photograph Vane's monthly ledger drop. The club is fully operational: crowd, strobes, bouncers. Marcus must move through the crowd, avoid sight cones, photograph 6 pages of the ledger in the manager's office, and exit before the drop ends.",
@@ -114,5 +114,10 @@
     "blue_ledger_link",
     "story_thread:vane_money_drop_pattern"
   ],
-  "asset_requirements": "Club Euphoria interior (dance floor, bar, VIP, back corridor, manager's office); crowd NPCs (non-combat, ambient); 3 bouncer NPCs with patrol routes; 6 ledger pages; lockpick minigame; 3-minute timer UI; strobe lighting effect."
+  "asset_requirements": "Club Euphoria interior (dance floor, bar, VIP, back corridor, manager's office); crowd NPCs (non-combat, ambient); 3 bouncer NPCs with patrol routes; 6 ledger pages; lockpick minigame; 3-minute timer UI; strobe lighting effect.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Strobe and Shadow"
+  }
 }

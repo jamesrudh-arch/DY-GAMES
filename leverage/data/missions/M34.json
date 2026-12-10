@@ -1,6 +1,6 @@
 {
   "id": "M34",
-  "title": "The Engineer",
+  "title": "Shift Change",
   "district": "FOUNDRY",
   "act": 3,
   "canon_purpose": "Linh tells Marcus about the Engineer \u2014 a mysterious Vane operative building something in the Foundry basement. Marcus infiltrates the Foundry at night to find out what. Stealth mission: avoid Sully's patrols, reach the basement, observe the Engineer at work. The Engineer is building an industrial furnace \u2014 for what? Marcus photographs the plans. The Engineer notices something \u2014 Marcus must escape before being identified.",
@@ -105,5 +105,10 @@
     "blue_ledger_link",
     "story_thread:vane_furnace_project"
   ],
-  "asset_requirements": "Foundry interior at night (industrial, dim, sparks); 2 patrol NPCs; basement lab (workbench, furnace prototype, blueprints); Engineer NPC (masked, focused); 5 photographable plans."
+  "asset_requirements": "Foundry interior at night (industrial, dim, sparks); 2 patrol NPCs; basement lab (workbench, furnace prototype, blueprints); Engineer NPC (masked, focused); 5 photographable plans.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "The Engineer"
+  }
 }

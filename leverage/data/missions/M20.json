@@ -1,6 +1,6 @@
 {
   "id": "M20",
-  "title": "Mr. Kim's Margin",
+  "title": "A Beautiful Lie",
   "district": "NEON_MILE",
   "act": 2,
   "canon_purpose": "Mr. Kim is a Neon Mile loan shark with ties to Vane. Marcus visits his office to ask about Cinder Holdings. Kim won't talk for free \u2014 Marcus must either pay off a small debt Kim holds against DJ Pulse (economy system unlocks formally here), or do a job for Kim (retrieve a stolen ledger from a rival). Either path reveals Kim is a Vane money conduit, and Cinder Holdings is the shell.",
@@ -107,5 +107,10 @@
     "unlock:economy",
     "blue_ledger_link"
   ],
-  "asset_requirements": "Kim's loan office (small, cluttered, safe); Kim NPC (small, glasses, calculating); stolen ledger prop; bodyguard NPC (job route); cash prop."
+  "asset_requirements": "Kim's loan office (small, cluttered, safe); Kim NPC (small, glasses, calculating); stolen ledger prop; bodyguard NPC (job route); cash prop.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Mr. Kim's Margin"
+  }
 }

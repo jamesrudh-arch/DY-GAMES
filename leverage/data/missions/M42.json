@@ -1,6 +1,6 @@
 {
   "id": "M42",
-  "title": "Rhee's Bargain",
+  "title": "The Quiet Floor",
   "district": "CROWN_SQUARE",
   "act": 3,
   "canon_purpose": "Councilwoman Rhee is the only Crown Square politician not in Vane's pocket. She Open Lines Marcus: she wants Vane gone as much as he does, but she can't be seen working with him. She offers a back-channel: she'll give Marcus the Vane penthouse building codes IF Marcus agrees to expose Vane publicly (which serves her political career). Choice: take Rhee's deal (penthouse codes, but obligation to expose Vane \u2014 feeds Burn It Down ending) or refuse (no codes, M45 infiltration harder, but no obligation).",
@@ -80,5 +80,10 @@
     "introduce_npc:councilwoman_rhee",
     "story_thread:vane_penthouse_codes"
   ],
-  "asset_requirements": "Rhee's office (clean, modern, municipal); Rhee NPC (sharp, political); no combat."
+  "asset_requirements": "Rhee's office (clean, modern, municipal); Rhee NPC (sharp, political); no combat.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Rhee's Bargain"
+  }
 }

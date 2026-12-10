@@ -1,6 +1,6 @@
 {
   "id": "M17",
-  "title": "Neon Pulse",
+  "title": "House Lights",
   "district": "NEON_MILE",
   "act": 2,
   "canon_purpose": "Marcus arrives in Neon Mile. DJ Pulse, a club promoter with debts to Lana Star, hires Marcus to find a missing promoter named Rex. Marcus walks the Neon Mile strip \u2014 neon signage, crowds, clubs. First impression of the district's criminal underbelly. The case looks simple. It isn't.",
@@ -86,5 +86,10 @@
     "introduce_district:neon_mile",
     "story_thread:lana_star"
   ],
-  "asset_requirements": "Neon Mile strip exterior (neon signage, crowds, 3 club fronts); Pulse's office (small, messy); Rex's car (parking lot); Lana Star calling card prop."
+  "asset_requirements": "Neon Mile strip exterior (neon signage, crowds, 3 club fronts); Pulse's office (small, messy); Rex's car (parking lot); Lana Star calling card prop.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Neon Pulse"
+  }
 }

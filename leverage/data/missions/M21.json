@@ -1,6 +1,6 @@
 {
   "id": "M21",
-  "title": "The Pulse Drops",
+  "title": "The Quiet Auction",
   "district": "NEON_MILE",
   "act": 2,
   "canon_purpose": "DJ Pulse stops answering the Open Line. Marcus goes to Club 88 and finds it trashed \u2014 Lana's people hit it. Pulse is missing. Marcus tracks Pulse's last signal to a Neon Mile back alley. Choice: rescue Pulse openly (Lana hostility, Heat +3) or exploit Pulse's disappearance to grab his client list (intel token, no Pulse rescue).",
@@ -125,5 +125,10 @@
     "story_flag:m21_pulse_choice",
     "heat_spike"
   ],
-  "asset_requirements": "Trashed Club 88 interior; back alley; Pulse NPC (captive variant); 2 goon NPCs; client list prop; combat arena (rescue route); stealth route (exploit)."
+  "asset_requirements": "Trashed Club 88 interior; back alley; Pulse NPC (captive variant); 2 goon NPCs; client list prop; combat arena (rescue route); stealth route (exploit).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "The Pulse Drops"
+  }
 }

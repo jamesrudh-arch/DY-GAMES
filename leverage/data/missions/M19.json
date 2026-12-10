@@ -1,6 +1,6 @@
 {
   "id": "M19",
-  "title": "Rex's Rules",
+  "title": "Names on the Guest List",
   "district": "NEON_MILE",
   "act": 2,
   "canon_purpose": "Rex is alive \u2014 he's been hiding in the club's back office as Lana's bouncer. He's willing to talk IF Marcus can beat him in a fair fight (Rex's rules: baton-only, no kicking). Combat encounter: Weapon Fighting discipline (baton) unlocks after Rex's first swing. After the fight, Rex reveals Lana's money trail leads to a Vane shell company called Cinder Holdings.",
@@ -86,5 +86,10 @@
     "blue_ledger_link",
     "story_thread:cinder_holdings"
   ],
-  "asset_requirements": "Back office / sparring room; Rex NPC (large, baton); baton weapon prop; combat arena with environmental props; Cinder Holdings document prop."
+  "asset_requirements": "Back office / sparring room; Rex NPC (large, baton); baton weapon prop; combat arena with environmental props; Cinder Holdings document prop.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Rex's Rules"
+  }
 }

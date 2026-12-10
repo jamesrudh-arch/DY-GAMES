@@ -1,6 +1,6 @@
 {
   "id": "M45",
-  "title": "Vane's Door",
+  "title": "The Witness Protocol",
   "district": "CROWN_SQUARE",
   "act": 3,
   "canon_purpose": "Infiltrate Vane's Crown Square penthouse. The penthouse is a fortress: doormen, security system, guards. Marcus uses the building codes (M42 take route OR M40 spare route OR cracked manually). 3 floors of stealth + 1 combat phase. The penthouse itself is opulent \u2014 Vane's office has the shipments ledger (if M44 forgive) OR Marcus must search for it.",
@@ -113,5 +113,10 @@
     "story_thread:theo_location_found",
     "unlock:m46_theo_revelation"
   ],
-  "asset_requirements": "3-floor penthouse building (service entrance, doormen, cameras, guards); penthouse office (opulent, desk, safe, files); shipments ledger prop; Theo file prop."
+  "asset_requirements": "3-floor penthouse building (service entrance, doormen, cameras, guards); penthouse office (opulent, desk, safe, files); shipments ledger prop; Theo file prop.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Vane's Door"
+  }
 }

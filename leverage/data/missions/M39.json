@@ -1,6 +1,6 @@
 {
   "id": "M39",
-  "title": "Aftermath",
+  "title": "False Exit",
   "district": "FOUNDRY",
   "act": 3,
   "canon_purpose": "Marcus recovers. He's lost the Blue Ledger evidence, but he still has his contacts. Linh, Big Pete, Mendez, Mags, Salim, Yuki (if M15 ally), Diego (if M07 spare), Pulse (if M21 rescue) \u2014 Marcus's network is still intact. Marcus calls them all. They agree to help him rebuild. Linh reveals Sully's vulnerability: Sully has a daughter in a Crown Square private school \u2014 leverage.",
@@ -117,5 +117,10 @@
     "conditional_dialogue:m21_pulse_rescue",
     "story_thread:sully_vulnerability"
   ],
-  "asset_requirements": "Union hall (return visit); phone-call UI for 5-8 contacts; no combat."
+  "asset_requirements": "Union hall (return visit); phone-call UI for 5-8 contacts; no combat.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Aftermath"
+  }
 }

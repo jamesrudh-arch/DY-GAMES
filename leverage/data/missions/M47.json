@@ -1,6 +1,6 @@
 {
   "id": "M47",
-  "title": "Reckoning",
+  "title": "The Open Account",
   "district": "CROWN_SQUARE",
   "act": 3,
   "canon_purpose": "Marcus chooses his finale path. Two branches: CONFRONT VANE (go to his penthouse, end this) or HUNT THEO (Theo escaped with the ledger if M46 accept; Marcus must find him). The confrontation path is the main Vane finale (M48). The hunt path leads to a different M48 variant \u2014 Marcus confronting Theo instead of Vane, and Vane wins either way.",
@@ -96,5 +96,10 @@
     "campaign_pivot",
     "conditional_dialogue:m44_forgive_nina"
   ],
-  "asset_requirements": "Crown Square safehouse; phone-call UI for allies; metro platform (hunt route); Theo NPC (hunt route)."
+  "asset_requirements": "Crown Square safehouse; phone-call UI for allies; metro platform (hunt route); Theo NPC (hunt route).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Reckoning"
+  }
 }

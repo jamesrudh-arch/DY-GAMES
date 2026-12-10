@@ -1,0 +1,249 @@
+{
+  "correction_date": "2026-12-10",
+  "run": "04",
+  "authority": "V10 \u00a702 (authoritative for canon and mission dossiers)",
+  "reason": "JSON titles M09-M48 did not match V10 canon. Per directive \u00a72 authority hierarchy, V10 wins.",
+  "total_corrections": 40,
+  "corrections": [
+    {
+      "mission": "M09",
+      "old_title": "Salt and Steel",
+      "new_title": "Low Water Mark",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M10",
+      "old_title": "The Long Shore",
+      "new_title": "Manifest of Names",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M11",
+      "old_title": "Brandt's Tab",
+      "new_title": "The Night Shift",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M12",
+      "old_title": "Cold Storage",
+      "new_title": "Cargo Without a Number",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M13",
+      "old_title": "Switch's Marks",
+      "new_title": "The Passenger List",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M14",
+      "old_title": "The Captain's Books",
+      "new_title": "Anchor's Toll",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M15",
+      "old_title": "Salt in the Wound",
+      "new_title": "The Moving Warehouse",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M16",
+      "old_title": "Harbor Master",
+      "new_title": "The Dockmaster's Due",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M17",
+      "old_title": "Neon Pulse",
+      "new_title": "House Lights",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M18",
+      "old_title": "The Lana Star",
+      "new_title": "The Velvet Queue",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M19",
+      "old_title": "Rex's Rules",
+      "new_title": "Names on the Guest List",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M20",
+      "old_title": "Mr. Kim's Margin",
+      "new_title": "A Beautiful Lie",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M21",
+      "old_title": "The Pulse Drops",
+      "new_title": "The Quiet Auction",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M22",
+      "old_title": "Strobe and Shadow",
+      "new_title": "The Cost of Applause",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M23",
+      "old_title": "Star Power",
+      "new_title": "Switchboard",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M24",
+      "old_title": "Last Call",
+      "new_title": "The Last Table",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M25",
+      "old_title": "Saints and Sinners",
+      "new_title": "Public Record",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M26",
+      "old_title": "Old Sook's Tale",
+      "new_title": "The Witness Room",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M27",
+      "old_title": "The Warden's Eye",
+      "new_title": "A Lawful Threat",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M28",
+      "old_title": "Mara's Run",
+      "new_title": "Blue Copy",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M29",
+      "old_title": "Confession",
+      "new_title": "The Search Pattern",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M30",
+      "old_title": "The Hollows Pit",
+      "new_title": "The Unmarked Unit",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M31",
+      "old_title": "Sook's Last Hand",
+      "new_title": "The People Who Sign",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M32",
+      "old_title": "Warden's Verdict",
+      "new_title": "The Commissioner's Seal",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M33",
+      "old_title": "Iron Mountain",
+      "new_title": "Heat Signature",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M34",
+      "old_title": "The Engineer",
+      "new_title": "Shift Change",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M35",
+      "old_title": "Sully's Cut",
+      "new_title": "The Night Furnace",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M36",
+      "old_title": "Weld and Wire",
+      "new_title": "Pressure Test",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M37",
+      "old_title": "The Long Shift",
+      "new_title": "A Familiar Voice",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M38",
+      "old_title": "The Switch",
+      "new_title": "Switch",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M39",
+      "old_title": "Aftermath",
+      "new_title": "False Exit",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M40",
+      "old_title": "Engineer's End",
+      "new_title": "The Cost of Truth",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M41",
+      "old_title": "The Old Money",
+      "new_title": "Glass District",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M42",
+      "old_title": "Rhee's Bargain",
+      "new_title": "The Quiet Floor",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M43",
+      "old_title": "The Long Walk",
+      "new_title": "Terms of Entry",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M44",
+      "old_title": "Switch Returns",
+      "new_title": "The Other Ledger",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M45",
+      "old_title": "Vane's Door",
+      "new_title": "The Witness Protocol",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M46",
+      "old_title": "Brother",
+      "new_title": "The Truth About Theo",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M47",
+      "old_title": "Reckoning",
+      "new_title": "The Open Account",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    },
+    {
+      "mission": "M48",
+      "old_title": "Cinder",
+      "new_title": "Vane's Last Offer",
+      "source": "V10 \u00a702 (authoritative for canon)"
+    }
+  ]
+}

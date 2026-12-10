@@ -1,6 +1,6 @@
 {
   "id": "M28",
-  "title": "Mara's Run",
+  "title": "Blue Copy",
   "district": "HOLLOWS",
   "act": 2,
   "canon_purpose": "Marcus knows from M27 that Mara (Sook's granddaughter, M26) is on Hali's next-week list. He has 3 days to get her out of Hollows. Escort mission under pressure: Hali's people are looking for Marcus after M27. Marcus must move Mara across the district to Mendez's church (safe house) without being spotted by Hali's patrols. If spotted, combat with Hali's enforcers.",
@@ -104,5 +104,10 @@
     "unlock:safehouse:hollows_church",
     "trust:father_mendez"
   ],
-  "asset_requirements": "3 escape route variants (drainage, tenement, church approach); Mara NPC (following); 2 Hali enforcer NPCs; patrol sight cones; Mendez's church interior."
+  "asset_requirements": "3 escape route variants (drainage, tenement, church approach); Mara NPC (following); 2 Hali enforcer NPCs; patrol sight cones; Mendez's church interior.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Mara's Run"
+  }
 }

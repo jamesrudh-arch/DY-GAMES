@@ -1,6 +1,6 @@
 {
   "id": "M33",
-  "title": "Iron Mountain",
+  "title": "Heat Signature",
   "district": "FOUNDRY",
   "act": 3,
   "canon_purpose": "Act 3 opens. Marcus arrives in Foundry \u2014 the industrial heart of Cinder City. Big Pete is the union foreman; Linh is a welder and union organiser (M11 intel route OR M29 absolve route gives her contact). The union is being crushed by Vane's man Sully (M23 deal route OR M26 Sook confirms name). Marcus's goal: build leverage on Sully to find the shipments ledger. First Foundry mission: meet Linh, win the union's trust by helping break up a Vane scab confrontation.",
@@ -106,5 +106,10 @@
     "introduce_district:foundry",
     "story_thread:sully_confirmed"
   ],
-  "asset_requirements": "Foundry main gate (industrial, smokestacks); union hall interior; 2 scab NPCs (Brawler variants); Big Pete NPC (large, tired); Linh NPC (welder, mid-30s)."
+  "asset_requirements": "Foundry main gate (industrial, smokestacks); union hall interior; 2 scab NPCs (Brawler variants); Big Pete NPC (large, tired); Linh NPC (welder, mid-30s).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Iron Mountain"
+  }
 }

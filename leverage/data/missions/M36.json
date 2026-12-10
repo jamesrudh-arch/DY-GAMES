@@ -1,6 +1,6 @@
 {
   "id": "M36",
-  "title": "Weld and Wire",
+  "title": "Pressure Test",
   "district": "FOUNDRY",
   "act": 3,
   "canon_purpose": "Linh proposes the union teach Marcus Grappling discipline (the 5th and final combat discipline). Foundry workers use Grappling \u2014 close-quarters throws and slams, ideal for the Foundry's tight spaces. Marcus trains with Linh and a union wrestler. Three training rounds, then a 'live exercise' \u2014 a Vane scab tries to jump the union hall, Marcus must use Grappling to subdue without killing (no Heat spike).",
@@ -95,5 +95,10 @@
     "trust:linh",
     "union_ally"
   ],
-  "asset_requirements": "Union hall back room (training mat, props for environmental throws); union wrestler NPC; Vane scab NPC; Grappling animations (throws, slams, counters)."
+  "asset_requirements": "Union hall back room (training mat, props for environmental throws); union wrestler NPC; Vane scab NPC; Grappling animations (throws, slams, counters).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Weld and Wire"
+  }
 }

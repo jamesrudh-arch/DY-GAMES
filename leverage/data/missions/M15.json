@@ -1,23 +1,88 @@
 {
   "id": "M15",
-  "title": "Salt in the Wound",
+  "title": "The Moving Warehouse",
   "district": "HARBOR_ROW",
   "act": 2,
-  "canon_purpose": "Yuki Tanaka's loyalty branch. The Captain (M16 boss) sends Yuki to kill Marcus — but Yuki has her own grievance: Vane killed her father. Marcus meets Yuki at the container yard (Switch brokers the meet if M13 help). Yuki offers to feed Marcus intel during the M16 boss fight IF Marcus promises to spare her after Vane falls. Choice: accept Yuki's loyalty (she becomes an ally, M16 easier) or reject (she's still an enemy, M16 harder, but no obligation).",
-  "characters": ["Marcus", "Yuki Tanaka", "Switch (if M13 help)"],
+  "canon_purpose": "Yuki Tanaka's loyalty branch. The Captain (M16 boss) sends Yuki to kill Marcus \u2014 but Yuki has her own grievance: Vane killed her father. Marcus meets Yuki at the container yard (Switch brokers the meet if M13 help). Yuki offers to feed Marcus intel during the M16 boss fight IF Marcus promises to spare her after Vane falls. Choice: accept Yuki's loyalty (she becomes an ally, M16 easier) or reject (she's still an enemy, M16 harder, but no obligation).",
+  "characters": [
+    "Marcus",
+    "Yuki Tanaka",
+    "Switch (if M13 help)"
+  ],
   "location": "Container yard, Yuki's office",
   "min_duration_min": 9,
   "objectives": [
-    { "id": "obj_switch_brokers_meet", "text": "Switch brokers a meet with Yuki (if M13 help) OR Yuki Open Lines Marcus directly", "requires": [], "kind": "dialogue" },
-    { "id": "obj_arrive_container_yard", "text": "Arrive at the container yard at midnight", "requires": ["obj_switch_brokers_meet"], "kind": "reach_trigger" },
-    { "id": "obj_meet_yuki", "text": "Meet Yuki at her office (unarmed)", "requires": ["obj_arrive_container_yard"], "kind": "interact" },
-    { "id": "obj_hear_yuki_grievance", "text": "Hear Yuki's grievance — Vane killed her father", "requires": ["obj_meet_yuki"], "kind": "dialogue" },
-    { "id": "obj_yuki_proposal", "text": "Yuki proposes: she feeds Marcus intel during M16, Marcus spares her after Vane falls", "requires": ["obj_hear_yuki_grievance"], "kind": "dialogue" },
-    { "id": "obj_decide_yuki_loyalty", "text": "DECIDE: accept Yuki's loyalty or reject", "requires": ["obj_yuki_proposal"], "kind": "dialogue" },
-    { "id": "obj_route_accept", "text": "[Accept route] Yuki becomes an ally — story flag m15_yuki_ally = true", "requires": ["obj_decide_yuki_loyalty"], "kind": "dialogue" },
-    { "id": "obj_route_reject", "text": "[Reject route] Yuki remains an enemy — story flag m15_yuki_ally = false", "requires": ["obj_decide_yuki_loyalty"], "kind": "dialogue" }
+    {
+      "id": "obj_switch_brokers_meet",
+      "text": "Switch brokers a meet with Yuki (if M13 help) OR Yuki Open Lines Marcus directly",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_arrive_container_yard",
+      "text": "Arrive at the container yard at midnight",
+      "requires": [
+        "obj_switch_brokers_meet"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_meet_yuki",
+      "text": "Meet Yuki at her office (unarmed)",
+      "requires": [
+        "obj_arrive_container_yard"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_hear_yuki_grievance",
+      "text": "Hear Yuki's grievance \u2014 Vane killed her father",
+      "requires": [
+        "obj_meet_yuki"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_yuki_proposal",
+      "text": "Yuki proposes: she feeds Marcus intel during M16, Marcus spares her after Vane falls",
+      "requires": [
+        "obj_hear_yuki_grievance"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_decide_yuki_loyalty",
+      "text": "DECIDE: accept Yuki's loyalty or reject",
+      "requires": [
+        "obj_yuki_proposal"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_accept",
+      "text": "[Accept route] Yuki becomes an ally \u2014 story flag m15_yuki_ally = true",
+      "requires": [
+        "obj_decide_yuki_loyalty"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_reject",
+      "text": "[Reject route] Yuki remains an enemy \u2014 story flag m15_yuki_ally = false",
+      "requires": [
+        "obj_decide_yuki_loyalty"
+      ],
+      "kind": "dialogue"
+    }
   ],
-  "required_objectives": ["obj_switch_brokers_meet","obj_arrive_container_yard","obj_meet_yuki","obj_hear_yuki_grievance","obj_yuki_proposal","obj_decide_yuki_loyalty"],
+  "required_objectives": [
+    "obj_switch_brokers_meet",
+    "obj_arrive_container_yard",
+    "obj_meet_yuki",
+    "obj_hear_yuki_grievance",
+    "obj_yuki_proposal",
+    "obj_decide_yuki_loyalty"
+  ],
   "branch": {
     "key": "m15_yuki_loyalty",
     "prompt": "Accept Yuki's loyalty (she becomes an ally, M16 easier, obligation to spare her after Vane falls) or reject (Yuki stays an enemy, M16 harder, no obligation)?",
@@ -26,7 +91,17 @@
       "reject": "Reject Yuki. Story flag m15_yuki_loyalty = false. M16 boss fight: full difficulty. No spare obligation. Yuki remains an enemy through Act 3."
     }
   },
-  "persistent_consequence": "The m15_yuki_ally flag is read by M16 (boss difficulty), M44 (Nina returns — Yuki's fate if Switch trusts Marcus), and M48 (ending selector — accept + spare = Clean Hands path; reject + kill = Iron Hand path component).",
-  "gameplay_tags": ["dialogue", "branch:yuki_loyalty", "story_flag:m15_yuki_ally", "ending_path_component"],
-  "asset_requirements": "Container yard at night (single overhead light); Yuki's office interior; Yuki NPC (unarmed variant, vulnerable); Switch NPC (if present)."
+  "persistent_consequence": "The m15_yuki_ally flag is read by M16 (boss difficulty), M44 (Nina returns \u2014 Yuki's fate if Switch trusts Marcus), and M48 (ending selector \u2014 accept + spare = Clean Hands path; reject + kill = Iron Hand path component).",
+  "gameplay_tags": [
+    "dialogue",
+    "branch:yuki_loyalty",
+    "story_flag:m15_yuki_ally",
+    "ending_path_component"
+  ],
+  "asset_requirements": "Container yard at night (single overhead light); Yuki's office interior; Yuki NPC (unarmed variant, vulnerable); Switch NPC (if present).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Salt in the Wound"
+  }
 }

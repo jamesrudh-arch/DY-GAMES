@@ -1,6 +1,6 @@
 {
   "id": "M41",
-  "title": "The Old Money",
+  "title": "Glass District",
   "district": "CROWN_SQUARE",
   "act": 3,
   "canon_purpose": "Marcus arrives in Crown Square \u2014 old money, marble, glass. Sen. Holloway is the political face of Vane (M31 spare route gives his aide as contact; otherwise harder). Marcus's goal: build leverage on Holloway to get access to Vane's penthouse (M45). Holloway is hosting a campaign fundraiser. Marcus attends (cover: Mags gets him a catering uniform). Social engineering mission: photograph Holloway meeting Vane's lawyer, plant a listening device.",
@@ -116,5 +116,10 @@
     "conditional:m31_spare",
     "story_thread:vane_penthouse_security"
   ],
-  "asset_requirements": "Fundraiser venue (marble, chandeliers, catering kitchen); Sen. Holloway NPC (polished, political); Vane's lawyer NPC; listening device prop; camera prop; Mags cover uniform."
+  "asset_requirements": "Fundraiser venue (marble, chandeliers, catering kitchen); Sen. Holloway NPC (polished, political); Vane's lawyer NPC; listening device prop; camera prop; Mags cover uniform.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "The Old Money"
+  }
 }

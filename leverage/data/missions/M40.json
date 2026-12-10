@@ -1,6 +1,6 @@
 {
   "id": "M40",
-  "title": "Engineer's End",
+  "title": "The Cost of Truth",
   "district": "FOUNDRY",
   "act": 3,
   "canon_purpose": "Boss fight: The Engineer AND Sully. Marcus uses Sully's daughter as leverage (parley first, then combat when Sully refuses). The fight has two phases: Engineer first (with prototype furnace weapons), then Sully (Grappling + Weapon Fighting pipe). After the fight, Marcus takes the Foundry ledger \u2014 Foundry is unlocked past. The furnace is shut down (lives saved going forward). Campaign transitions to Crown Square (M41).",
@@ -134,5 +134,10 @@
     "furnace_shut_down",
     "dual_boss"
   ],
-  "asset_requirements": "Foundry basement (return visit, boss arena); Engineer NPC (boss, furnace weapons); Sully NPC (boss, Grappling + pipe); furnace prop (shut-down interaction); Foundry ledger prop; campaign-transition cutscene."
+  "asset_requirements": "Foundry basement (return visit, boss arena); Engineer NPC (boss, furnace weapons); Sully NPC (boss, Grappling + pipe); furnace prop (shut-down interaction); Foundry ledger prop; campaign-transition cutscene.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Engineer's End"
+  }
 }

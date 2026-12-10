@@ -1,6 +1,6 @@
 {
   "id": "M25",
-  "title": "Saints and Sinners",
+  "title": "Public Record",
   "district": "HOLLOWS",
   "act": 2,
   "canon_purpose": "Marcus arrives in Hollows \u2014 the poverty ward. Father Mendez runs a small mission church that doubles as a homeless shelter. He's heard Marcus is looking for Theo (Open Line). Mendez hires Marcus to escort a group of 4 shelter residents to a safer location \u2014 Vane's men have been press-ganging Hollows residents for Foundry labour. Escort mission with low-pressure combat.",
@@ -104,5 +104,10 @@
     "story_thread:vane_press_ganging",
     "low_pressure_encounter"
   ],
-  "asset_requirements": "Hollows mission church (small, worn); 4 shelter resident NPCs (variants); 2 press-ganger NPCs; backstreet escort route with 2 checkpoints; secondary shelter prop."
+  "asset_requirements": "Hollows mission church (small, worn); 4 shelter resident NPCs (variants); 2 press-ganger NPCs; backstreet escort route with 2 checkpoints; secondary shelter prop.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Saints and Sinners"
+  }
 }

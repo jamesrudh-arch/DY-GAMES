@@ -1,6 +1,6 @@
 {
   "id": "M26",
-  "title": "Old Sook's Tale",
+  "title": "The Witness Room",
   "district": "HOLLOWS",
   "act": 2,
   "canon_purpose": "Old Sook is a Hollows institution \u2014 an old woman who knows everything that happens in the district. Mendez vouches for Marcus. Sook tells Marcus that Theo came through Hollows three weeks ago asking about 'special shipments'. She gives Marcus a name (Sully \u2014 confirms M23 intel if deal route) and a place (the Hollows Pit, an underground fighting ring). Sook wants payment: a small favour \u2014 deliver a package to her granddaughter Mara.",
@@ -105,5 +105,10 @@
     "story_thread:theo_shipment",
     "unlock:hollows_pit"
   ],
-  "asset_requirements": "Sook's apartment (cluttered, dim); Old Sook NPC (elderly, sharp-eyed); package prop; Mara NPC (young, street kid variant)."
+  "asset_requirements": "Sook's apartment (cluttered, dim); Old Sook NPC (elderly, sharp-eyed); package prop; Mara NPC (young, street kid variant).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Old Sook's Tale"
+  }
 }

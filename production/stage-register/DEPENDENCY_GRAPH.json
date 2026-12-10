@@ -1,0 +1,1500 @@
+{
+  "nodes": [
+    {
+      "id": "REQ-0001",
+      "name": "Forensic baseline of repository",
+      "category": "Governance",
+      "run": "01"
+    },
+    {
+      "id": "REQ-0002",
+      "name": "Toolchain verified (Blender 5.2.5 LTS + Godot 4.7.2)",
+      "category": "Governance",
+      "run": "02"
+    },
+    {
+      "id": "REQ-0003",
+      "name": "Blender-to-Godot pipeline proven",
+      "category": "Governance",
+      "run": "03"
+    },
+    {
+      "id": "REQ-0004",
+      "name": "Canon and requirements ledger",
+      "category": "Governance",
+      "run": "04"
+    },
+    {
+      "id": "REQ-0005",
+      "name": "Asset/tool/licence register",
+      "category": "Governance",
+      "run": "05"
+    },
+    {
+      "id": "REQ-0006",
+      "name": "Local references and visual bible",
+      "category": "Governance",
+      "run": "06"
+    },
+    {
+      "id": "REQ-0007",
+      "name": "Quality anchor and budgets",
+      "category": "Governance",
+      "run": "07"
+    },
+    {
+      "id": "REQ-0008",
+      "name": "D'YOUNGS GAMES identity",
+      "category": "Front-end",
+      "run": "08"
+    },
+    {
+      "id": "REQ-0009",
+      "name": "LEVERAGE title",
+      "category": "Front-end",
+      "run": "09"
+    },
+    {
+      "id": "REQ-0010",
+      "name": "Cast reveal and opening cinematic",
+      "category": "Front-end",
+      "run": "10"
+    },
+    {
+      "id": "REQ-0011",
+      "name": "Project architecture",
+      "category": "Architecture",
+      "run": "11"
+    },
+    {
+      "id": "REQ-0012",
+      "name": "Touch controls and accessibility",
+      "category": "Input",
+      "run": "12"
+    },
+    {
+      "id": "REQ-0013",
+      "name": "Marcus rig + locomotion + animation set",
+      "category": "Character",
+      "run": "13"
+    },
+    {
+      "id": "REQ-0014",
+      "name": "Camera, traversal and interaction",
+      "category": "Locomotion",
+      "run": "14"
+    },
+    {
+      "id": "REQ-0015",
+      "name": "Combat and stealth (5 disciplines)",
+      "category": "Combat",
+      "run": "15"
+    },
+    {
+      "id": "REQ-0016",
+      "name": "Armory and equipment",
+      "category": "Armory",
+      "run": "16"
+    },
+    {
+      "id": "REQ-0017",
+      "name": "Save, phone, Ledger and audio foundation",
+      "category": "Persistence",
+      "run": "17"
+    },
+    {
+      "id": "REQ-0018",
+      "name": "Ashfield: Geography and infrastructure",
+      "category": "District",
+      "run": "18"
+    },
+    {
+      "id": "REQ-0019",
+      "name": "Ashfield: Architecture and interiors",
+      "category": "District",
+      "run": "19"
+    },
+    {
+      "id": "REQ-0020",
+      "name": "Ashfield: Population and transport",
+      "category": "District",
+      "run": "20"
+    },
+    {
+      "id": "REQ-0021",
+      "name": "Ashfield: First four missions (M01-M04)",
+      "category": "Missions",
+      "run": "21"
+    },
+    {
+      "id": "REQ-0022",
+      "name": "Ashfield: Second four missions and boss (M05-M08)",
+      "category": "Missions",
+      "run": "22"
+    },
+    {
+      "id": "REQ-0023",
+      "name": "Ashfield: Polish and integration",
+      "category": "District",
+      "run": "23"
+    },
+    {
+      "id": "REQ-0024",
+      "name": "Ashfield: Independent review and acceptance",
+      "category": "District",
+      "run": "24"
+    },
+    {
+      "id": "REQ-0025",
+      "name": "Harbor Row: Geography and infrastructure",
+      "category": "District",
+      "run": "25"
+    },
+    {
+      "id": "REQ-0026",
+      "name": "Harbor Row: Architecture and interiors",
+      "category": "District",
+      "run": "26"
+    },
+    {
+      "id": "REQ-0027",
+      "name": "Harbor Row: Population and transport",
+      "category": "District",
+      "run": "27"
+    },
+    {
+      "id": "REQ-0028",
+      "name": "Harbor Row: First four missions (M09-M12)",
+      "category": "Missions",
+      "run": "28"
+    },
+    {
+      "id": "REQ-0029",
+      "name": "Harbor Row: Second four missions and boss (M13-M16)",
+      "category": "Missions",
+      "run": "29"
+    },
+    {
+      "id": "REQ-0030",
+      "name": "Harbor Row: Polish and integration",
+      "category": "District",
+      "run": "30"
+    },
+    {
+      "id": "REQ-0031",
+      "name": "Harbor Row: Independent review and acceptance",
+      "category": "District",
+      "run": "31"
+    },
+    {
+      "id": "REQ-0032",
+      "name": "Neon Mile: Geography and infrastructure",
+      "category": "District",
+      "run": "32"
+    },
+    {
+      "id": "REQ-0033",
+      "name": "Neon Mile: Architecture and interiors",
+      "category": "District",
+      "run": "33"
+    },
+    {
+      "id": "REQ-0034",
+      "name": "Neon Mile: Population and transport",
+      "category": "District",
+      "run": "34"
+    },
+    {
+      "id": "REQ-0035",
+      "name": "Neon Mile: First four missions (M17-M20)",
+      "category": "Missions",
+      "run": "35"
+    },
+    {
+      "id": "REQ-0036",
+      "name": "Neon Mile: Second four missions and boss (M21-M24)",
+      "category": "Missions",
+      "run": "36"
+    },
+    {
+      "id": "REQ-0037",
+      "name": "Neon Mile: Polish and integration",
+      "category": "District",
+      "run": "37"
+    },
+    {
+      "id": "REQ-0038",
+      "name": "Neon Mile: Independent review and acceptance",
+      "category": "District",
+      "run": "38"
+    },
+    {
+      "id": "REQ-0039",
+      "name": "Hollows: Geography and infrastructure",
+      "category": "District",
+      "run": "39"
+    },
+    {
+      "id": "REQ-0040",
+      "name": "Hollows: Architecture and interiors",
+      "category": "District",
+      "run": "40"
+    },
+    {
+      "id": "REQ-0041",
+      "name": "Hollows: Population and transport",
+      "category": "District",
+      "run": "41"
+    },
+    {
+      "id": "REQ-0042",
+      "name": "Hollows: First four missions (M25-M28)",
+      "category": "Missions",
+      "run": "42"
+    },
+    {
+      "id": "REQ-0043",
+      "name": "Hollows: Second four missions and boss (M29-M32)",
+      "category": "Missions",
+      "run": "43"
+    },
+    {
+      "id": "REQ-0044",
+      "name": "Hollows: Polish and integration",
+      "category": "District",
+      "run": "44"
+    },
+    {
+      "id": "REQ-0045",
+      "name": "Hollows: Independent review and acceptance",
+      "category": "District",
+      "run": "45"
+    },
+    {
+      "id": "REQ-0046",
+      "name": "Foundry: Geography and infrastructure",
+      "category": "District",
+      "run": "46"
+    },
+    {
+      "id": "REQ-0047",
+      "name": "Foundry: Architecture and interiors",
+      "category": "District",
+      "run": "47"
+    },
+    {
+      "id": "REQ-0048",
+      "name": "Foundry: Population and transport",
+      "category": "District",
+      "run": "48"
+    },
+    {
+      "id": "REQ-0049",
+      "name": "Foundry: First four missions (M33-M36)",
+      "category": "Missions",
+      "run": "49"
+    },
+    {
+      "id": "REQ-0050",
+      "name": "Foundry: Second four missions and boss (M37-M40)",
+      "category": "Missions",
+      "run": "50"
+    },
+    {
+      "id": "REQ-0051",
+      "name": "Foundry: Polish and integration",
+      "category": "District",
+      "run": "51"
+    },
+    {
+      "id": "REQ-0052",
+      "name": "Foundry: Independent review and acceptance",
+      "category": "District",
+      "run": "52"
+    },
+    {
+      "id": "REQ-0053",
+      "name": "Crown Square: Geography and infrastructure",
+      "category": "District",
+      "run": "53"
+    },
+    {
+      "id": "REQ-0054",
+      "name": "Crown Square: Architecture and interiors",
+      "category": "District",
+      "run": "54"
+    },
+    {
+      "id": "REQ-0055",
+      "name": "Crown Square: Population and transport",
+      "category": "District",
+      "run": "55"
+    },
+    {
+      "id": "REQ-0056",
+      "name": "Crown Square: First four missions (M41-M44)",
+      "category": "Missions",
+      "run": "56"
+    },
+    {
+      "id": "REQ-0057",
+      "name": "Crown Square: Second four missions and boss (M45-M48)",
+      "category": "Missions",
+      "run": "57"
+    },
+    {
+      "id": "REQ-0058",
+      "name": "Crown Square: Polish and integration",
+      "category": "District",
+      "run": "58"
+    },
+    {
+      "id": "REQ-0059",
+      "name": "Crown Square: Independent review and acceptance",
+      "category": "District",
+      "run": "59"
+    },
+    {
+      "id": "REQ-0060",
+      "name": "M01: The Empty Room",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0061",
+      "name": "M02: The Collection Route",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0062",
+      "name": "M03: A Name in the Wall",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0063",
+      "name": "M04: No Safe Address",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0064",
+      "name": "M05: The Man Who Counts",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0065",
+      "name": "M06: Knuckles' Arithmetic",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0066",
+      "name": "M07: A Debt of Blood",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0067",
+      "name": "M08: The First Ledger",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0068",
+      "name": "M09: Low Water Mark",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0069",
+      "name": "M10: Manifest of Names",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0070",
+      "name": "M11: The Night Shift",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0071",
+      "name": "M12: Cargo Without a Number",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0072",
+      "name": "M13: The Passenger List",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0073",
+      "name": "M14: Anchor's Toll",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0074",
+      "name": "M15: The Moving Warehouse",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0075",
+      "name": "M16: The Dockmaster's Due",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0076",
+      "name": "M17: House Lights",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0077",
+      "name": "M18: The Velvet Queue",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0078",
+      "name": "M19: Names on the Guest List",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0079",
+      "name": "M20: A Beautiful Lie",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0080",
+      "name": "M21: The Quiet Auction",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0081",
+      "name": "M22: The Cost of Applause",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0082",
+      "name": "M23: Switchboard",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0083",
+      "name": "M24: The Last Table",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0084",
+      "name": "M25: Public Record",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0085",
+      "name": "M26: The Witness Room",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0086",
+      "name": "M27: A Lawful Threat",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0087",
+      "name": "M28: Blue Copy",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0088",
+      "name": "M29: The Search Pattern",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0089",
+      "name": "M30: The Unmarked Unit",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0090",
+      "name": "M31: The People Who Sign",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0091",
+      "name": "M32: The Commissioner's Seal",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0092",
+      "name": "M33: Heat Signature",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0093",
+      "name": "M34: Shift Change",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0094",
+      "name": "M35: The Night Furnace",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0095",
+      "name": "M36: Pressure Test",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0096",
+      "name": "M37: A Familiar Voice",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0097",
+      "name": "M38: Switch",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0098",
+      "name": "M39: False Exit",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0099",
+      "name": "M40: The Cost of Truth",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0100",
+      "name": "M41: Glass District",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0101",
+      "name": "M42: The Quiet Floor",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0102",
+      "name": "M43: Terms of Entry",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0103",
+      "name": "M44: The Other Ledger",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0104",
+      "name": "M45: The Witness Protocol",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0105",
+      "name": "M46: The Truth About Theo",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0106",
+      "name": "M47: The Open Account",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0107",
+      "name": "M48: Vane's Last Offer",
+      "category": "Mission",
+      "run": ""
+    },
+    {
+      "id": "REQ-0108",
+      "name": "I1: The Kitchen Light",
+      "category": "Interlude",
+      "run": ""
+    },
+    {
+      "id": "REQ-0109",
+      "name": "I2: Tide Table",
+      "category": "Interlude",
+      "run": ""
+    },
+    {
+      "id": "REQ-0110",
+      "name": "I3: After the Applause",
+      "category": "Interlude",
+      "run": ""
+    },
+    {
+      "id": "REQ-0111",
+      "name": "I4: Public Record",
+      "category": "Interlude",
+      "run": ""
+    },
+    {
+      "id": "REQ-0112",
+      "name": "I5: Dead Air",
+      "category": "Interlude",
+      "run": ""
+    },
+    {
+      "id": "REQ-0113",
+      "name": "I6: The Quiet Room",
+      "category": "Interlude",
+      "run": ""
+    },
+    {
+      "id": "REQ-0114",
+      "name": "E1: Clean Hands",
+      "category": "Ending",
+      "run": ""
+    },
+    {
+      "id": "REQ-0115",
+      "name": "E2: Iron Hand",
+      "category": "Ending",
+      "run": ""
+    },
+    {
+      "id": "REQ-0116",
+      "name": "E3: Burn It Down",
+      "category": "Ending",
+      "run": ""
+    },
+    {
+      "id": "REQ-0117",
+      "name": "E4: Debt Paid \u00b7 Hidden",
+      "category": "Ending",
+      "run": ""
+    },
+    {
+      "id": "REQ-0118",
+      "name": "D1: Ashfield district",
+      "category": "District",
+      "run": ""
+    },
+    {
+      "id": "REQ-0119",
+      "name": "D2: Harbor Row district",
+      "category": "District",
+      "run": ""
+    },
+    {
+      "id": "REQ-0120",
+      "name": "D3: Neon Mile district",
+      "category": "District",
+      "run": ""
+    },
+    {
+      "id": "REQ-0121",
+      "name": "D4: Hollows district",
+      "category": "District",
+      "run": ""
+    },
+    {
+      "id": "REQ-0122",
+      "name": "D5: Foundry district",
+      "category": "District",
+      "run": ""
+    },
+    {
+      "id": "REQ-0123",
+      "name": "D6: Crown Square district",
+      "category": "District",
+      "run": ""
+    },
+    {
+      "id": "REQ-0124",
+      "name": "C01: Marcus (Playable protagonist)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0125",
+      "name": "C02: Theo (Marcus's younger brother, kidnapped)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0126",
+      "name": "C03: Nina Okafor (Switch) (Open Line contact, betrays in M38)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0127",
+      "name": "C04: Calloway (Debt broker, collection tally keeper)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0128",
+      "name": "C05: Hanlon (Field supervisor for Dunne)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0129",
+      "name": "C06: Maddox (Neon Mile connector)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0130",
+      "name": "C07: Lila Voss (Investigative journalist)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0131",
+      "name": "C08: Mags (Workshop owner, Ashfield safe contact)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0132",
+      "name": "C09: Ruiz (Driver and boat operator)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0133",
+      "name": "C10: Knuckles Dunne (Ashfield power figure / M08 boss)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0134",
+      "name": "C11: Tom \"Anchor\" Kessler (Harbor Row power figure / M16 boss)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0135",
+      "name": "C12: Madame Odessa Sable (Neon Mile power figure / M24 boss)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0136",
+      "name": "C13: Commissioner Corvin Hale (Hollows power figure / M32 boss)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0137",
+      "name": "C14: Dr. Elias Brandt (Foundry power figure / M40 boss)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0138",
+      "name": "C15: Augustin Vane (Crown Square power figure / M48 final boss)",
+      "category": "Character",
+      "run": ""
+    },
+    {
+      "id": "REQ-0139",
+      "name": "S01: Leverage Strikes",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0140",
+      "name": "S02: Ledger / Blue Ledger",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0141",
+      "name": "S03: Exposure / Heat",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0142",
+      "name": "S04: Cornered Fury",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0143",
+      "name": "S05: Open Line",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0144",
+      "name": "S06: Permanent boss consequences",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0145",
+      "name": "S07: Unreliable HUD after M38",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0146",
+      "name": "S08: Mission and world state",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0147",
+      "name": "S09: CState machine (7 states)",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0148",
+      "name": "S10: Five combat disciplines",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0149",
+      "name": "S11: Player controller",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0150",
+      "name": "S12: NPC AI (perception + state machine)",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0151",
+      "name": "S13: Navigation (grid A*)",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0152",
+      "name": "S14: Vehicle driving",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0153",
+      "name": "S15: Watercraft buoyancy",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0154",
+      "name": "S16: Save/load (versioned, atomic)",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0155",
+      "name": "S17: Interaction framework",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0156",
+      "name": "S18: Mission state machine",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0157",
+      "name": "S19: HUD (objectives, prompts)",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0158",
+      "name": "S20: Audio manager (buses, 3D emitters)",
+      "category": "System",
+      "run": ""
+    },
+    {
+      "id": "REQ-0159",
+      "name": "Campaign continuity (48 missions + 6 interludes + 4 endings)",
+      "category": "Campaign",
+      "run": "60"
+    },
+    {
+      "id": "REQ-0160",
+      "name": "Whole-city simulation",
+      "category": "Simulation",
+      "run": "61"
+    },
+    {
+      "id": "REQ-0161",
+      "name": "UX, entertainment and difficulty",
+      "category": "UX",
+      "run": "62"
+    },
+    {
+      "id": "REQ-0162",
+      "name": "Physical iPhone acceptance",
+      "category": "Mobile",
+      "run": "63"
+    },
+    {
+      "id": "REQ-0163",
+      "name": "Regression, privacy and recovery",
+      "category": "Quality",
+      "run": "64"
+    },
+    {
+      "id": "REQ-0164",
+      "name": "iOS build and release candidate",
+      "category": "Release",
+      "run": "65"
+    },
+    {
+      "id": "REQ-0165",
+      "name": "Final acceptance and launch",
+      "category": "Release",
+      "run": "66"
+    }
+  ],
+  "edges": [
+    {
+      "from": "D1",
+      "to": "REQ-0018"
+    },
+    {
+      "from": "D1",
+      "to": "REQ-0019"
+    },
+    {
+      "from": "D1",
+      "to": "REQ-0020"
+    },
+    {
+      "from": "M01",
+      "to": "REQ-0021"
+    },
+    {
+      "from": "M02",
+      "to": "REQ-0021"
+    },
+    {
+      "from": "M03",
+      "to": "REQ-0021"
+    },
+    {
+      "from": "M04",
+      "to": "REQ-0021"
+    },
+    {
+      "from": "M05",
+      "to": "REQ-0022"
+    },
+    {
+      "from": "M06",
+      "to": "REQ-0022"
+    },
+    {
+      "from": "M07",
+      "to": "REQ-0022"
+    },
+    {
+      "from": "M08",
+      "to": "REQ-0022"
+    },
+    {
+      "from": "D1",
+      "to": "REQ-0023"
+    },
+    {
+      "from": "D1",
+      "to": "REQ-0024"
+    },
+    {
+      "from": "D2",
+      "to": "REQ-0025"
+    },
+    {
+      "from": "D2",
+      "to": "REQ-0026"
+    },
+    {
+      "from": "D2",
+      "to": "REQ-0027"
+    },
+    {
+      "from": "M09",
+      "to": "REQ-0028"
+    },
+    {
+      "from": "M10",
+      "to": "REQ-0028"
+    },
+    {
+      "from": "M11",
+      "to": "REQ-0028"
+    },
+    {
+      "from": "M12",
+      "to": "REQ-0028"
+    },
+    {
+      "from": "M13",
+      "to": "REQ-0029"
+    },
+    {
+      "from": "M14",
+      "to": "REQ-0029"
+    },
+    {
+      "from": "M15",
+      "to": "REQ-0029"
+    },
+    {
+      "from": "M16",
+      "to": "REQ-0029"
+    },
+    {
+      "from": "D2",
+      "to": "REQ-0030"
+    },
+    {
+      "from": "D2",
+      "to": "REQ-0031"
+    },
+    {
+      "from": "D3",
+      "to": "REQ-0032"
+    },
+    {
+      "from": "D3",
+      "to": "REQ-0033"
+    },
+    {
+      "from": "D3",
+      "to": "REQ-0034"
+    },
+    {
+      "from": "M17",
+      "to": "REQ-0035"
+    },
+    {
+      "from": "M18",
+      "to": "REQ-0035"
+    },
+    {
+      "from": "M19",
+      "to": "REQ-0035"
+    },
+    {
+      "from": "M20",
+      "to": "REQ-0035"
+    },
+    {
+      "from": "M21",
+      "to": "REQ-0036"
+    },
+    {
+      "from": "M22",
+      "to": "REQ-0036"
+    },
+    {
+      "from": "M23",
+      "to": "REQ-0036"
+    },
+    {
+      "from": "M24",
+      "to": "REQ-0036"
+    },
+    {
+      "from": "D3",
+      "to": "REQ-0037"
+    },
+    {
+      "from": "D3",
+      "to": "REQ-0038"
+    },
+    {
+      "from": "D4",
+      "to": "REQ-0039"
+    },
+    {
+      "from": "D4",
+      "to": "REQ-0040"
+    },
+    {
+      "from": "D4",
+      "to": "REQ-0041"
+    },
+    {
+      "from": "M25",
+      "to": "REQ-0042"
+    },
+    {
+      "from": "M26",
+      "to": "REQ-0042"
+    },
+    {
+      "from": "M27",
+      "to": "REQ-0042"
+    },
+    {
+      "from": "M28",
+      "to": "REQ-0042"
+    },
+    {
+      "from": "M29",
+      "to": "REQ-0043"
+    },
+    {
+      "from": "M30",
+      "to": "REQ-0043"
+    },
+    {
+      "from": "M31",
+      "to": "REQ-0043"
+    },
+    {
+      "from": "M32",
+      "to": "REQ-0043"
+    },
+    {
+      "from": "D4",
+      "to": "REQ-0044"
+    },
+    {
+      "from": "D4",
+      "to": "REQ-0045"
+    },
+    {
+      "from": "D5",
+      "to": "REQ-0046"
+    },
+    {
+      "from": "D5",
+      "to": "REQ-0047"
+    },
+    {
+      "from": "D5",
+      "to": "REQ-0048"
+    },
+    {
+      "from": "M33",
+      "to": "REQ-0049"
+    },
+    {
+      "from": "M34",
+      "to": "REQ-0049"
+    },
+    {
+      "from": "M35",
+      "to": "REQ-0049"
+    },
+    {
+      "from": "M36",
+      "to": "REQ-0049"
+    },
+    {
+      "from": "M37",
+      "to": "REQ-0050"
+    },
+    {
+      "from": "M38",
+      "to": "REQ-0050"
+    },
+    {
+      "from": "M39",
+      "to": "REQ-0050"
+    },
+    {
+      "from": "M40",
+      "to": "REQ-0050"
+    },
+    {
+      "from": "D5",
+      "to": "REQ-0051"
+    },
+    {
+      "from": "D5",
+      "to": "REQ-0052"
+    },
+    {
+      "from": "D6",
+      "to": "REQ-0053"
+    },
+    {
+      "from": "D6",
+      "to": "REQ-0054"
+    },
+    {
+      "from": "D6",
+      "to": "REQ-0055"
+    },
+    {
+      "from": "M41",
+      "to": "REQ-0056"
+    },
+    {
+      "from": "M42",
+      "to": "REQ-0056"
+    },
+    {
+      "from": "M43",
+      "to": "REQ-0056"
+    },
+    {
+      "from": "M44",
+      "to": "REQ-0056"
+    },
+    {
+      "from": "M45",
+      "to": "REQ-0057"
+    },
+    {
+      "from": "M46",
+      "to": "REQ-0057"
+    },
+    {
+      "from": "M47",
+      "to": "REQ-0057"
+    },
+    {
+      "from": "M48",
+      "to": "REQ-0057"
+    },
+    {
+      "from": "D6",
+      "to": "REQ-0058"
+    },
+    {
+      "from": "D6",
+      "to": "REQ-0059"
+    },
+    {
+      "from": "M01",
+      "to": "REQ-0118"
+    },
+    {
+      "from": "M02",
+      "to": "REQ-0118"
+    },
+    {
+      "from": "M03",
+      "to": "REQ-0118"
+    },
+    {
+      "from": "M04",
+      "to": "REQ-0118"
+    },
+    {
+      "from": "M05",
+      "to": "REQ-0118"
+    },
+    {
+      "from": "M06",
+      "to": "REQ-0118"
+    },
+    {
+      "from": "M07",
+      "to": "REQ-0118"
+    },
+    {
+      "from": "M08",
+      "to": "REQ-0118"
+    },
+    {
+      "from": "M09",
+      "to": "REQ-0119"
+    },
+    {
+      "from": "M10",
+      "to": "REQ-0119"
+    },
+    {
+      "from": "M11",
+      "to": "REQ-0119"
+    },
+    {
+      "from": "M12",
+      "to": "REQ-0119"
+    },
+    {
+      "from": "M13",
+      "to": "REQ-0119"
+    },
+    {
+      "from": "M14",
+      "to": "REQ-0119"
+    },
+    {
+      "from": "M15",
+      "to": "REQ-0119"
+    },
+    {
+      "from": "M16",
+      "to": "REQ-0119"
+    },
+    {
+      "from": "M17",
+      "to": "REQ-0120"
+    },
+    {
+      "from": "M18",
+      "to": "REQ-0120"
+    },
+    {
+      "from": "M19",
+      "to": "REQ-0120"
+    },
+    {
+      "from": "M20",
+      "to": "REQ-0120"
+    },
+    {
+      "from": "M21",
+      "to": "REQ-0120"
+    },
+    {
+      "from": "M22",
+      "to": "REQ-0120"
+    },
+    {
+      "from": "M23",
+      "to": "REQ-0120"
+    },
+    {
+      "from": "M24",
+      "to": "REQ-0120"
+    },
+    {
+      "from": "M25",
+      "to": "REQ-0121"
+    },
+    {
+      "from": "M26",
+      "to": "REQ-0121"
+    },
+    {
+      "from": "M27",
+      "to": "REQ-0121"
+    },
+    {
+      "from": "M28",
+      "to": "REQ-0121"
+    },
+    {
+      "from": "M29",
+      "to": "REQ-0121"
+    },
+    {
+      "from": "M30",
+      "to": "REQ-0121"
+    },
+    {
+      "from": "M31",
+      "to": "REQ-0121"
+    },
+    {
+      "from": "M32",
+      "to": "REQ-0121"
+    },
+    {
+      "from": "M33",
+      "to": "REQ-0122"
+    },
+    {
+      "from": "M34",
+      "to": "REQ-0122"
+    },
+    {
+      "from": "M35",
+      "to": "REQ-0122"
+    },
+    {
+      "from": "M36",
+      "to": "REQ-0122"
+    },
+    {
+      "from": "M37",
+      "to": "REQ-0122"
+    },
+    {
+      "from": "M38",
+      "to": "REQ-0122"
+    },
+    {
+      "from": "M39",
+      "to": "REQ-0122"
+    },
+    {
+      "from": "M40",
+      "to": "REQ-0122"
+    },
+    {
+      "from": "M41",
+      "to": "REQ-0123"
+    },
+    {
+      "from": "M42",
+      "to": "REQ-0123"
+    },
+    {
+      "from": "M43",
+      "to": "REQ-0123"
+    },
+    {
+      "from": "M44",
+      "to": "REQ-0123"
+    },
+    {
+      "from": "M45",
+      "to": "REQ-0123"
+    },
+    {
+      "from": "M46",
+      "to": "REQ-0123"
+    },
+    {
+      "from": "M47",
+      "to": "REQ-0123"
+    },
+    {
+      "from": "M48",
+      "to": "REQ-0123"
+    }
+  ]
+}

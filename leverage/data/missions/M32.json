@@ -1,6 +1,6 @@
 {
   "id": "M32",
-  "title": "Warden's Verdict",
+  "title": "The Commissioner's Seal",
   "district": "HOLLOWS",
   "act": 2,
   "canon_purpose": "Boss fight: Warden Hali. Marcus returns to Hali's shelter-prison (M27 location) to take the shipments ledger fragment Hali keeps. The fight takes place in the shelter's common room and yard. Hali uses a heavy staff (Weapon Fighting variant). If M28 Mara rescue happened, several shelter residents help Marcus during the fight (distraction). After the fight, Marcus takes the ledger fragment \u2014 Hollows is unlocked past. Campaign transitions to Foundry (M33).",
@@ -129,5 +129,10 @@
     "unlock_district:foundry",
     "transition_act_2"
   ],
-  "asset_requirements": "Shelter-prison return visit (common room + yard); Hali NPC (boss, heavy staff); 2 guard NPCs; staff weapon prop; ledger fragment prop; campaign-transition cutscene."
+  "asset_requirements": "Shelter-prison return visit (common room + yard); Hali NPC (boss, heavy staff); 2 guard NPCs; staff weapon prop; ledger fragment prop; campaign-transition cutscene.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Warden's Verdict"
+  }
 }

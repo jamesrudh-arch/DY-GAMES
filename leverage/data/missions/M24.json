@@ -1,6 +1,6 @@
 {
   "id": "M24",
-  "title": "Last Call",
+  "title": "The Last Table",
   "district": "NEON_MILE",
   "act": 2,
   "canon_purpose": "Boss fight: Lana Star. The fight takes place in the closed Club Euphoria (after hours). Lana uses Grappling discipline \u2014 throws, slams, environmental damage. Three phases: standing grapple, weaponized environment (she uses the bar), and cornered phase (her own Cornered Fury \u2014 she's not going back to Vane alive). After the fight, Marcus takes Lana's ledger \u2014 Neon Mile is unlocked past. Campaign transitions to Hollows (M25).",
@@ -119,5 +119,10 @@
     "unlock_district:hollows",
     "transition_act_2"
   ],
-  "asset_requirements": "Closed Club Euphoria (no crowd, dramatic lighting); Lana Star NPC (boss, Grappling discipline); bar environment (bottles, shaker, surface for slams); last bodyguard NPC; ledger pickup prop; campaign-transition cutscene."
+  "asset_requirements": "Closed Club Euphoria (no crowd, dramatic lighting); Lana Star NPC (boss, Grappling discipline); bar environment (bottles, shaker, surface for slams); last bodyguard NPC; ledger pickup prop; campaign-transition cutscene.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Last Call"
+  }
 }

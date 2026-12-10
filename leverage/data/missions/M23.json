@@ -1,6 +1,6 @@
 {
   "id": "M23",
-  "title": "Star Power",
+  "title": "Switchboard",
   "district": "NEON_MILE",
   "act": 2,
   "canon_purpose": "Lana Star calls Marcus to her VIP lounge. She knows about the photographs (M22). She offers a deal: hand over the photographs, walk away with a substantial payment, and she'll give Marcus a name \u2014 the Vane lieutenant who knows where Theo is. Choice: take the deal (cash, the name, but lose the photographs) or refuse (Lana's full hostility, M24 boss fight becomes harder, but photographs stay as evidence).",
@@ -89,5 +89,10 @@
     "ending_path:burn_it_down",
     "introduce_npc:sully_referenced"
   ],
-  "asset_requirements": "VIP lounge (return visit); Lana NPC; bodyguard NPC; photographs prop; cash prop; Sully dossier prop (deal route)."
+  "asset_requirements": "VIP lounge (return visit); Lana NPC; bodyguard NPC; photographs prop; cash prop; Sully dossier prop (deal route).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Star Power"
+  }
 }

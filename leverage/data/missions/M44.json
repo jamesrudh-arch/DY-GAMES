@@ -1,6 +1,6 @@
 {
   "id": "M44",
-  "title": "Switch Returns",
+  "title": "The Other Ledger",
   "district": "CROWN_SQUARE",
   "act": 3,
   "canon_purpose": "CONDITIONAL mission. Only appears if Nina trust \u2265 +10 at M38 (the betrayal) AND M13 help route. Nina has been hiding since M38, wracked with guilt. She Open Lines Marcus: she's found Vane's shipments ledger location (the one Marcus lost in M38). She wants to make it right. Marcus meets her. She gives him the ledger location AND her sister (Vane's hostage) is freed by Marcus's network. Nina becomes a full ally again \u2014 her trust resets to +15.",
@@ -105,5 +105,10 @@
     "trust_gate:switch_final",
     "permanent"
   ],
-  "asset_requirements": "Crown Square safehouse (small, private); Nina NPC (emotional, relieved variant); Nina's sister NPC (rescued); phone-call UI."
+  "asset_requirements": "Crown Square safehouse (small, private); Nina NPC (emotional, relieved variant); Nina's sister NPC (rescued); phone-call UI.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Switch Returns"
+  }
 }

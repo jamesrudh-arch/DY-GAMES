@@ -1,0 +1,2019 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-10T17:30:00Z",
+  "total_requirements": 165,
+  "requirements_by_category": {
+    "Governance": 7,
+    "Front-end": 3,
+    "Architecture": 1,
+    "Input": 1,
+    "Character": 16,
+    "Locomotion": 1,
+    "Combat": 1,
+    "Armory": 1,
+    "Persistence": 1,
+    "District": 36,
+    "Missions": 12,
+    "Mission": 48,
+    "Interlude": 6,
+    "Ending": 4,
+    "System": 20,
+    "Campaign": 1,
+    "Simulation": 1,
+    "UX": 1,
+    "Mobile": 1,
+    "Quality": 1,
+    "Release": 2
+  },
+  "requirements": [
+    {
+      "id": "REQ-0001",
+      "category": "Governance",
+      "name": "Forensic baseline of repository",
+      "source": "Locked Master",
+      "source_ref": "Run 01",
+      "depends_on": [],
+      "acceptance": "Repo/branch map, hashes, requirement map, evidence inventory",
+      "run": "01",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0002",
+      "category": "Governance",
+      "name": "Toolchain verified (Blender 5.2.5 LTS + Godot 4.7.2)",
+      "source": "Locked Master",
+      "source_ref": "Run 02",
+      "depends_on": [],
+      "acceptance": "Version logs, capability matrix, Mobile renderer startup",
+      "run": "02",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0003",
+      "category": "Governance",
+      "name": "Blender-to-Godot pipeline proven",
+      "source": "Locked Master",
+      "source_ref": "Run 03",
+      "depends_on": [],
+      "acceptance": "Blend, GLB, validator report, import log, runtime capture",
+      "run": "03",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0004",
+      "category": "Governance",
+      "name": "Canon and requirements ledger",
+      "source": "Locked Master",
+      "source_ref": "Run 04",
+      "depends_on": [],
+      "acceptance": "Unique requirement IDs, dependency graph, canon provenance",
+      "run": "04",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0005",
+      "category": "Governance",
+      "name": "Asset/tool/licence register",
+      "source": "Locked Master",
+      "source_ref": "Run 05",
+      "depends_on": [],
+      "acceptance": "Searchable register, approved/hold/reject decisions, licence snapshots",
+      "run": "05",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0006",
+      "category": "Governance",
+      "name": "Local references and visual bible",
+      "source": "Locked Master",
+      "source_ref": "Run 06",
+      "depends_on": [],
+      "acceptance": "Six district reference boards, material atlas, character sheets",
+      "run": "06",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0007",
+      "category": "Governance",
+      "name": "Quality anchor and budgets",
+      "source": "Locked Master",
+      "source_ref": "Run 07",
+      "depends_on": [],
+      "acceptance": "Quality anchor, owner review, performance budgets, go/no-go",
+      "run": "07",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0008",
+      "category": "Front-end",
+      "name": "D'YOUNGS GAMES identity",
+      "source": "Locked Master",
+      "source_ref": "Run 08",
+      "depends_on": [],
+      "acceptance": "Editable source, logo renders, animation, sting, scaling tests",
+      "run": "08",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0009",
+      "category": "Front-end",
+      "name": "LEVERAGE title",
+      "source": "Locked Master",
+      "source_ref": "Run 09",
+      "depends_on": [],
+      "acceptance": "Editable title source, animation, masters, mobile-safe layouts",
+      "run": "09",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0010",
+      "category": "Front-end",
+      "name": "Cast reveal and opening cinematic",
+      "source": "Locked Master",
+      "source_ref": "Run 10",
+      "depends_on": [],
+      "acceptance": "Cinematic source, final edit, cue sheet, captions, playback tests",
+      "run": "10",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0011",
+      "category": "Architecture",
+      "name": "Project architecture",
+      "source": "Locked Master",
+      "source_ref": "Run 11",
+      "depends_on": [],
+      "acceptance": "Architecture records, API contracts, static checks, dependency audit",
+      "run": "11",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0012",
+      "category": "Input",
+      "name": "Touch controls and accessibility",
+      "source": "Locked Master",
+      "source_ref": "Run 12",
+      "depends_on": [],
+      "acceptance": "All control layouts, input tests, 13 mini screen checks, accessibility captures",
+      "run": "12",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0013",
+      "category": "Character",
+      "name": "Marcus rig + locomotion + animation set",
+      "source": "Locked Master",
+      "source_ref": "Run 13",
+      "depends_on": [],
+      "acceptance": "Blend source, rig/skin report, animation set, close/mid/far captures, playtest",
+      "run": "13",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0014",
+      "category": "Locomotion",
+      "name": "Camera, traversal and interaction",
+      "source": "Locked Master",
+      "source_ref": "Run 14",
+      "depends_on": [],
+      "acceptance": "Camera rigs, interaction state machine, traversal tests, obstruction checks",
+      "run": "14",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0015",
+      "category": "Combat",
+      "name": "Combat and stealth (5 disciplines)",
+      "source": "Locked Master",
+      "source_ref": "Run 15",
+      "depends_on": [],
+      "acceptance": "Combat state diagrams, timing/hitbox tests, animation coverage, touch playthrough",
+      "run": "15",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0016",
+      "category": "Armory",
+      "name": "Armory and equipment",
+      "source": "Locked Master",
+      "source_ref": "Run 16",
+      "depends_on": [],
+      "acceptance": "Armory UI/data, weapon scenes, licence manifest, firing/reload/equip tests",
+      "run": "16",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0017",
+      "category": "Persistence",
+      "name": "Save, phone, Ledger and audio foundation",
+      "source": "Locked Master",
+      "source_ref": "Run 17",
+      "depends_on": [],
+      "acceptance": "Migration, kill/retry/load, phone/Ledger, audio, interruption tests",
+      "run": "17",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0018",
+      "category": "District",
+      "name": "Ashfield: Geography and infrastructure",
+      "source": "Locked Master",
+      "source_ref": "Run 18",
+      "depends_on": [
+        "D1"
+      ],
+      "acceptance": "Scale, connectivity, collision, road/drainage, routes; 3 distances, day/night, wet/dry",
+      "run": "18",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0019",
+      "category": "District",
+      "name": "Ashfield: Architecture and interiors",
+      "source": "Locked Master",
+      "source_ref": "Run 19",
+      "depends_on": [
+        "D1"
+      ],
+      "acceptance": "Traverse every mission-relevant building; door, collision, nav, business, acoustic tests",
+      "run": "19",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0020",
+      "category": "District",
+      "name": "Ashfield: Population and transport",
+      "source": "Locked Master",
+      "source_ref": "Run 20",
+      "depends_on": [
+        "D1"
+      ],
+      "acceptance": "Schedule scenarios, traffic flow, pedestrian avoidance, vehicle entry/exit, crowd stress",
+      "run": "20",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0021",
+      "category": "Missions",
+      "name": "Ashfield: First four missions (M01-M04)",
+      "source": "Locked Master",
+      "source_ref": "Run 21",
+      "depends_on": [
+        "M01",
+        "M02",
+        "M03",
+        "M04"
+      ],
+      "acceptance": "End-to-end playthrough for every mission; objectives, fail/retry, save/load, meaningful duration",
+      "run": "21",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0022",
+      "category": "Missions",
+      "name": "Ashfield: Second four missions and boss (M05-M08)",
+      "source": "Locked Master",
+      "source_ref": "Run 22",
+      "depends_on": [
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "acceptance": "Every mission played; boss encounter accessible; phase/attack/reaction tests; consequence persistence",
+      "run": "22",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0023",
+      "category": "District",
+      "name": "Ashfield: Polish and integration",
+      "source": "Locked Master",
+      "source_ref": "Run 23",
+      "depends_on": [
+        "D1"
+      ],
+      "acceptance": "Close/mid/far audit, dry/wet, day/night, interaction matrix, frame pacing, memory, thermal",
+      "run": "23",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0024",
+      "category": "District",
+      "name": "Ashfield: Independent review and acceptance",
+      "source": "Locked Master",
+      "source_ref": "Run 24",
+      "depends_on": [
+        "D1"
+      ],
+      "acceptance": "Independent review, no critical/high defects, tests, gameplay captures, verified SHA",
+      "run": "24",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0025",
+      "category": "District",
+      "name": "Harbor Row: Geography and infrastructure",
+      "source": "Locked Master",
+      "source_ref": "Run 25",
+      "depends_on": [
+        "D2"
+      ],
+      "acceptance": "Scale, connectivity, collision, road/drainage, routes; 3 distances, day/night, wet/dry",
+      "run": "25",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0026",
+      "category": "District",
+      "name": "Harbor Row: Architecture and interiors",
+      "source": "Locked Master",
+      "source_ref": "Run 26",
+      "depends_on": [
+        "D2"
+      ],
+      "acceptance": "Traverse every mission-relevant building; door, collision, nav, business, acoustic tests",
+      "run": "26",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0027",
+      "category": "District",
+      "name": "Harbor Row: Population and transport",
+      "source": "Locked Master",
+      "source_ref": "Run 27",
+      "depends_on": [
+        "D2"
+      ],
+      "acceptance": "Schedule scenarios, traffic flow, pedestrian avoidance, vehicle entry/exit, crowd stress",
+      "run": "27",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0028",
+      "category": "Missions",
+      "name": "Harbor Row: First four missions (M09-M12)",
+      "source": "Locked Master",
+      "source_ref": "Run 28",
+      "depends_on": [
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "acceptance": "End-to-end playthrough for every mission; objectives, fail/retry, save/load, meaningful duration",
+      "run": "28",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0029",
+      "category": "Missions",
+      "name": "Harbor Row: Second four missions and boss (M13-M16)",
+      "source": "Locked Master",
+      "source_ref": "Run 29",
+      "depends_on": [
+        "M13",
+        "M14",
+        "M15",
+        "M16"
+      ],
+      "acceptance": "Every mission played; boss encounter accessible; phase/attack/reaction tests; consequence persistence",
+      "run": "29",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0030",
+      "category": "District",
+      "name": "Harbor Row: Polish and integration",
+      "source": "Locked Master",
+      "source_ref": "Run 30",
+      "depends_on": [
+        "D2"
+      ],
+      "acceptance": "Close/mid/far audit, dry/wet, day/night, interaction matrix, frame pacing, memory, thermal",
+      "run": "30",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0031",
+      "category": "District",
+      "name": "Harbor Row: Independent review and acceptance",
+      "source": "Locked Master",
+      "source_ref": "Run 31",
+      "depends_on": [
+        "D2"
+      ],
+      "acceptance": "Independent review, no critical/high defects, tests, gameplay captures, verified SHA",
+      "run": "31",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0032",
+      "category": "District",
+      "name": "Neon Mile: Geography and infrastructure",
+      "source": "Locked Master",
+      "source_ref": "Run 32",
+      "depends_on": [
+        "D3"
+      ],
+      "acceptance": "Scale, connectivity, collision, road/drainage, routes; 3 distances, day/night, wet/dry",
+      "run": "32",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0033",
+      "category": "District",
+      "name": "Neon Mile: Architecture and interiors",
+      "source": "Locked Master",
+      "source_ref": "Run 33",
+      "depends_on": [
+        "D3"
+      ],
+      "acceptance": "Traverse every mission-relevant building; door, collision, nav, business, acoustic tests",
+      "run": "33",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0034",
+      "category": "District",
+      "name": "Neon Mile: Population and transport",
+      "source": "Locked Master",
+      "source_ref": "Run 34",
+      "depends_on": [
+        "D3"
+      ],
+      "acceptance": "Schedule scenarios, traffic flow, pedestrian avoidance, vehicle entry/exit, crowd stress",
+      "run": "34",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0035",
+      "category": "Missions",
+      "name": "Neon Mile: First four missions (M17-M20)",
+      "source": "Locked Master",
+      "source_ref": "Run 35",
+      "depends_on": [
+        "M17",
+        "M18",
+        "M19",
+        "M20"
+      ],
+      "acceptance": "End-to-end playthrough for every mission; objectives, fail/retry, save/load, meaningful duration",
+      "run": "35",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0036",
+      "category": "Missions",
+      "name": "Neon Mile: Second four missions and boss (M21-M24)",
+      "source": "Locked Master",
+      "source_ref": "Run 36",
+      "depends_on": [
+        "M21",
+        "M22",
+        "M23",
+        "M24"
+      ],
+      "acceptance": "Every mission played; boss encounter accessible; phase/attack/reaction tests; consequence persistence",
+      "run": "36",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0037",
+      "category": "District",
+      "name": "Neon Mile: Polish and integration",
+      "source": "Locked Master",
+      "source_ref": "Run 37",
+      "depends_on": [
+        "D3"
+      ],
+      "acceptance": "Close/mid/far audit, dry/wet, day/night, interaction matrix, frame pacing, memory, thermal",
+      "run": "37",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0038",
+      "category": "District",
+      "name": "Neon Mile: Independent review and acceptance",
+      "source": "Locked Master",
+      "source_ref": "Run 38",
+      "depends_on": [
+        "D3"
+      ],
+      "acceptance": "Independent review, no critical/high defects, tests, gameplay captures, verified SHA",
+      "run": "38",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0039",
+      "category": "District",
+      "name": "Hollows: Geography and infrastructure",
+      "source": "Locked Master",
+      "source_ref": "Run 39",
+      "depends_on": [
+        "D4"
+      ],
+      "acceptance": "Scale, connectivity, collision, road/drainage, routes; 3 distances, day/night, wet/dry",
+      "run": "39",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0040",
+      "category": "District",
+      "name": "Hollows: Architecture and interiors",
+      "source": "Locked Master",
+      "source_ref": "Run 40",
+      "depends_on": [
+        "D4"
+      ],
+      "acceptance": "Traverse every mission-relevant building; door, collision, nav, business, acoustic tests",
+      "run": "40",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0041",
+      "category": "District",
+      "name": "Hollows: Population and transport",
+      "source": "Locked Master",
+      "source_ref": "Run 41",
+      "depends_on": [
+        "D4"
+      ],
+      "acceptance": "Schedule scenarios, traffic flow, pedestrian avoidance, vehicle entry/exit, crowd stress",
+      "run": "41",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0042",
+      "category": "Missions",
+      "name": "Hollows: First four missions (M25-M28)",
+      "source": "Locked Master",
+      "source_ref": "Run 42",
+      "depends_on": [
+        "M25",
+        "M26",
+        "M27",
+        "M28"
+      ],
+      "acceptance": "End-to-end playthrough for every mission; objectives, fail/retry, save/load, meaningful duration",
+      "run": "42",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0043",
+      "category": "Missions",
+      "name": "Hollows: Second four missions and boss (M29-M32)",
+      "source": "Locked Master",
+      "source_ref": "Run 43",
+      "depends_on": [
+        "M29",
+        "M30",
+        "M31",
+        "M32"
+      ],
+      "acceptance": "Every mission played; boss encounter accessible; phase/attack/reaction tests; consequence persistence",
+      "run": "43",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0044",
+      "category": "District",
+      "name": "Hollows: Polish and integration",
+      "source": "Locked Master",
+      "source_ref": "Run 44",
+      "depends_on": [
+        "D4"
+      ],
+      "acceptance": "Close/mid/far audit, dry/wet, day/night, interaction matrix, frame pacing, memory, thermal",
+      "run": "44",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0045",
+      "category": "District",
+      "name": "Hollows: Independent review and acceptance",
+      "source": "Locked Master",
+      "source_ref": "Run 45",
+      "depends_on": [
+        "D4"
+      ],
+      "acceptance": "Independent review, no critical/high defects, tests, gameplay captures, verified SHA",
+      "run": "45",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0046",
+      "category": "District",
+      "name": "Foundry: Geography and infrastructure",
+      "source": "Locked Master",
+      "source_ref": "Run 46",
+      "depends_on": [
+        "D5"
+      ],
+      "acceptance": "Scale, connectivity, collision, road/drainage, routes; 3 distances, day/night, wet/dry",
+      "run": "46",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0047",
+      "category": "District",
+      "name": "Foundry: Architecture and interiors",
+      "source": "Locked Master",
+      "source_ref": "Run 47",
+      "depends_on": [
+        "D5"
+      ],
+      "acceptance": "Traverse every mission-relevant building; door, collision, nav, business, acoustic tests",
+      "run": "47",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0048",
+      "category": "District",
+      "name": "Foundry: Population and transport",
+      "source": "Locked Master",
+      "source_ref": "Run 48",
+      "depends_on": [
+        "D5"
+      ],
+      "acceptance": "Schedule scenarios, traffic flow, pedestrian avoidance, vehicle entry/exit, crowd stress",
+      "run": "48",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0049",
+      "category": "Missions",
+      "name": "Foundry: First four missions (M33-M36)",
+      "source": "Locked Master",
+      "source_ref": "Run 49",
+      "depends_on": [
+        "M33",
+        "M34",
+        "M35",
+        "M36"
+      ],
+      "acceptance": "End-to-end playthrough for every mission; objectives, fail/retry, save/load, meaningful duration",
+      "run": "49",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0050",
+      "category": "Missions",
+      "name": "Foundry: Second four missions and boss (M37-M40)",
+      "source": "Locked Master",
+      "source_ref": "Run 50",
+      "depends_on": [
+        "M37",
+        "M38",
+        "M39",
+        "M40"
+      ],
+      "acceptance": "Every mission played; boss encounter accessible; phase/attack/reaction tests; consequence persistence",
+      "run": "50",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0051",
+      "category": "District",
+      "name": "Foundry: Polish and integration",
+      "source": "Locked Master",
+      "source_ref": "Run 51",
+      "depends_on": [
+        "D5"
+      ],
+      "acceptance": "Close/mid/far audit, dry/wet, day/night, interaction matrix, frame pacing, memory, thermal",
+      "run": "51",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0052",
+      "category": "District",
+      "name": "Foundry: Independent review and acceptance",
+      "source": "Locked Master",
+      "source_ref": "Run 52",
+      "depends_on": [
+        "D5"
+      ],
+      "acceptance": "Independent review, no critical/high defects, tests, gameplay captures, verified SHA",
+      "run": "52",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0053",
+      "category": "District",
+      "name": "Crown Square: Geography and infrastructure",
+      "source": "Locked Master",
+      "source_ref": "Run 53",
+      "depends_on": [
+        "D6"
+      ],
+      "acceptance": "Scale, connectivity, collision, road/drainage, routes; 3 distances, day/night, wet/dry",
+      "run": "53",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0054",
+      "category": "District",
+      "name": "Crown Square: Architecture and interiors",
+      "source": "Locked Master",
+      "source_ref": "Run 54",
+      "depends_on": [
+        "D6"
+      ],
+      "acceptance": "Traverse every mission-relevant building; door, collision, nav, business, acoustic tests",
+      "run": "54",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0055",
+      "category": "District",
+      "name": "Crown Square: Population and transport",
+      "source": "Locked Master",
+      "source_ref": "Run 55",
+      "depends_on": [
+        "D6"
+      ],
+      "acceptance": "Schedule scenarios, traffic flow, pedestrian avoidance, vehicle entry/exit, crowd stress",
+      "run": "55",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0056",
+      "category": "Missions",
+      "name": "Crown Square: First four missions (M41-M44)",
+      "source": "Locked Master",
+      "source_ref": "Run 56",
+      "depends_on": [
+        "M41",
+        "M42",
+        "M43",
+        "M44"
+      ],
+      "acceptance": "End-to-end playthrough for every mission; objectives, fail/retry, save/load, meaningful duration",
+      "run": "56",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0057",
+      "category": "Missions",
+      "name": "Crown Square: Second four missions and boss (M45-M48)",
+      "source": "Locked Master",
+      "source_ref": "Run 57",
+      "depends_on": [
+        "M45",
+        "M46",
+        "M47",
+        "M48"
+      ],
+      "acceptance": "Every mission played; boss encounter accessible; phase/attack/reaction tests; consequence persistence",
+      "run": "57",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0058",
+      "category": "District",
+      "name": "Crown Square: Polish and integration",
+      "source": "Locked Master",
+      "source_ref": "Run 58",
+      "depends_on": [
+        "D6"
+      ],
+      "acceptance": "Close/mid/far audit, dry/wet, day/night, interaction matrix, frame pacing, memory, thermal",
+      "run": "58",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0059",
+      "category": "District",
+      "name": "Crown Square: Independent review and acceptance",
+      "source": "Locked Master",
+      "source_ref": "Run 59",
+      "depends_on": [
+        "D6"
+      ],
+      "acceptance": "Independent review, no critical/high defects, tests, gameplay captures, verified SHA",
+      "run": "59",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0060",
+      "category": "Mission",
+      "name": "M01: The Empty Room",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M01",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0061",
+      "category": "Mission",
+      "name": "M02: The Collection Route",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M02",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0062",
+      "category": "Mission",
+      "name": "M03: A Name in the Wall",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M03",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0063",
+      "category": "Mission",
+      "name": "M04: No Safe Address",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M04",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0064",
+      "category": "Mission",
+      "name": "M05: The Man Who Counts",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M05",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0065",
+      "category": "Mission",
+      "name": "M06: Knuckles' Arithmetic",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M06",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0066",
+      "category": "Mission",
+      "name": "M07: A Debt of Blood",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M07",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0067",
+      "category": "Mission",
+      "name": "M08: The First Ledger",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M08",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0068",
+      "category": "Mission",
+      "name": "M09: Low Water Mark",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M09",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0069",
+      "category": "Mission",
+      "name": "M10: Manifest of Names",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M10",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0070",
+      "category": "Mission",
+      "name": "M11: The Night Shift",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M11",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0071",
+      "category": "Mission",
+      "name": "M12: Cargo Without a Number",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M12",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0072",
+      "category": "Mission",
+      "name": "M13: The Passenger List",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M13",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0073",
+      "category": "Mission",
+      "name": "M14: Anchor's Toll",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M14",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0074",
+      "category": "Mission",
+      "name": "M15: The Moving Warehouse",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M15",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0075",
+      "category": "Mission",
+      "name": "M16: The Dockmaster's Due",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M16",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0076",
+      "category": "Mission",
+      "name": "M17: House Lights",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M17",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0077",
+      "category": "Mission",
+      "name": "M18: The Velvet Queue",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M18",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0078",
+      "category": "Mission",
+      "name": "M19: Names on the Guest List",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M19",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0079",
+      "category": "Mission",
+      "name": "M20: A Beautiful Lie",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M20",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0080",
+      "category": "Mission",
+      "name": "M21: The Quiet Auction",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M21",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0081",
+      "category": "Mission",
+      "name": "M22: The Cost of Applause",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M22",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0082",
+      "category": "Mission",
+      "name": "M23: Switchboard",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M23",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0083",
+      "category": "Mission",
+      "name": "M24: The Last Table",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M24",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0084",
+      "category": "Mission",
+      "name": "M25: Public Record",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M25",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0085",
+      "category": "Mission",
+      "name": "M26: The Witness Room",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M26",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0086",
+      "category": "Mission",
+      "name": "M27: A Lawful Threat",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M27",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0087",
+      "category": "Mission",
+      "name": "M28: Blue Copy",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M28",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0088",
+      "category": "Mission",
+      "name": "M29: The Search Pattern",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M29",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0089",
+      "category": "Mission",
+      "name": "M30: The Unmarked Unit",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M30",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0090",
+      "category": "Mission",
+      "name": "M31: The People Who Sign",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M31",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0091",
+      "category": "Mission",
+      "name": "M32: The Commissioner's Seal",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M32",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0092",
+      "category": "Mission",
+      "name": "M33: Heat Signature",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M33",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0093",
+      "category": "Mission",
+      "name": "M34: Shift Change",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M34",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0094",
+      "category": "Mission",
+      "name": "M35: The Night Furnace",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M35",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0095",
+      "category": "Mission",
+      "name": "M36: Pressure Test",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M36",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0096",
+      "category": "Mission",
+      "name": "M37: A Familiar Voice",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M37",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0097",
+      "category": "Mission",
+      "name": "M38: Switch",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M38",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0098",
+      "category": "Mission",
+      "name": "M39: False Exit",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M39",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0099",
+      "category": "Mission",
+      "name": "M40: The Cost of Truth",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M40",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0100",
+      "category": "Mission",
+      "name": "M41: Glass District",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M41",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0101",
+      "category": "Mission",
+      "name": "M42: The Quiet Floor",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M42",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0102",
+      "category": "Mission",
+      "name": "M43: Terms of Entry",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M43",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0103",
+      "category": "Mission",
+      "name": "M44: The Other Ledger",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M44",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0104",
+      "category": "Mission",
+      "name": "M45: The Witness Protocol",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M45",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0105",
+      "category": "Mission",
+      "name": "M46: The Truth About Theo",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M46",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0106",
+      "category": "Mission",
+      "name": "M47: The Open Account",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M47",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0107",
+      "category": "Mission",
+      "name": "M48: Vane's Last Offer",
+      "source": "V10 \u00a702",
+      "source_ref": "Mission M48",
+      "depends_on": [],
+      "acceptance": "Canonical dossier mapped; complete playable scene; objectives, dialogue, AI, animation, audio, checkpoints, fail/retry, save/load, consequences, recorded playthrough",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0108",
+      "category": "Interlude",
+      "name": "I1: The Kitchen Light",
+      "source": "V10 \u00a703/\u00a711",
+      "source_ref": "Interlude I1",
+      "depends_on": [],
+      "acceptance": "Playable authored content in exact V10 order; scene spec; integration",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0109",
+      "category": "Interlude",
+      "name": "I2: Tide Table",
+      "source": "V10 \u00a703/\u00a711",
+      "source_ref": "Interlude I2",
+      "depends_on": [],
+      "acceptance": "Playable authored content in exact V10 order; scene spec; integration",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0110",
+      "category": "Interlude",
+      "name": "I3: After the Applause",
+      "source": "V10 \u00a703/\u00a711",
+      "source_ref": "Interlude I3",
+      "depends_on": [],
+      "acceptance": "Playable authored content in exact V10 order; scene spec; integration",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0111",
+      "category": "Interlude",
+      "name": "I4: Public Record",
+      "source": "V10 \u00a703/\u00a711",
+      "source_ref": "Interlude I4",
+      "depends_on": [],
+      "acceptance": "Playable authored content in exact V10 order; scene spec; integration",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0112",
+      "category": "Interlude",
+      "name": "I5: Dead Air",
+      "source": "V10 \u00a703/\u00a711",
+      "source_ref": "Interlude I5",
+      "depends_on": [],
+      "acceptance": "Playable authored content in exact V10 order; scene spec; integration",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0113",
+      "category": "Interlude",
+      "name": "I6: The Quiet Room",
+      "source": "V10 \u00a703/\u00a711",
+      "source_ref": "Interlude I6",
+      "depends_on": [],
+      "acceptance": "Playable authored content in exact V10 order; scene spec; integration",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0114",
+      "category": "Ending",
+      "name": "E1: Clean Hands",
+      "source": "V10 \u00a704",
+      "source_ref": "Ending E1",
+      "depends_on": [],
+      "acceptance": "All conditions, scenes, outcomes, credits transitions, replay/continue states; tested with save fixtures",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0115",
+      "category": "Ending",
+      "name": "E2: Iron Hand",
+      "source": "V10 \u00a704",
+      "source_ref": "Ending E2",
+      "depends_on": [],
+      "acceptance": "All conditions, scenes, outcomes, credits transitions, replay/continue states; tested with save fixtures",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0116",
+      "category": "Ending",
+      "name": "E3: Burn It Down",
+      "source": "V10 \u00a704",
+      "source_ref": "Ending E3",
+      "depends_on": [],
+      "acceptance": "All conditions, scenes, outcomes, credits transitions, replay/continue states; tested with save fixtures",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0117",
+      "category": "Ending",
+      "name": "E4: Debt Paid \u00b7 Hidden",
+      "source": "V10 \u00a704",
+      "source_ref": "Ending E4",
+      "depends_on": [],
+      "acceptance": "All conditions, scenes, outcomes, credits transitions, replay/continue states; tested with save fixtures",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0118",
+      "category": "District",
+      "name": "D1: Ashfield district",
+      "source": "V10 \u00a701/\u00a713",
+      "source_ref": "District D1",
+      "depends_on": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "acceptance": "Geography, architecture, population, transport, missions, polish, review \u2014 7 runs",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0119",
+      "category": "District",
+      "name": "D2: Harbor Row district",
+      "source": "V10 \u00a701/\u00a713",
+      "source_ref": "District D2",
+      "depends_on": [
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16"
+      ],
+      "acceptance": "Geography, architecture, population, transport, missions, polish, review \u2014 7 runs",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0120",
+      "category": "District",
+      "name": "D3: Neon Mile district",
+      "source": "V10 \u00a701/\u00a713",
+      "source_ref": "District D3",
+      "depends_on": [
+        "M17",
+        "M18",
+        "M19",
+        "M20",
+        "M21",
+        "M22",
+        "M23",
+        "M24"
+      ],
+      "acceptance": "Geography, architecture, population, transport, missions, polish, review \u2014 7 runs",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0121",
+      "category": "District",
+      "name": "D4: Hollows district",
+      "source": "V10 \u00a701/\u00a713",
+      "source_ref": "District D4",
+      "depends_on": [
+        "M25",
+        "M26",
+        "M27",
+        "M28",
+        "M29",
+        "M30",
+        "M31",
+        "M32"
+      ],
+      "acceptance": "Geography, architecture, population, transport, missions, polish, review \u2014 7 runs",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0122",
+      "category": "District",
+      "name": "D5: Foundry district",
+      "source": "V10 \u00a701/\u00a713",
+      "source_ref": "District D5",
+      "depends_on": [
+        "M33",
+        "M34",
+        "M35",
+        "M36",
+        "M37",
+        "M38",
+        "M39",
+        "M40"
+      ],
+      "acceptance": "Geography, architecture, population, transport, missions, polish, review \u2014 7 runs",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0123",
+      "category": "District",
+      "name": "D6: Crown Square district",
+      "source": "V10 \u00a701/\u00a713",
+      "source_ref": "District D6",
+      "depends_on": [
+        "M41",
+        "M42",
+        "M43",
+        "M44",
+        "M45",
+        "M46",
+        "M47",
+        "M48"
+      ],
+      "acceptance": "Geography, architecture, population, transport, missions, polish, review \u2014 7 runs",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0124",
+      "category": "Character",
+      "name": "C01: Marcus (Playable protagonist)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C01",
+      "depends_on": [],
+      "acceptance": "Full body/face rig, combat states, dialogue, phone, persistent knowledge",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0125",
+      "category": "Character",
+      "name": "C02: Theo (Marcus's younger brother, kidnapped)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C02",
+      "depends_on": [],
+      "acceptance": "Distinct appearance, voice, captivity, M46 reveal",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0126",
+      "category": "Character",
+      "name": "C03: Nina Okafor (Switch) (Open Line contact, betrays in M38)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C03",
+      "depends_on": [],
+      "acceptance": "Distinct voice, phone-routing, trust state, M38 betrayal",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0127",
+      "category": "Character",
+      "name": "C04: Calloway (Debt broker, collection tally keeper)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C04",
+      "depends_on": [],
+      "acceptance": "Trust, debt, witness states; counting-room scene",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0128",
+      "category": "Character",
+      "name": "C05: Hanlon (Field supervisor for Dunne)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C05",
+      "depends_on": [],
+      "acceptance": "Enemy tactics, collection route, post-boss response",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0129",
+      "category": "Character",
+      "name": "C06: Maddox (Neon Mile connector)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C06",
+      "depends_on": [],
+      "acceptance": "Social access, trust, evidence state",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0130",
+      "category": "Character",
+      "name": "C07: Lila Voss (Investigative journalist)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C07",
+      "depends_on": [],
+      "acceptance": "Evidence chain, redaction, public release",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0131",
+      "category": "Character",
+      "name": "C08: Mags (Workshop owner, Ashfield safe contact)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C08",
+      "depends_on": [],
+      "acceptance": "Functional workshop services, relationship state",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0132",
+      "category": "Character",
+      "name": "C09: Ruiz (Driver and boat operator)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C09",
+      "depends_on": [],
+      "acceptance": "Vehicle/boat support, route knowledge",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0133",
+      "category": "Character",
+      "name": "C10: Knuckles Dunne (Ashfield power figure / M08 boss)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C10",
+      "depends_on": [],
+      "acceptance": "Boss with phases, collection crews, permanent consequence",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0134",
+      "category": "Character",
+      "name": "C11: Tom \"Anchor\" Kessler (Harbor Row power figure / M16 boss)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C11",
+      "depends_on": [],
+      "acceptance": "Water/land boss, shipping records, route consequence",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0135",
+      "category": "Character",
+      "name": "C12: Madame Odessa Sable (Neon Mile power figure / M24 boss)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C12",
+      "depends_on": [],
+      "acceptance": "Social-to-combat escalation, event AI",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0136",
+      "category": "Character",
+      "name": "C13: Commissioner Corvin Hale (Hollows power figure / M32 boss)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C13",
+      "depends_on": [],
+      "acceptance": "Surveillance hazards, police state",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0137",
+      "category": "Character",
+      "name": "C14: Dr. Elias Brandt (Foundry power figure / M40 boss)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C14",
+      "depends_on": [],
+      "acceptance": "Industrial hazards, adaptive combat, M38 betrayal continuity",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0138",
+      "category": "Character",
+      "name": "C15: Augustin Vane (Crown Square power figure / M48 final boss)",
+      "source": "V10 \u00a701",
+      "source_ref": "Character C15",
+      "depends_on": [],
+      "acceptance": "Final boss, four endings, persistent branches",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0139",
+      "category": "System",
+      "name": "S01: Leverage Strikes",
+      "source": "V10 \u00a705",
+      "source_ref": "System S01",
+      "depends_on": [],
+      "acceptance": "Implemented per V10 \u00a705 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0140",
+      "category": "System",
+      "name": "S02: Ledger / Blue Ledger",
+      "source": "V10 \u00a705",
+      "source_ref": "System S02",
+      "depends_on": [],
+      "acceptance": "Implemented per V10 \u00a705 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0141",
+      "category": "System",
+      "name": "S03: Exposure / Heat",
+      "source": "V10 \u00a705",
+      "source_ref": "System S03",
+      "depends_on": [],
+      "acceptance": "Implemented per V10 \u00a705 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0142",
+      "category": "System",
+      "name": "S04: Cornered Fury",
+      "source": "V10 \u00a705",
+      "source_ref": "System S04",
+      "depends_on": [],
+      "acceptance": "Implemented per V10 \u00a705 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0143",
+      "category": "System",
+      "name": "S05: Open Line",
+      "source": "V10 \u00a705",
+      "source_ref": "System S05",
+      "depends_on": [],
+      "acceptance": "Implemented per V10 \u00a705 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0144",
+      "category": "System",
+      "name": "S06: Permanent boss consequences",
+      "source": "V10 \u00a705 (M08/M16/M24/M32/M40/M48)",
+      "source_ref": "System S06",
+      "depends_on": [],
+      "acceptance": "Implemented per V10 \u00a705 (M08/M16/M24/M32/M40/M48) with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0145",
+      "category": "System",
+      "name": "S07: Unreliable HUD after M38",
+      "source": "V10 \u00a705 (Nina betrayal)",
+      "source_ref": "System S07",
+      "depends_on": [],
+      "acceptance": "Implemented per V10 \u00a705 (Nina betrayal) with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0146",
+      "category": "System",
+      "name": "S08: Mission and world state",
+      "source": "V10 \u00a705",
+      "source_ref": "System S08",
+      "depends_on": [],
+      "acceptance": "Implemented per V10 \u00a705 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0147",
+      "category": "System",
+      "name": "S09: CState machine (7 states)",
+      "source": "Locked Master \u00a77",
+      "source_ref": "System S09",
+      "depends_on": [],
+      "acceptance": "Implemented per Locked Master \u00a77 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0148",
+      "category": "System",
+      "name": "S10: Five combat disciplines",
+      "source": "Locked Master \u00a77 (Brawler/Kickboxing/Grappling/Drunken/Weapon)",
+      "source_ref": "System S10",
+      "depends_on": [],
+      "acceptance": "Implemented per Locked Master \u00a77 (Brawler/Kickboxing/Grappling/Drunken/Weapon) with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0149",
+      "category": "System",
+      "name": "S11: Player controller",
+      "source": "Locked Master \u00a79.1",
+      "source_ref": "System S11",
+      "depends_on": [],
+      "acceptance": "Implemented per Locked Master \u00a79.1 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0150",
+      "category": "System",
+      "name": "S12: NPC AI (perception + state machine)",
+      "source": "Locked Master \u00a75.1/\u00a715",
+      "source_ref": "System S12",
+      "depends_on": [],
+      "acceptance": "Implemented per Locked Master \u00a75.1/\u00a715 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0151",
+      "category": "System",
+      "name": "S13: Navigation (grid A*)",
+      "source": "Locked Master \u00a79.1",
+      "source_ref": "System S13",
+      "depends_on": [],
+      "acceptance": "Implemented per Locked Master \u00a79.1 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0152",
+      "category": "System",
+      "name": "S14: Vehicle driving",
+      "source": "Locked Master \u00a75.4/\u00a716",
+      "source_ref": "System S14",
+      "depends_on": [],
+      "acceptance": "Implemented per Locked Master \u00a75.4/\u00a716 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0153",
+      "category": "System",
+      "name": "S15: Watercraft buoyancy",
+      "source": "Locked Master \u00a75.5",
+      "source_ref": "System S15",
+      "depends_on": [],
+      "acceptance": "Implemented per Locked Master \u00a75.5 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0154",
+      "category": "System",
+      "name": "S16: Save/load (versioned, atomic)",
+      "source": "Locked Master \u00a720",
+      "source_ref": "System S16",
+      "depends_on": [],
+      "acceptance": "Implemented per Locked Master \u00a720 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0155",
+      "category": "System",
+      "name": "S17: Interaction framework",
+      "source": "Locked Master \u00a79.1",
+      "source_ref": "System S17",
+      "depends_on": [],
+      "acceptance": "Implemented per Locked Master \u00a79.1 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0156",
+      "category": "System",
+      "name": "S18: Mission state machine",
+      "source": "Locked Master \u00a79.1/\u00a714",
+      "source_ref": "System S18",
+      "depends_on": [],
+      "acceptance": "Implemented per Locked Master \u00a79.1/\u00a714 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0157",
+      "category": "System",
+      "name": "S19: HUD (objectives, prompts)",
+      "source": "Locked Master \u00a79.1",
+      "source_ref": "System S19",
+      "depends_on": [],
+      "acceptance": "Implemented per Locked Master \u00a79.1 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0158",
+      "category": "System",
+      "name": "S20: Audio manager (buses, 3D emitters)",
+      "source": "Locked Master \u00a719",
+      "source_ref": "System S20",
+      "depends_on": [],
+      "acceptance": "Implemented per Locked Master \u00a719 with states, transitions, APIs, signals, recovery, save, performance budget, tests",
+      "run": "",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0159",
+      "category": "Campaign",
+      "name": "Campaign continuity (48 missions + 6 interludes + 4 endings)",
+      "source": "Locked Master",
+      "source_ref": "Run 60",
+      "depends_on": [],
+      "acceptance": "Continuous playthroughs, branch/ending reachability, save continuity, replay, regression",
+      "run": "60",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0160",
+      "category": "Simulation",
+      "name": "Whole-city simulation",
+      "source": "Locked Master",
+      "source_ref": "Run 61",
+      "depends_on": [],
+      "acceptance": "Cross-system matrix, scenario telemetry, stress tests, persistence, recovery",
+      "run": "61",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0161",
+      "category": "UX",
+      "name": "UX, entertainment and difficulty",
+      "source": "Locked Master",
+      "source_ref": "Run 62",
+      "depends_on": [],
+      "acceptance": "Playtest records, mission durations, fail/retry metrics, fixes, owner sign-off",
+      "run": "62",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0162",
+      "category": "Mobile",
+      "name": "Physical iPhone acceptance",
+      "source": "Locked Master",
+      "source_ref": "Run 63",
+      "depends_on": [],
+      "acceptance": "Physical-device logs, frame-time/1% lows, memory, thermal, soak evidence",
+      "run": "63",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0163",
+      "category": "Quality",
+      "name": "Regression, privacy and recovery",
+      "source": "Locked Master",
+      "source_ref": "Run 64",
+      "depends_on": [],
+      "acceptance": "Automated/manual test reports, migration tests, privacy/legal checklist, zero critical defects",
+      "run": "64",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0164",
+      "category": "Release",
+      "name": "iOS build and release candidate",
+      "source": "Locked Master",
+      "source_ref": "Run 65",
+      "depends_on": [],
+      "acceptance": "Reproducible signed build, physical install, TestFlight, store pack, release notes",
+      "run": "65",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "REQ-0165",
+      "category": "Release",
+      "name": "Final acceptance and launch",
+      "source": "Locked Master",
+      "source_ref": "Run 66",
+      "depends_on": [],
+      "acceptance": "Signed acceptance, remote tag, archived build/evidence, rollback plan",
+      "run": "66",
+      "status": "NOT_STARTED"
+    }
+  ]
+}

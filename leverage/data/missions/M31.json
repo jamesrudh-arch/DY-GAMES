@@ -1,6 +1,6 @@
 {
   "id": "M31",
-  "title": "Sook's Last Hand",
+  "title": "The People Who Sign",
   "district": "HOLLOWS",
   "act": 2,
   "canon_purpose": "Old Sook betrayed Marcus \u2014 she sold his Hollows movements to Hali. Marcus confronts her. Sook confesses: Vane threatened Mara (the granddaughter from M28). Choice: spare Sook (she gives Marcus a key Vane contact in Crown Square) or kill her (closure; Heat +3; but lose the contact). This is the second M48 ending-gating branch (M14 destroy + M31 spare = Burn It Down).",
@@ -93,5 +93,10 @@
     "ending_path:burn_it_down",
     "heat_spike"
   ],
-  "asset_requirements": "Sook's apartment (return visit); Sook NPC (cornered variant); no environmental change."
+  "asset_requirements": "Sook's apartment (return visit); Sook NPC (cornered variant); no environmental change.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Sook's Last Hand"
+  }
 }

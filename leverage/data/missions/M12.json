@@ -1,25 +1,103 @@
 {
   "id": "M12",
-  "title": "Cold Storage",
+  "title": "Cargo Without a Number",
   "district": "HARBOR_ROW",
   "act": 2,
-  "canon_purpose": "Salim tips Marcus that a container went missing from cold storage — the refrigerated warehouse on pier 9. Infiltration mission: enter the warehouse, avoid the two guards, find the missing container's manifest. Environmental hazard: the cold slows Marcus's movement and stamina regen by 30% inside. The manifest reveals the Captain is moving 'special shipments' for Vane — and one of them is connected to Theo's disappearance (the shipment thread from M05).",
-  "characters": ["Marcus", "Salim (radio)", "Cold Storage Guards x2"],
+  "canon_purpose": "Salim tips Marcus that a container went missing from cold storage \u2014 the refrigerated warehouse on pier 9. Infiltration mission: enter the warehouse, avoid the two guards, find the missing container's manifest. Environmental hazard: the cold slows Marcus's movement and stamina regen by 30% inside. The manifest reveals the Captain is moving 'special shipments' for Vane \u2014 and one of them is connected to Theo's disappearance (the shipment thread from M05).",
+  "characters": [
+    "Marcus",
+    "Salim (radio)",
+    "Cold Storage Guards x2"
+  ],
   "location": "Pier 9 refrigerated warehouse",
   "min_duration_min": 12,
   "objectives": [
-    { "id": "obj_salim_tip", "text": "Salim radios about the missing cold storage container", "requires": [], "kind": "dialogue" },
-    { "id": "obj_approach_pier_9", "text": "Approach pier 9 warehouse", "requires": ["obj_salim_tip"], "kind": "reach_trigger" },
-    { "id": "obj_find_entry", "text": "Find a way in (side door / roof hatch / loading bay)", "requires": ["obj_approach_pier_9"], "kind": "interact_count", "count": 1 },
-    { "id": "obj_avoid_guard_1", "text": "Avoid guard patrol 1 (sight-cone stealth)", "requires": ["obj_find_entry"], "kind": "reach_trigger" },
-    { "id": "obj_avoid_guard_2", "text": "Avoid guard patrol 2", "requires": ["obj_avoid_guard_1"], "kind": "reach_trigger" },
-    { "id": "obj_find_manifest", "text": "Find the missing container's manifest", "requires": ["obj_avoid_guard_2"], "kind": "interact" },
-    { "id": "obj_read_manifest", "text": "Read manifest — Vane special shipments, Theo connection", "requires": ["obj_find_manifest"], "kind": "interact" },
-    { "id": "obj_escape_cold_storage", "text": "Escape the warehouse before the patrol resets", "requires": ["obj_read_manifest"], "kind": "reach_trigger" }
+    {
+      "id": "obj_salim_tip",
+      "text": "Salim radios about the missing cold storage container",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_approach_pier_9",
+      "text": "Approach pier 9 warehouse",
+      "requires": [
+        "obj_salim_tip"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_find_entry",
+      "text": "Find a way in (side door / roof hatch / loading bay)",
+      "requires": [
+        "obj_approach_pier_9"
+      ],
+      "kind": "interact_count",
+      "count": 1
+    },
+    {
+      "id": "obj_avoid_guard_1",
+      "text": "Avoid guard patrol 1 (sight-cone stealth)",
+      "requires": [
+        "obj_find_entry"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_avoid_guard_2",
+      "text": "Avoid guard patrol 2",
+      "requires": [
+        "obj_avoid_guard_1"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_find_manifest",
+      "text": "Find the missing container's manifest",
+      "requires": [
+        "obj_avoid_guard_2"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_read_manifest",
+      "text": "Read manifest \u2014 Vane special shipments, Theo connection",
+      "requires": [
+        "obj_find_manifest"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_escape_cold_storage",
+      "text": "Escape the warehouse before the patrol resets",
+      "requires": [
+        "obj_read_manifest"
+      ],
+      "kind": "reach_trigger"
+    }
   ],
-  "required_objectives": ["obj_salim_tip","obj_approach_pier_9","obj_find_entry","obj_avoid_guard_1","obj_avoid_guard_2","obj_find_manifest","obj_read_manifest","obj_escape_cold_storage"],
+  "required_objectives": [
+    "obj_salim_tip",
+    "obj_approach_pier_9",
+    "obj_find_entry",
+    "obj_avoid_guard_1",
+    "obj_avoid_guard_2",
+    "obj_find_manifest",
+    "obj_read_manifest",
+    "obj_escape_cold_storage"
+  ],
   "branch": null,
-  "persistent_consequence": "Manifest links Theo's disappearance to Vane's 'special shipments' (story thread from M05 confirmed). Marcus now has hard evidence — Blue Ledger link added. M13 unlocks: Salim's contact Switch (Nina Okafor) wants to meet.",
-  "gameplay_tags": ["stealth", "environmental_hazard:cold", "blue_ledger_link", "story_thread:theo_shipment_confirmed"],
-  "asset_requirements": "Refrigerated warehouse interior (frost particles, blue lighting); 2 guard NPCs with patrol routes; manifest document prop; 3 entry options (side door, roof hatch, loading bay); cold-hazard post-process effect."
+  "persistent_consequence": "Manifest links Theo's disappearance to Vane's 'special shipments' (story thread from M05 confirmed). Marcus now has hard evidence \u2014 Blue Ledger link added. M13 unlocks: Salim's contact Switch (Nina Okafor) wants to meet.",
+  "gameplay_tags": [
+    "stealth",
+    "environmental_hazard:cold",
+    "blue_ledger_link",
+    "story_thread:theo_shipment_confirmed"
+  ],
+  "asset_requirements": "Refrigerated warehouse interior (frost particles, blue lighting); 2 guard NPCs with patrol routes; manifest document prop; 3 entry options (side door, roof hatch, loading bay); cold-hazard post-process effect.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Cold Storage"
+  }
 }

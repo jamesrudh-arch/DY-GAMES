@@ -1,25 +1,104 @@
 {
   "id": "M10",
-  "title": "The Long Shore",
+  "title": "Manifest of Names",
   "district": "HARBOR_ROW",
   "act": 2,
-  "canon_purpose": "Salim names Yuki Tanaka as the smuggler. Marcus tails Yuki from her container yard office to a warehouse on pier 7 — without being spotted. Tail mission: maintain distance, use cover, avoid sight cones. If spotted, Yuki's guards attack (Brawler combat). At the warehouse, Marcus witnesses Yuki meeting with a corrupt cop — Detective Brandt. Their conversation reveals a name: 'The Captain' runs Harbor Row for Vane.",
-  "characters": ["Marcus", "Yuki Tanaka", "Detective Brandt", "Yuki's Guards x2"],
-  "location": "Container yard → pier 7 warehouse",
+  "canon_purpose": "Salim names Yuki Tanaka as the smuggler. Marcus tails Yuki from her container yard office to a warehouse on pier 7 \u2014 without being spotted. Tail mission: maintain distance, use cover, avoid sight cones. If spotted, Yuki's guards attack (Brawler combat). At the warehouse, Marcus witnesses Yuki meeting with a corrupt cop \u2014 Detective Brandt. Their conversation reveals a name: 'The Captain' runs Harbor Row for Vane.",
+  "characters": [
+    "Marcus",
+    "Yuki Tanaka",
+    "Detective Brandt",
+    "Yuki's Guards x2"
+  ],
+  "location": "Container yard \u2192 pier 7 warehouse",
   "min_duration_min": 13,
   "objectives": [
-    { "id": "obj_salim_names_yuki", "text": "Salim names Yuki Tanaka", "requires": [], "kind": "dialogue" },
-    { "id": "obj_find_yuki_office", "text": "Find Yuki's container yard office", "requires": ["obj_salim_names_yuki"], "kind": "reach_trigger" },
-    { "id": "obj_tail_yuki_start", "text": "Begin tailing Yuki — keep distance 8-15m", "requires": ["obj_find_yuki_office"], "kind": "reach_trigger" },
-    { "id": "obj_tail_checkpoint_1", "text": "Tail checkpoint 1: container maze", "requires": ["obj_tail_yuki_start"], "kind": "reach_trigger" },
-    { "id": "obj_tail_checkpoint_2", "text": "Tail checkpoint 2: pier 4 crossing", "requires": ["obj_tail_checkpoint_1"], "kind": "reach_trigger" },
-    { "id": "obj_tail_checkpoint_3", "text": "Tail checkpoint 3: pier 7 approach", "requires": ["obj_tail_checkpoint_2"], "kind": "reach_trigger" },
-    { "id": "obj_witness_brandt_meeting", "text": "Witness Yuki meeting Detective Brandt through warehouse window", "requires": ["obj_tail_checkpoint_3"], "kind": "interact" },
-    { "id": "obj_hear_captain_name", "text": "Hear the name 'The Captain' runs Harbor Row for Vane", "requires": ["obj_witness_brandt_meeting"], "kind": "interact" }
+    {
+      "id": "obj_salim_names_yuki",
+      "text": "Salim names Yuki Tanaka",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_find_yuki_office",
+      "text": "Find Yuki's container yard office",
+      "requires": [
+        "obj_salim_names_yuki"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_tail_yuki_start",
+      "text": "Begin tailing Yuki \u2014 keep distance 8-15m",
+      "requires": [
+        "obj_find_yuki_office"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_tail_checkpoint_1",
+      "text": "Tail checkpoint 1: container maze",
+      "requires": [
+        "obj_tail_yuki_start"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_tail_checkpoint_2",
+      "text": "Tail checkpoint 2: pier 4 crossing",
+      "requires": [
+        "obj_tail_checkpoint_1"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_tail_checkpoint_3",
+      "text": "Tail checkpoint 3: pier 7 approach",
+      "requires": [
+        "obj_tail_checkpoint_2"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_witness_brandt_meeting",
+      "text": "Witness Yuki meeting Detective Brandt through warehouse window",
+      "requires": [
+        "obj_tail_checkpoint_3"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_hear_captain_name",
+      "text": "Hear the name 'The Captain' runs Harbor Row for Vane",
+      "requires": [
+        "obj_witness_brandt_meeting"
+      ],
+      "kind": "interact"
+    }
   ],
-  "required_objectives": ["obj_salim_names_yuki","obj_find_yuki_office","obj_tail_yuki_start","obj_tail_checkpoint_1","obj_tail_checkpoint_2","obj_tail_checkpoint_3","obj_witness_brandt_meeting","obj_hear_captain_name"],
+  "required_objectives": [
+    "obj_salim_names_yuki",
+    "obj_find_yuki_office",
+    "obj_tail_yuki_start",
+    "obj_tail_checkpoint_1",
+    "obj_tail_checkpoint_2",
+    "obj_tail_checkpoint_3",
+    "obj_witness_brandt_meeting",
+    "obj_hear_captain_name"
+  ],
   "branch": null,
-  "persistent_consequence": "Marcus learns 'The Captain' is the Vane lieutenant running Harbor Row — feeds M16 boss. Marcus also has leverage on Detective Brandt (corrupt cop) — opens M11 (Brandt's Tab). Yuki is introduced but not yet an ally.",
-  "gameplay_tags": ["tail", "stealth", "introduce_npc:yuki", "introduce_npc:brandt", "story_thread:the_captain"],
-  "asset_requirements": "Container maze (tail checkpoint 1); pier crossing (checkpoint 2); warehouse exterior with peek window (checkpoint 3); Yuki NPC; 2 guard NPCs; sight-cone indicators (mobile UI)."
+  "persistent_consequence": "Marcus learns 'The Captain' is the Vane lieutenant running Harbor Row \u2014 feeds M16 boss. Marcus also has leverage on Detective Brandt (corrupt cop) \u2014 opens M11 (Brandt's Tab). Yuki is introduced but not yet an ally.",
+  "gameplay_tags": [
+    "tail",
+    "stealth",
+    "introduce_npc:yuki",
+    "introduce_npc:brandt",
+    "story_thread:the_captain"
+  ],
+  "asset_requirements": "Container maze (tail checkpoint 1); pier crossing (checkpoint 2); warehouse exterior with peek window (checkpoint 3); Yuki NPC; 2 guard NPCs; sight-cone indicators (mobile UI).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "The Long Shore"
+  }
 }

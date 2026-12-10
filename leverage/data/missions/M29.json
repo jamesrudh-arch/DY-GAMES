@@ -1,6 +1,6 @@
 {
   "id": "M29",
-  "title": "Confession",
+  "title": "The Search Pattern",
   "district": "HOLLOWS",
   "act": 2,
   "canon_purpose": "Father Mendez, in gratitude for Mara's rescue, makes a confession: 20 years ago, he was a Vane bagman. He helped Vane establish the press-gang network that became Hollows' curse. He gives Marcus a name \u2014 Augustin Vane himself, and a place \u2014 Vane's Crown Square penthouse (M45 foreshadow). This is the campaign's first direct Vane name-drop. Marcus also learns Vane has a 'shipments ledger' that tracks every person Vane has disappeared.",
@@ -94,5 +94,10 @@
     "story_thread:vane_shipments_ledger",
     "unlock:m45_penthouse"
   ],
-  "asset_requirements": "Confessional booth interior (intimate, dim); Mendez NPC (vulnerable variant); no combat."
+  "asset_requirements": "Confessional booth interior (intimate, dim); Mendez NPC (vulnerable variant); no combat.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Confession"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "id": "M27",
-  "title": "The Warden's Eye",
+  "title": "A Lawful Threat",
   "district": "HOLLOWS",
   "act": 2,
   "canon_purpose": "Warden Hali runs a private shelter-prison \u2014 officially a homeless shelter, unofficially a press-gang holding pen for Vane. Marcus infiltrates to find evidence of Hali's arrangement with Vane. Stealth mission: avoid Hali's guards, find the prisoner ledger, photograph 5 pages. The ledger reveals Hali hands over 2-3 residents per week to Vane for Foundry labour.",
@@ -114,5 +114,10 @@
     "story_thread:vane_press_ganging_confirmed",
     "unlock:m28_mara_rescue"
   ],
-  "asset_requirements": "Shelter-prison exterior (foreboding); 2 floors + basement; 2 guard NPCs with patrol routes; Hali's office (desk, lamp, safe, ledger); 5 photographable pages; lockpick minigame."
+  "asset_requirements": "Shelter-prison exterior (foreboding); 2 floors + basement; 2 guard NPCs with patrol routes; Hali's office (desk, lamp, safe, ledger); 5 photographable pages; lockpick minigame.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "The Warden's Eye"
+  }
 }

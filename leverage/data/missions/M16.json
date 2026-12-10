@@ -1,34 +1,128 @@
 {
   "id": "M16",
-  "title": "Harbor Master",
+  "title": "The Dockmaster's Due",
   "district": "HARBOR_ROW",
   "act": 2,
-  "canon_purpose": "Boss fight: The Captain (Hayes). Marcus boards the Captain's ship at anchor. The fight takes place on the deck and in the hold — a maritime melee arena with environmental hazards (winch chains, cargo hooks, salt water). The Captain uses a chain weapon (Weapon Fighting). If Yuki is an ally (M15 accept), she feeds intel over Open Line that exposes the Captain's guard pattern. After the fight, Marcus takes the Captain's ledger — Harbor Row is unlocked past. Campaign transitions to Neon Mile (M17).",
-  "characters": ["Marcus", "The Captain Hayes", "Yuki Tanaka (Open Line, if M15 accept)"],
+  "canon_purpose": "Boss fight: The Captain (Hayes). Marcus boards the Captain's ship at anchor. The fight takes place on the deck and in the hold \u2014 a maritime melee arena with environmental hazards (winch chains, cargo hooks, salt water). The Captain uses a chain weapon (Weapon Fighting). If Yuki is an ally (M15 accept), she feeds intel over Open Line that exposes the Captain's guard pattern. After the fight, Marcus takes the Captain's ledger \u2014 Harbor Row is unlocked past. Campaign transitions to Neon Mile (M17).",
+  "characters": [
+    "Marcus",
+    "The Captain Hayes",
+    "Yuki Tanaka (Open Line, if M15 accept)"
+  ],
   "location": "Captain's ship at anchor, Harbor Row",
   "min_duration_min": 15,
   "objectives": [
-    { "id": "obj_board_ship", "text": "Board the Captain's ship at anchor (small boat approach)", "requires": [], "kind": "reach_trigger" },
-    { "id": "obj_deck_ambush", "text": "Survive deck ambush (3 of the Captain's men)", "requires": ["obj_board_ship"], "kind": "combat" },
-    { "id": "obj_yuki_intel", "text": "[If M15 accept] Yuki feeds the Captain's guard pattern over Open Line", "requires": ["obj_deck_ambush"], "kind": "dialogue" },
-    { "id": "obj_captain_taunt", "text": "Hear the Captain's taunt — 'You're a long way from Ashfield, boy.'", "requires": ["obj_deck_ambush"], "kind": "dialogue" },
-    { "id": "obj_phase_1_chain", "text": "Phase 1: Captain uses chain weapon (Weapon Fighting) — deplete to 40%", "requires": ["obj_captain_taunt"], "kind": "combat" },
-    { "id": "obj_phase_2_hold", "text": "Phase 2: fight moves to the hold — environmental hazards (winch, hooks)", "requires": ["obj_phase_1_chain"], "kind": "combat" },
-    { "id": "obj_phase_3_cornered", "text": "Phase 3: Captain's last stand (forced Cornered Fury)", "requires": ["obj_phase_2_hold"], "kind": "combat" },
-    { "id": "obj_take_captain_ledger", "text": "Take the Captain's ledger (district complete token)", "requires": ["obj_phase_3_cornered"], "kind": "interact" },
-    { "id": "obj_decide_captain_fate", "text": "DECIDE: kill the Captain or spare him", "requires": ["obj_take_captain_ledger"], "kind": "dialogue" },
-    { "id": "obj_leave_harbor_row", "text": "Leave Harbor Row for Neon Mile (campaign transition)", "requires": ["obj_decide_captain_fate"], "kind": "reach_trigger" }
+    {
+      "id": "obj_board_ship",
+      "text": "Board the Captain's ship at anchor (small boat approach)",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_deck_ambush",
+      "text": "Survive deck ambush (3 of the Captain's men)",
+      "requires": [
+        "obj_board_ship"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_yuki_intel",
+      "text": "[If M15 accept] Yuki feeds the Captain's guard pattern over Open Line",
+      "requires": [
+        "obj_deck_ambush"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_captain_taunt",
+      "text": "Hear the Captain's taunt \u2014 'You're a long way from Ashfield, boy.'",
+      "requires": [
+        "obj_deck_ambush"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_phase_1_chain",
+      "text": "Phase 1: Captain uses chain weapon (Weapon Fighting) \u2014 deplete to 40%",
+      "requires": [
+        "obj_captain_taunt"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_phase_2_hold",
+      "text": "Phase 2: fight moves to the hold \u2014 environmental hazards (winch, hooks)",
+      "requires": [
+        "obj_phase_1_chain"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_phase_3_cornered",
+      "text": "Phase 3: Captain's last stand (forced Cornered Fury)",
+      "requires": [
+        "obj_phase_2_hold"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_take_captain_ledger",
+      "text": "Take the Captain's ledger (district complete token)",
+      "requires": [
+        "obj_phase_3_cornered"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_decide_captain_fate",
+      "text": "DECIDE: kill the Captain or spare him",
+      "requires": [
+        "obj_take_captain_ledger"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_leave_harbor_row",
+      "text": "Leave Harbor Row for Neon Mile (campaign transition)",
+      "requires": [
+        "obj_decide_captain_fate"
+      ],
+      "kind": "reach_trigger"
+    }
   ],
-  "required_objectives": ["obj_board_ship","obj_deck_ambush","obj_captain_taunt","obj_phase_1_chain","obj_phase_2_hold","obj_phase_3_cornered","obj_take_captain_ledger","obj_decide_captain_fate","obj_leave_harbor_row"],
+  "required_objectives": [
+    "obj_board_ship",
+    "obj_deck_ambush",
+    "obj_captain_taunt",
+    "obj_phase_1_chain",
+    "obj_phase_2_hold",
+    "obj_phase_3_cornered",
+    "obj_take_captain_ledger",
+    "obj_decide_captain_fate",
+    "obj_leave_harbor_row"
+  ],
   "branch": {
     "key": "m16_captain_fate",
     "prompt": "Kill the Captain (Heat +5, Exposure +1, leverage token) or spare him (mercy token, he may resurface)?",
     "options": {
-      "kill":  "Kill the Captain. Harbor Row Heat +5. Exposure tier +1. Leverage token. The Captain does not return.",
+      "kill": "Kill the Captain. Harbor Row Heat +5. Exposure tier +1. Leverage token. The Captain does not return.",
       "spare": "Spare the Captain. Mercy token. The Captain disappears (may resurface in M40 Foundry arc as Vane loyalist)."
     }
   },
-  "persistent_consequence": "Boss The Captain defeated — second district boss clear. Harbor Row district 'unlocked past' (fast-travel point). Campaign transitions to Neon Mile (M17). The Yuki ally flag (m15_yuki_ally) is locked in here — if she helped, she's now a contact for Act 3.",
-  "gameplay_tags": ["boss_weapon:chain", "cornered_fury_forced", "branch:m16_captain_fate", "district_complete:harbor_row", "unlock_district:neon_mile", "transition_act_2"],
-  "asset_requirements": "Ship deck (large arena, railings, winches); ship hold (below-deck, environmental hazards); chain weapon prop; Captain Hayes NPC (unique boss mesh, ~2m tall, scarred); 3 deck-thug NPCs; Open Line call UI for Yuki; campaign-transition cutscene."
+  "persistent_consequence": "Boss The Captain defeated \u2014 second district boss clear. Harbor Row district 'unlocked past' (fast-travel point). Campaign transitions to Neon Mile (M17). The Yuki ally flag (m15_yuki_ally) is locked in here \u2014 if she helped, she's now a contact for Act 3.",
+  "gameplay_tags": [
+    "boss_weapon:chain",
+    "cornered_fury_forced",
+    "branch:m16_captain_fate",
+    "district_complete:harbor_row",
+    "unlock_district:neon_mile",
+    "transition_act_2"
+  ],
+  "asset_requirements": "Ship deck (large arena, railings, winches); ship hold (below-deck, environmental hazards); chain weapon prop; Captain Hayes NPC (unique boss mesh, ~2m tall, scarred); 3 deck-thug NPCs; Open Line call UI for Yuki; campaign-transition cutscene.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Harbor Master"
+  }
 }

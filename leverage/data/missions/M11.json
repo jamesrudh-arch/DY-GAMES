@@ -1,33 +1,118 @@
 {
   "id": "M11",
-  "title": "Brandt's Tab",
+  "title": "The Night Shift",
   "district": "HARBOR_ROW",
   "act": 2,
-  "canon_purpose": "Marcus leverages the M10 recording of Brandt meeting Yuki. Brandt is a corrupt detective deep in Vane's pocket. Marcus arranges a meet at a Harbor Row bar. Brandt tries to bribe him; Marcus demands information instead. Brandt reveals the next collection target (a warehouse owned by a man named Linh — feeds Act 3 Foundry) and the location of the Captain's books (M14). Choice: take the bribe (economy unlock, but Heat +2) or take the intel (no money, but M14 location revealed).",
-  "characters": ["Marcus", "Detective Brandt", "Barkeep"],
+  "canon_purpose": "Marcus leverages the M10 recording of Brandt meeting Yuki. Brandt is a corrupt detective deep in Vane's pocket. Marcus arranges a meet at a Harbor Row bar. Brandt tries to bribe him; Marcus demands information instead. Brandt reveals the next collection target (a warehouse owned by a man named Linh \u2014 feeds Act 3 Foundry) and the location of the Captain's books (M14). Choice: take the bribe (economy unlock, but Heat +2) or take the intel (no money, but M14 location revealed).",
+  "characters": [
+    "Marcus",
+    "Detective Brandt",
+    "Barkeep"
+  ],
   "location": "Harbor Row dockside bar",
   "min_duration_min": 8,
   "objectives": [
-    { "id": "obj_set_up_meet", "text": "Open Line Brandt — set up the meet at the dockside bar", "requires": [], "kind": "dialogue" },
-    { "id": "obj_arrive_bar", "text": "Arrive at the dockside bar (back booth)", "requires": ["obj_set_up_meet"], "kind": "reach_trigger" },
-    { "id": "obj_sit_with_brandt", "text": "Sit across from Brandt", "requires": ["obj_arrive_bar"], "kind": "interact" },
-    { "id": "obj_play_recording", "text": "Play the M10 recording of Brandt + Yuki", "requires": ["obj_sit_with_brandt"], "kind": "interact" },
-    { "id": "obj_brandt_offers_bribe", "text": "Brandt offers a bribe (large cash)", "requires": ["obj_play_recording"], "kind": "dialogue" },
-    { "id": "obj_demand_intel", "text": "Demand intel instead of cash", "requires": ["obj_brandt_offers_bribe"], "kind": "dialogue" },
-    { "id": "obj_decide_bribe_or_intel", "text": "DECIDE: take the bribe or take the intel", "requires": ["obj_demand_intel"], "kind": "dialogue" },
-    { "id": "obj_route_bribe", "text": "[Bribe route] Take the cash — economy system unlocks", "requires": ["obj_decide_bribe_or_intel"], "kind": "interact" },
-    { "id": "obj_route_intel", "text": "[Intel route] Take the intel — M14 location revealed + Linh name-drop (Act 3 hook)", "requires": ["obj_decide_bribe_or_intel"], "kind": "interact" }
+    {
+      "id": "obj_set_up_meet",
+      "text": "Open Line Brandt \u2014 set up the meet at the dockside bar",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_arrive_bar",
+      "text": "Arrive at the dockside bar (back booth)",
+      "requires": [
+        "obj_set_up_meet"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_sit_with_brandt",
+      "text": "Sit across from Brandt",
+      "requires": [
+        "obj_arrive_bar"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_play_recording",
+      "text": "Play the M10 recording of Brandt + Yuki",
+      "requires": [
+        "obj_sit_with_brandt"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_brandt_offers_bribe",
+      "text": "Brandt offers a bribe (large cash)",
+      "requires": [
+        "obj_play_recording"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_demand_intel",
+      "text": "Demand intel instead of cash",
+      "requires": [
+        "obj_brandt_offers_bribe"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_decide_bribe_or_intel",
+      "text": "DECIDE: take the bribe or take the intel",
+      "requires": [
+        "obj_demand_intel"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_bribe",
+      "text": "[Bribe route] Take the cash \u2014 economy system unlocks",
+      "requires": [
+        "obj_decide_bribe_or_intel"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_route_intel",
+      "text": "[Intel route] Take the intel \u2014 M14 location revealed + Linh name-drop (Act 3 hook)",
+      "requires": [
+        "obj_decide_bribe_or_intel"
+      ],
+      "kind": "interact"
+    }
   ],
-  "required_objectives": ["obj_set_up_meet","obj_arrive_bar","obj_sit_with_brandt","obj_play_recording","obj_brandt_offers_bribe","obj_demand_intel","obj_decide_bribe_or_intel"],
+  "required_objectives": [
+    "obj_set_up_meet",
+    "obj_arrive_bar",
+    "obj_sit_with_brandt",
+    "obj_play_recording",
+    "obj_brandt_offers_bribe",
+    "obj_demand_intel",
+    "obj_decide_bribe_or_intel"
+  ],
   "branch": {
     "key": "m11_bribe_or_intel",
     "prompt": "Take Brandt's bribe (economy unlocks, Heat +2, no M14 intel) or take the intel (no cash, M14 Captain's books location revealed, Linh name-drop for Act 3)?",
     "options": {
-      "bribe": "Cash. Economy system unlocks. Heat +2. M14 location stays hidden — must find Captain's books the hard way.",
+      "bribe": "Cash. Economy system unlocks. Heat +2. M14 location stays hidden \u2014 must find Captain's books the hard way.",
       "intel": "Intel. M14 location revealed. Linh name-drop (Act 3 Foundry hook). No cash. Heat 0."
     }
   },
   "persistent_consequence": "EITHER way, Marcus has a recurring Open Line channel to Brandt (corrupt-cop dynamic). Bribe route unlocks the economy system (cash purchases from M12+). Intel route makes M14 a cleaner investigation. The Linh name-drop (intel route) is read by M33 (Act 3 Foundry opener).",
-  "gameplay_tags": ["dialogue", "bribe", "branch:m11_bribe_or_intel", "unlock:economy", "introduce_npc:linh_referenced", "story_thread:linh"],
-  "asset_requirements": "Dockside bar interior (back booth, bar counter, barkeep NPC); Brandt NPC (suit, tired); recording playback UI; bribe cash prop; intel document prop."
+  "gameplay_tags": [
+    "dialogue",
+    "bribe",
+    "branch:m11_bribe_or_intel",
+    "unlock:economy",
+    "introduce_npc:linh_referenced",
+    "story_thread:linh"
+  ],
+  "asset_requirements": "Dockside bar interior (back booth, bar counter, barkeep NPC); Brandt NPC (suit, tired); recording playback UI; bribe cash prop; intel document prop.",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Brandt's Tab"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "id": "M35",
-  "title": "Sully's Cut",
+  "title": "The Night Furnace",
   "district": "FOUNDRY",
   "act": 3,
   "canon_purpose": "Sully (Vane Foundry lieutenant) makes his first physical appearance. He's at the Foundry workers' canteen, openly intimidating union leaders. Marcus goes to read him \u2014 to find leverage. Sully is calm, dangerous, well-dressed. He notices Marcus immediately. The conversation is a knife-fight in dialogue: Sully reveals he knows about Marcus's Ashfield/Harbor Row/Neon Mile/Hollows work. Sully offers Marcus a job \u2014 come work for Vane. Marcus refuses. Sully implies he knows where Theo is.",
@@ -94,5 +94,10 @@
     "story_thread:theo_location_hint",
     "story_thread:sully_enemy"
   ],
-  "asset_requirements": "Canteen interior (industrial, fluorescent); Sully NPC (well-dressed, calm, dangerous); union leader NPCs (background)."
+  "asset_requirements": "Canteen interior (industrial, fluorescent); Sully NPC (well-dressed, calm, dangerous); union leader NPCs (background).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Sully's Cut"
+  }
 }

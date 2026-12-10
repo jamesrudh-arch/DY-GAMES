@@ -1,6 +1,6 @@
 {
   "id": "M48",
-  "title": "Cinder",
+  "title": "Vane's Last Offer",
   "district": "CROWN_SQUARE",
   "act": 3,
   "canon_purpose": "FINALE. Two variants based on M47. VANE FINALE (M47 vane route): Marcus assaults Vane's penthouse. Boss fight: Augustin Vane himself \u2014 all 5 disciplines available. 4-phase fight (Vane uses each discipline's counter). After the fight, the ending selector fires based on Ledger state + Exposure tier + branch decisions (M14, M21, M23, M31, M38, M46, M47). THEO FINALE (M47 hunt route): Marcus confronts Theo on the metro platform. Theo has the ledger. Dialogue-only finale. Either Marcus forgives (Hidden Debt Paid ending) or executes (Iron Hand ending variant). Vane wins either way in the Theo finale \u2014 the organisation continues under new management.",
@@ -133,5 +133,10 @@
     "four_endings",
     "unlock:new_game_plus"
   ],
-  "asset_requirements": "Vane's penthouse (boss arena, opulent); Vane NPC (final boss, all-discipline); metro platform (hunt route); Theo NPC (hunt route); ending-resolution cutscene (4 variants)."
+  "asset_requirements": "Vane's penthouse (boss arena, opulent); Vane NPC (final boss, all-discipline); metro platform (hunt route); Theo NPC (hunt route); ending-resolution cutscene (4 variants).",
+  "canon_provenance": {
+    "title_source": "V10 \u00a702 Complete 48-mission canon and build dossiers",
+    "title_corrected_on": "2026-12-10 (Run 04 canon reconciliation)",
+    "previous_title": "Cinder"
+  }
 }
