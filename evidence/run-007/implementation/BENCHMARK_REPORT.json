@@ -1,0 +1,174 @@
+{
+	"assets_in_scene": {
+		"hero": "marcus_combat.glb (76 anims, 1 skin, 6 skinned meshes)",
+		"interior": "warehouse_playable.glb (68 objects, collision + interactables)",
+		"npcs": "3 GridNPC instances",
+		"street": "ashfield_junction_pilot.glb (61 objects, 10 materials)",
+		"vehicle": "sedan_pilot.glb (77 mesh objects)",
+		"watercraft": "service_boat_pilot.glb + water.gdshader"
+	},
+	"benchmark_target": "Quality anchor scene (street + interior + hero + NPC + vehicle + watercraft)",
+	"benchmark_vs_budget": {
+		"device_qualification_required": "Physical iPhone 16 + iPhone 13 mini testing in Run 63",
+		"device_qualified": false,
+		"note": "Sandbox uses llvmpipe software GL — NOT representative of iPhone hardware. iPhone 16 A18 GPU is ~50-100x faster than llvmpipe. Sandbox benchmark validates scene composition, not mobile performance.",
+		"sandbox_avg_fps": 7.5,
+		"sandbox_avg_frame_ms": 133.333333333333
+	},
+	"fps": {
+		"avg": 7.5,
+		"max": 8.57142857142856,
+		"min": 6.66687408052697
+	},
+	"frame_count": 181,
+	"generated_utc": "2026-12-10T18:30:00Z",
+	"go_no_go": "GO (subject to owner review) — scene composes all anchor elements; benchmark validates composition; device qualification deferred to Run 63",
+	"owner_review": {
+		"note": "Owner review required per V10 §12. No human owner available in sandbox — documented as PENDING for owner signoff when available.",
+		"status": "PENDING"
+	},
+	"performance_budgets": {
+		"iPhone_13_mini_floor": {
+			"active_triangles": 600000,
+			"cpu_main_thread_ms": 18,
+			"draw_calls": 180,
+			"fps": 30,
+			"frame_time_ms": 33,
+			"texture_memory_gb": 1.2
+		},
+		"iPhone_16_target": {
+			"active_triangles": 1200000,
+			"cpu_main_thread_ms": 10,
+			"draw_calls": 250,
+			"fps": 60,
+			"frame_time_ms": 16,
+			"texture_memory_gb": 2.0
+		}
+	},
+	"phases": [
+		"day",
+		"night",
+		"wet"
+	],
+	"renderer": "gl_compatibility (Mobile/Metal target)",
+	"resolution": "1280x720",
+	"run": "07",
+	"schema_version": "1.0",
+	"telemetry_ms": {
+		"avg": 133.333333333333,
+		"max": 149.995333333333,
+		"min": 116.666666666667,
+		"p1_worst": 117.122,
+		"p99_worst": 149.682
+	},
+	"telemetry_samples": [
+		{
+			"delta_ms": 136.666666666667,
+			"fps": 7.3170731707317,
+			"frame": 10,
+			"phase": "day"
+		},
+		{
+			"delta_ms": 125.0,
+			"fps": 8.0,
+			"frame": 20,
+			"phase": "day"
+		},
+		{
+			"delta_ms": 139.413333333333,
+			"fps": 7.17291507268554,
+			"frame": 30,
+			"phase": "day"
+		},
+		{
+			"delta_ms": 133.782,
+			"fps": 7.474847139376,
+			"frame": 40,
+			"phase": "day"
+		},
+		{
+			"delta_ms": 133.608481481481,
+			"fps": 7.48455478957452,
+			"frame": 50,
+			"phase": "day"
+		},
+		{
+			"delta_ms": 129.99,
+			"fps": 7.69289945380414,
+			"frame": 60,
+			"phase": "day"
+		},
+		{
+			"delta_ms": 129.166666666667,
+			"fps": 7.74193548387097,
+			"frame": 10,
+			"phase": "night"
+		},
+		{
+			"delta_ms": 128.721666666667,
+			"fps": 7.76869990807039,
+			"frame": 20,
+			"phase": "night"
+		},
+		{
+			"delta_ms": 127.700888888889,
+			"fps": 7.83079905473554,
+			"frame": 30,
+			"phase": "night"
+		},
+		{
+			"delta_ms": 133.543,
+			"fps": 7.48822476655459,
+			"frame": 40,
+			"phase": "night"
+		},
+		{
+			"delta_ms": 129.166666666667,
+			"fps": 7.74193548387097,
+			"frame": 50,
+			"phase": "night"
+		},
+		{
+			"delta_ms": 132.954666666667,
+			"fps": 7.52136066428657,
+			"frame": 60,
+			"phase": "night"
+		},
+		{
+			"delta_ms": 133.333333333333,
+			"fps": 7.5,
+			"frame": 10,
+			"phase": "wet"
+		},
+		{
+			"delta_ms": 127.384333333333,
+			"fps": 7.85025892770696,
+			"frame": 20,
+			"phase": "wet"
+		},
+		{
+			"delta_ms": 147.730333333333,
+			"fps": 6.76909052756035,
+			"frame": 30,
+			"phase": "wet"
+		},
+		{
+			"delta_ms": 120.938,
+			"fps": 8.26869966429076,
+			"frame": 40,
+			"phase": "wet"
+		},
+		{
+			"delta_ms": 133.333333333333,
+			"fps": 7.5,
+			"frame": 50,
+			"phase": "wet"
+		},
+		{
+			"delta_ms": 133.333333333333,
+			"fps": 7.5,
+			"frame": 60,
+			"phase": "wet"
+		}
+	]
+}
