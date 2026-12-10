@@ -1,0 +1,31 @@
+{
+  "id": "M01",
+  "title": "The Empty Room",
+  "district": "ASHFIELD",
+  "act": 1,
+  "canon_purpose": "Marcus returns to the warehouse home he shared with Theo and finds the room stripped, the window forced and a phone still charging. A short call from an unknown number confirms Theo is alive, but the caller knows details no outsider should know.",
+  "characters": ["Marcus", "Theo", "Mags", "Calloway"],
+  "location": "Warehouse home, Ashfield backstreets",
+  "min_duration_min": 8,
+  "objectives": [
+    { "id": "obj_enter_warehouse", "text": "Enter the warehouse home in Ashfield", "requires": [], "kind": "reach_trigger" },
+    { "id": "obj_search_room", "text": "Search the room: drawers, clothing, phone charger", "requires": ["obj_enter_warehouse"], "kind": "interact_count", "count": 3 },
+    { "id": "obj_inspect_window", "text": "Reconstruct the forced-entry route from the window latch", "requires": ["obj_search_room"], "kind": "interact" },
+    { "id": "obj_yard_footprints", "text": "Find the exterior footprints in the yard", "requires": ["obj_inspect_window"], "kind": "interact" },
+    { "id": "obj_phone_call", "text": "Answer the charging phone — the unknown caller", "requires": ["obj_search_room"], "kind": "interact" },
+    { "id": "obj_question_mags", "text": "Question Mags at her workshop", "requires": ["obj_phone_call"], "kind": "dialogue" },
+    { "id": "obj_question_calloway", "text": "Question Calloway using the delivery receipt", "requires": ["obj_question_mags"], "kind": "dialogue" }
+  ],
+  "required_objectives": ["obj_enter_warehouse","obj_search_room","obj_inspect_window","obj_yard_footprints","obj_phone_call","obj_question_mags","obj_question_calloway"],
+  "branch": {
+    "key": "protect_mags",
+    "prompt": "Protect Mags's identity, or use her name to force Calloway to talk?",
+    "options": {
+      "protect": "Protecting her closes one immediate lead but preserves trust.",
+      "expose": "Exposing her opens the lead and raises local heat."
+    }
+  },
+  "persistent_consequence": "Marcus gains the first debt token and learns Theo's disappearance is tied to an organised collection network, not a random abduction.",
+  "gameplay_tags": ["investigate","traversal","phone","interaction","low_pressure_encounter"],
+  "asset_requirements": "A room that has been searched with care: drawers, clothing, phone charger, window latch, exterior footprints and a functional yard."
+}

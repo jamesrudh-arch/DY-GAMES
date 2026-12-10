@@ -1,2 +1,4 @@
-skills/
-node_modules/
+tools/
+leverage/.godot/
+*.tmp
+__pycache__/

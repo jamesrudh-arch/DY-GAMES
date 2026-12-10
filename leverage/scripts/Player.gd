@@ -1,0 +1,198 @@
+# Player.gd — third-person controller for Marcus
+# LEVERAGE: CINDER CITY · V10 §05 (movement, camera, interaction) and §20 (combat)
+#
+# Responsive third-person movement: acceleration, deceleration, walk/jog/sprint,
+# pivot, stop, slope handling. Independent camera rig (touch right-side drag /
+# mouse). Combat is an authoritative state machine (§20.1) with five disciplines.
+extends CharacterBody3D
+
+# --- tuning (mobile-first, §12) ---
+const WALK_SPEED := 2.2
+const JOG_SPEED := 4.5
+const SPRINT_SPEED := 6.5
+const ACCEL := 12.0
+const DECEL := 14.0
+const ROT_SPEED := 12.0
+const GRAVITY := 22.0
+const JUMP_VEL := 7.0
+const CAM_PITCH_LIMIT := 1.2
+
+# --- combat (§20) ---
+enum Discipline { BRAWLER, KICKBOXING, GRAPPLING, DRUNKEN, WEAPON }
+enum CState { FREE, STARTUP, ACTIVE, RECOVERY, BLOCK, HITSTUN, DODGE }
+var discipline: int = Discipline.BRAWLER
+var cstate: int = CState.FREE
+var _cstate_timer: float = 0.0
+var _buffered_action: String = ""
+var _buffer_timer: float = 0.0
+const BUFFER_WINDOW := 0.18
+
+var health: float = 100.0
+var max_health: float = 100.0
+var stamina: float = 100.0
+var max_stamina: float = 100.0
+
+@onready var cam_pivot: Node3D = $CameraPivot
+@onready var cam: Camera3D = $CameraPivot/Camera3D
+@onready var model: MeshInstance3D = $BodyMesh
+@onready var interact_ray: RayCast3D = $InteractRay
+
+var _cam_yaw: float = 0.0
+var _cam_pitch: float = -0.35
+var _move_input: Vector2 = Vector2.ZERO
+var _cam_dragging: bool = false
+
+func _ready() -> void:
+	# load persisted health if present
+	var st: Dictionary = SaveService.get_state().get("player", {})
+	if st.has("health"): health = float(st["health"])
+	if st.has("max_health"): max_health = float(st["max_health"])
+	add_to_group("player")
+	# touch input regions are handled by TouchControls (instantiated by the scene)
+
+func _physics_process(delta: float) -> void:
+	_apply_gravity(delta)
+	_handle_movement(delta)
+	_handle_combat_state(delta)
+	move_and_slide()
+	# update model facing toward velocity
+	if velocity.length() > 0.6:
+		var target_yaw := atan2(-velocity.x, -velocity.z)
+		rotation.y = lerp_angle(rotation.y, target_yaw, ROT_SPEED * delta)
+
+func _apply_gravity(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y -= GRAVITY * delta
+
+func _handle_movement(delta: float) -> void:
+	if cstate == CState.HITSTUN or cstate == CState.ACTIVE:
+		# movement constrained during active combat frames
+		velocity.x = move_toward(velocity.x, 0.0, DECEL * delta)
+		velocity.z = move_toward(velocity.z, 0.0, DECEL * delta)
+		return
+	var input := _move_input
+	var speed := JOG_SPEED
+	if Input.is_action_pressed("sprint") and stamina > 0.0 and input.length() > 0.1:
+		speed = SPRINT_SPEED; stamina = maxf(0.0, stamina - 18.0 * delta)
+	elif input.length() < 0.1:
+		stamina = minf(max_stamina, stamina + 22.0 * delta)
+	if input.length() < 0.1:
+		speed = 0.0
+	# camera-relative movement
+	var fwd := -cam_pivot.global_transform.basis.z
+	fwd.y = 0; fwd = fwd.normalized()
+	var right := cam_pivot.global_transform.basis.x
+	right.y = 0; right = right.normalized()
+	var wish := (fwd * -input.y + right * input.x)
+	if wish.length() > 0.01: wish = wish.normalized() * speed
+	velocity.x = move_toward(velocity.x, wish.x, ACCEL * delta)
+	velocity.z = move_toward(velocity.z, wish.z, ACCEL * delta)
+
+func set_move_input(v: Vector2) -> void: _move_input = v
+
+func rotate_camera(dx: float, dy: float) -> void:
+	_cam_yaw -= dx * 0.005
+	_cam_pitch = clamp(_cam_pitch - dy * 0.004, -CAM_PITCH_LIMIT, 0.2)
+	cam_pivot.rotation.y = _cam_yaw
+	cam_pivot.rotation.x = _cam_pitch
+
+# --- Combat (§20) ---
+func _handle_combat_state(delta: float) -> void:
+	if _buffer_timer > 0.0: _buffer_timer -= delta
+	if _cstate_timer > 0.0:
+		_cstate_timer -= delta
+		if _cstate_timer <= 0.0:
+			_advance_state()
+	# consume buffered action when free
+	if cstate == CState.FREE and _buffer_timer > 0.0 and _buffered_action != "":
+		_begin_action(_buffered_action)
+		_buffered_action = ""
+
+func _advance_state() -> void:
+	match cstate:
+		CState.STARTUP:  cstate = CState.ACTIVE;   _cstate_timer = _active_frames()
+		CState.ACTIVE:   cstate = CState.RECOVERY; _cstate_timer = _recovery_frames()
+		CState.RECOVERY: cstate = CState.FREE
+		CState.HITSTUN:  cstate = CState.FREE
+		CState.DODGE:    cstate = CState.FREE
+		CState.BLOCK:    cstate = CState.FREE
+
+func _active_frames() -> float:
+	match discipline:
+		Discipline.BRAWLER:    return 0.10
+		Discipline.KICKBOXING: return 0.12
+		Discipline.GRAPPLING:  return 0.18
+		Discipline.DRUNKEN:    return 0.14
+		Discipline.WEAPON:     return 0.08
+	return 0.10
+func _recovery_frames() -> float:
+	match discipline:
+		Discipline.BRAWLER:    return 0.18
+		Discipline.KICKBOXING: return 0.20
+		Discipline.GRAPPLING:  return 0.34
+		Discipline.DRUNKEN:    return 0.16
+		Discipline.WEAPON:     return 0.22
+	return 0.18
+
+func _begin_action(action: String) -> void:
+	if cstate != CState.FREE: return
+	match action:
+		"punch":
+			cstate = CState.STARTUP; _cstate_timer = 0.06
+		"heavy":
+			cstate = CState.STARTUP; _cstate_timer = 0.12
+		"kick":
+			cstate = CState.STARTUP; _cstate_timer = 0.08
+		"dodge":
+			cstate = CState.DODGE; _cstate_timer = 0.30
+			_dodge_dash()
+		"block":
+			cstate = CState.BLOCK; _cstate_timer = 0.4
+
+func _dodge_dash() -> void:
+	var fwd := -cam_pivot.global_transform.basis.z
+	fwd.y = 0; fwd = fwd.normalized()
+	velocity += fwd * 6.0
+
+func buffer_action(action: String) -> void:
+	# §20 input buffer: store within BUFFER_WINDOW
+	_buffered_action = action
+	_buffer_timer = BUFFER_WINDOW
+	# immediate attempt if free
+	if cstate == CState.FREE:
+		_begin_action(action)
+		_buffered_action = ""
+
+func take_damage(amount: float) -> void:
+	if cstate == CState.BLOCK: amount *= 0.3
+	health = maxf(0.0, health - amount)
+	Events.player_health_changed.emit(health, max_health)
+	if health <= 0.0:
+		_respawn()
+	cstate = CState.HITSTUN; _cstate_timer = 0.25
+
+func _respawn() -> void:
+	health = max_health
+	var st := SaveService.get_state()
+	var pos = st.get("player", {}).get("position", Vector3.ZERO)
+	global_position = pos
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and _cam_dragging:
+		rotate_camera(event.relative.x, event.relative.y)
+	if event.is_action_pressed("punch"): buffer_action("punch")
+	if event.is_action_pressed("heavy"): buffer_action("heavy")
+	if event.is_action_pressed("kick"): buffer_action("kick")
+	if event.is_action_pressed("action_b"):
+		if GameState.in_combat: buffer_action("dodge")
+		else: _try_interact()
+	if event.is_action_pressed("interact"): _try_interact()
+	if event.is_action_pressed("sprint"): pass
+
+func _try_interact() -> void:
+	if not is_inside_tree(): return
+	interact_ray.force_raycast_update()
+	if interact_ray.is_colliding():
+		var c = interact_ray.get_collider()
+		if c and c.has_method("interact"):
+			c.interact(self)

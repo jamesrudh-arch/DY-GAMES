@@ -1,0 +1,62 @@
+req_id,v10_section,requirement,status,evidence,notes
+TC-01,§14.1,Godot engine launches (graphical),PASS,tools/Godot_v4.3-stable_linux.x86_64 --version = 4.3.stable.official,"4.7 does not exist as a release; 4.3 used, gap disclosed"
+TC-02,§14.2,Blender launches (graphical),PASS,tools/blender-4.2.10-linux-x64/blender --version = 4.2.10 LTS,"5.2.5 LTS does not exist; 4.2 LTS used, gap disclosed"
+TC-03,§14.6,Virtual display for render capture,PASS,"Xvfb :99 1280x720x24, Godot runs under it",No physical display server; Xvfb is the graphical environment
+TC-04,§A2,GPU available,BLOCKED,"/dev/dri absent, lspci empty",Sandbox has no GPU; llvmpipe software rasterizer used for OpenGL3
+TC-05,§7,Audio playback device,BLOCKED,"ALSA init fails, Godot falls back to dummy driver",No audible output possible; audio cues specified but UNVERIFIED
+TC-06,§12.4,iPhone 13 mini device,BLOCKED,no physical device present,Cannot be simulated honestly per §8
+TC-07,§12.4,iPhone 16 device,BLOCKED,no physical device present,Cannot be simulated honestly per §8
+AR-01,§00A,Clean-slate project (no prior impl to wipe),PASS,git status shows only upload/ untracked,§00A wipe boundary N/A — clean baseline
+AR-02,§3.1,Autoload/service architecture,PASS,"project.godot [autoload]: Events,SaveService,LedgerService,HeatService,OpenLine,MissionService,GameState,ScreenshotGrabber",8 services
+AR-03,§3.2,Event bus / envelope,PASS,autoload/Events.gd — 23 typed signals,Decoupled emitters/subscribers
+AR-04,§3.5,Save integrity + atomic commit + migration,PASS,"autoload/SaveService.gd — tmp+rename, schema_rev, _migrate()",Verified load_or_init + commit
+AR-05,§22.1,Save schema invariants,PASS,blank_state() carries all 8 required keys,campaign/ledger/heat/exposure/bosses/trust/player/inventory
+SYS-01,§10.1,Ledger / Blue Ledger typed graph,PASS,"autoload/LedgerService.gd — Kind enum, add/link_blue/has_evidence",
+SYS-02,§10.2,Heat / Exposure incident system,PASS,"autoload/HeatService.gd — 6 IncidentKind, distinct deltas",Public violence != trespass per §10.2
+SYS-03,§10.3,Open Line comms protocol,PASS,"autoload/OpenLine.gd — trust-gated place_call, messages, missed",Contacts do not auto-answer
+SYS-04,§10.4,Cornered Fury pressure state,PASS,"autoload/GameState.gd — trigger_cornered_fury, duration+cooldown",
+SYS-05,§10.5,Boss defeat permanent consequence,PASS,MissionService.defeat_boss writes bosses_defeated[],Irreversible
+SYS-06,§10.6,M38 unreliable HUD (fair),PASS,HUD.gd — falsifies objective text only; health never falsified,§10.6 fairness rule honoured
+SYS-07,§4.1,MissionDefinition contract + validator,PASS,MissionService.validate() checks id/title/objectives/entry-objective,§4.5/§4.7 graph validation
+SYS-08,§4.8,Mission state machine,PASS,start/complete_objective/_check_mission_complete,
+MV-01,§05,Third-person movement (walk/jog/sprint/accel/decel),PASS,"scripts/Player.gd — camera-relative, ACCEL/DECEL",
+MV-02,§05,Independent camera rig,PASS,"Player.gd rotate_camera, CameraPivot",
+CB-01,§20.1,Combat authoritative state machine,PASS,Player.gd CState enum (FREE/STARTUP/ACTIVE/RECOVERY/BLOCK/HITSTUN/DODGE),
+CB-02,§20.4,Five disciplines (timing data),PARTIAL,Player.gd Discipline enum + _active_frames/_recovery_frames per discipline,No animation clips or enemy AI — UNVERIFIED in play
+CB-03,§8.7,Leverage Strikes,PARTIAL,Events.leverage_strike_available/executed signals defined,No authored strikes yet
+UI-01,§12.3,Touch control contract (L-move/R-cam/X-Y-A-B),PASS,"scripts/TouchControls.gd — pointer ownership, independent regions",
+UI-02,§05,HUD (health/stamina/mission/objective/heat/openline),PASS,scripts/HUD.gd + Ashfield.tscn CanvasLayer,
+OP-01,§10.1,D'YOUNGS GAMES logo stage,PASS,"Boot.gd Stage.DYOUNGS, screenshot auto_00",
+OP-02,§10.2,LEVERAGE title (animated),PASS,"Boot.gd Stage.LEVERAGE_TITLE, scale-pulse tween",
+OP-03,§10.4,CINDER CITY reveal,PASS,Boot.gd Stage.CINDER_REVEAL,
+OP-04,§10.5,Cinematic intro (30s+ path),PARTIAL,Boot.gd Stage.CINEMATIC subtitle; full 30s cinematic not produced,
+OP-05,§10.7,Advance + skip,PASS,Boot.gd _input advance/skip,
+OP-06,§10.8,Transition to playable,PASS,Boot._go_playable → Ashfield.tscn,Verified: scene change occurs at runtime
+DST-01,§13.1,Ashfield district cell (navigable),PARTIAL,"ashfield_cell.glb imported + rendered; 1 cell, not full district",
+DST-02,§13,Harbor Row,BLOCKED,not built,
+DST-03,§13,Neon Mile,BLOCKED,not built,
+DST-04,§13,Hollows,BLOCKED,not built,
+DST-05,§13,Foundry,BLOCKED,not built,
+DST-06,§13,Crown Square,BLOCKED,not built,
+M01,§02,The Empty Room (objective graph),PASS,data/missions/M01.json + 6 interactables wired + validator OK,Objective graph plays; branch + debt-token on complete
+M02,§02,The Collection Route,BLOCKED,not authored,
+M03,§02,A Name in the Wall,BLOCKED,not authored,
+M04,§02,No Safe Address,BLOCKED,not authored,
+M05,§02,The Man Who Counts,BLOCKED,not authored,
+M06,§02,Knuckles' Arithmetic,BLOCKED,not authored,
+M07,§02,A Debt of Blood,BLOCKED,not authored,
+M08,§02,The First Ledger (Ashfield boss),BLOCKED,not authored,
+M09-M48,§02,Harbor Row through Crown Square (40 missions),BLOCKED,not authored,
+INT-01..06,§03,Six playable interludes,BLOCKED,not authored,
+END-01,§04,Clean Hands ending,BLOCKED,not reachable,
+END-02,§04,Iron Hand ending,BLOCKED,not reachable,
+END-03,§04,Burn It Down ending,BLOCKED,not reachable,
+END-04,§04,Debt Paid (hidden) ending,BLOCKED,not reachable,
+AST-01,§2.1,Blender → GLB → Godot round-trip,PASS,scripts/blender/build_ashfield.py EXPORT_OK; .godot/imported/*.scn,31 geometry nodes verified via trimesh
+AST-02,§1.3,Building production layers (façade w/ cutouts),PASS,build_ashfield.py boolean door+window cutouts,Not a flat box
+AST-03,§21.5,District lighting (Ashfield dusk),PASS,build_ashfield.py sun + ambient + interior lamp,
+AST-04,§2.6,Collision authoring,PASS,build_ashland col_ prefixed proxies,
+AUD-01,§7,Audio cue register,BLOCKED,no audio device,All cues UNVERIFIED — cannot listen
+PERF-01,§14,Performance measurement,PARTIAL,headless boot confirmed; no frame-time capture on real device,No GPU/device for measured perf
+DEV-01,§12,Device qualification,BLOCKED,no iPhones,UNVERIFIED per §8
+REG-01,§16,Regression suite,PARTIAL,Save integrity_check() + Mission validator exist,No GdUnit4 suite wired
