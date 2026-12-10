@@ -1,0 +1,4 @@
+Poly Haven asset: metal_plate
+Source: https://polyhaven.com/a/metal_plate
+License: CC0 1.0 Universal (Public Domain Dedication)
+Downloaded: 2026-12-10
