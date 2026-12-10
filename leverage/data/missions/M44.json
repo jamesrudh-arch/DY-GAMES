@@ -1,0 +1,109 @@
+{
+  "id": "M44",
+  "title": "Switch Returns",
+  "district": "CROWN_SQUARE",
+  "act": 3,
+  "canon_purpose": "CONDITIONAL mission. Only appears if Nina trust \u2265 +10 at M38 (the betrayal) AND M13 help route. Nina has been hiding since M38, wracked with guilt. She Open Lines Marcus: she's found Vane's shipments ledger location (the one Marcus lost in M38). She wants to make it right. Marcus meets her. She gives him the ledger location AND her sister (Vane's hostage) is freed by Marcus's network. Nina becomes a full ally again \u2014 her trust resets to +15.",
+  "characters": [
+    "Marcus",
+    "Nina Okafor (Switch)",
+    "Nina's sister (rescued)"
+  ],
+  "location": "Crown Square safehouse",
+  "min_duration_min": 8,
+  "objectives": [
+    {
+      "id": "obj_nina_calls_again",
+      "text": "Nina Open Lines Marcus \u2014 she's found the shipments ledger location",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_decide_meet_nina",
+      "text": "DECIDE: meet Nina (forgive) or refuse (hold grudge)",
+      "requires": [
+        "obj_nina_calls_again"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_meet",
+      "text": "[Meet route] Go to the Crown Square safehouse",
+      "requires": [
+        "obj_decide_meet_nina"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_meet_nina_again",
+      "text": "Meet Nina \u2014 she's been tracking the ledger",
+      "requires": [
+        "obj_route_meet"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_nina_apology",
+      "text": "Hear Nina's apology \u2014 Vane had her sister",
+      "requires": [
+        "obj_meet_nina_again"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_nina_gives_ledger_location",
+      "text": "Nina gives Marcus the shipments ledger location (Crown Square Vane archive)",
+      "requires": [
+        "obj_nina_apology"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_nina_sister_freed",
+      "text": "Marcus's network frees Nina's sister (offscreen, M39 contacts deliver)",
+      "requires": [
+        "obj_nina_gives_ledger_location"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_nina_trust_reset",
+      "text": "Nina trust resets to +15 \u2014 full ally",
+      "requires": [
+        "obj_nina_sister_freed"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_refuse",
+      "text": "[Refuse route] Refuse \u2014 Nina stays in hiding; no ledger location",
+      "requires": [
+        "obj_decide_meet_nina"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_nina_calls_again",
+    "obj_decide_meet_nina"
+  ],
+  "branch": {
+    "key": "m44_forgive_nina",
+    "prompt": "Forgive Nina (meet her; she gives ledger location; trust resets to +15) or refuse (hold grudge; no ledger location; Hidden Debt Paid ending path closed)?",
+    "options": {
+      "forgive": "Forgive. Meet Nina. She gives shipments ledger location. Nina's sister freed. Nina trust +15. Hidden Debt Paid ending path OPENED.",
+      "refuse": "Refuse. Hold grudge. Nina stays in hiding. No ledger location. Hidden Debt Paid ending path CLOSED."
+    }
+  },
+  "persistent_consequence": "PERMANENT. Forgive route: Nina trust +15; shipments ledger location gained (M48 ending objective); Hidden Debt Paid ending path opened. Refuse route: Nina gone; no ledger location; Hidden Debt Paid closed. The m13_help_switch + m38_nina_betrayal + m44_forgive_nina chain determines M48 ending accessibility.",
+  "gameplay_tags": [
+    "conditional",
+    "branch:nina_returns",
+    "conditional_dialogue:m13_help_switch",
+    "conditional_dialogue:m38_nina_betrayal",
+    "ending_path:hidden_debt_paid",
+    "trust_gate:switch_final",
+    "permanent"
+  ],
+  "asset_requirements": "Crown Square safehouse (small, private); Nina NPC (emotional, relieved variant); Nina's sister NPC (rescued); phone-call UI."
+}

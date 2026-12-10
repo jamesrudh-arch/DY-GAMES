@@ -1,0 +1,91 @@
+{
+  "id": "M43",
+  "title": "The Long Walk",
+  "district": "CROWN_SQUARE",
+  "act": 3,
+  "canon_purpose": "Public set-piece. Marcus walks through Crown Square's main plaza to meet a Vane intermediary who claims to want peace. It's a trap \u2014 Vane's enforcers attack in the open, in front of civilians. Police response escalates Heat. Marcus must fight through 3 waves + escape. The civilians react (some film, some flee, some help). Exposure tier rises by 1.",
+  "characters": [
+    "Marcus",
+    "Vane enforcers x6 (3 waves)",
+    "Crown Square civilians",
+    "Police (Heat response)"
+  ],
+  "location": "Crown Square main plaza",
+  "min_duration_min": 12,
+  "objectives": [
+    {
+      "id": "obj_walk_to_plaza",
+      "text": "Walk to Crown Square main plaza for the meet",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_meet_intermediary",
+      "text": "Meet the Vane intermediary (he's nervous)",
+      "requires": [
+        "obj_walk_to_plaza"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_ambush_wave_1",
+      "text": "Ambush wave 1: 2 enforcers \u2014 civilians scatter",
+      "requires": [
+        "obj_meet_intermediary"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_ambush_wave_2",
+      "text": "Ambush wave 2: 2 enforcers + police arrive (Heat spike)",
+      "requires": [
+        "obj_ambush_wave_1"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_ambush_wave_3",
+      "text": "Ambush wave 3: 2 enforcers (Vane's best)",
+      "requires": [
+        "obj_ambush_wave_2"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_civilian_reaction",
+      "text": "Civilian reaction: some film Marcus (Exposure tier +1)",
+      "requires": [
+        "obj_ambush_wave_3"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_escape_plaza",
+      "text": "Escape the plaza before police backup arrives",
+      "requires": [
+        "obj_civilian_reaction"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_walk_to_plaza",
+    "obj_meet_intermediary",
+    "obj_ambush_wave_1",
+    "obj_ambush_wave_2",
+    "obj_ambush_wave_3",
+    "obj_civilian_reaction",
+    "obj_escape_plaza"
+  ],
+  "branch": null,
+  "persistent_consequence": "Exposure tier +1 (civilians filmed Marcus). Heat spike (Crown Square Heat +5). Marcus is now publicly known as Vane's enemy. M44 unlocks: if Nina trust conditions met, she returns.",
+  "gameplay_tags": [
+    "combat",
+    "crowd",
+    "heat_spike",
+    "exposure_increase",
+    "public_set_piece",
+    "story_flag:m43_public_exposure"
+  ],
+  "asset_requirements": "Crown Square main plaza (open, marble, fountain); 6 enforcer NPCs (3 waves); civilian NPCs (filming, fleeing); police NPCs (Heat response); escape route."
+}

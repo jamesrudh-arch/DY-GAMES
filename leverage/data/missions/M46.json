@@ -1,0 +1,115 @@
+{
+  "id": "M46",
+  "title": "Brother",
+  "district": "CROWN_SQUARE",
+  "act": 3,
+  "canon_purpose": "THE REVELATION. Marcus goes to the location from Vane's file \u2014 a Crown Square apartment. Theo opens the door. He's alive. He's not a prisoner. He's been working with Vane the entire time. THEO WAS COMPLICIT. Theo explains: he discovered the shipments operation, but instead of stopping it, he partnered with Vane to control it \u2014 to 'minimise harm'. Marcus is horrified. Theo begs Marcus to take the Vane deal (Vane will let Marcus walk if Marcus hands over the shipments ledger). Choice: accept Theo's plea (hand over ledger; Vane wins; Hidden Debt Paid ending path) or reject (confront Theo; the actual debt is Theo's, not Vane's).",
+  "characters": [
+    "Marcus",
+    "Theo",
+    "Vane (voice over comms, optional)"
+  ],
+  "location": "Theo's Crown Square apartment",
+  "min_duration_min": 12,
+  "objectives": [
+    {
+      "id": "obj_go_to_theo_apartment",
+      "text": "Go to the address from Vane's file",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_knock_door",
+      "text": "Knock \u2014 Theo opens",
+      "requires": [
+        "obj_go_to_theo_apartment"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_see_theo_alive",
+      "text": "See Theo \u2014 alive, calm, not a prisoner",
+      "requires": [
+        "obj_knock_door"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_hear_theo_confession",
+      "text": "Hear Theo's confession \u2014 he partnered with Vane to 'minimise harm'",
+      "requires": [
+        "obj_see_theo_alive"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_theo_pleads",
+      "text": "Theo pleads: take the Vane deal (hand over ledger; walk away)",
+      "requires": [
+        "obj_hear_theo_confession"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_decide_theo_response",
+      "text": "DECIDE: accept Theo's plea (hand over ledger) or reject (the debt is Theo's)",
+      "requires": [
+        "obj_theo_pleads"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_accept",
+      "text": "[Accept route] Accept \u2014 give Theo the ledger; Vane wins; Hidden Debt Paid ending path",
+      "requires": [
+        "obj_decide_theo_response"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_route_reject",
+      "text": "[Reject route] Reject \u2014 the debt is Theo's, not Vane's; confront Theo",
+      "requires": [
+        "obj_decide_theo_response"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_reject_theo_breaks",
+      "text": "[Reject route] Theo breaks \u2014 he gives Marcus Vane's penthouse personal security codes",
+      "requires": [
+        "obj_route_reject"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_go_to_theo_apartment",
+    "obj_knock_door",
+    "obj_see_theo_alive",
+    "obj_hear_theo_confession",
+    "obj_theo_pleads",
+    "obj_decide_theo_response"
+  ],
+  "branch": {
+    "key": "m46_theo_response",
+    "prompt": "Accept Theo's plea (hand over ledger; Vane wins; Hidden Debt Paid ending) or reject (the debt is Theo's; confront him; Vane finale still ahead)?",
+    "options": {
+      "accept": "Accept. Hand over the ledger. Vane wins. Marcus walks away with Theo. Hidden Debt Paid ending path (the actual debt was Theo's \u2014 Marcus chose family over justice).",
+      "reject": "Reject. The debt is Theo's. Confront him. Theo breaks, gives Marcus Vane's personal penthouse codes (M48 easier). Vane finale still ahead. Hidden Debt Paid ending path remains open via different route."
+    }
+  },
+  "persistent_consequence": "PERMANENT. THE REVELATION: Theo was complicit. m46_theo_revelation = true. m46_theo_choice (accept vs reject) feeds M47 (finale branch) and M48 (ending selector). Accept route: Hidden Debt Paid ending path opened (the actual debt is Theo's \u2014 Marcus chose family). Reject route: Vane personal penthouse codes gained (M48 easier); Hidden Debt Paid still possible via M47 'hunt Theo' branch.",
+  "gameplay_tags": [
+    "dialogue",
+    "revelation",
+    "PERMANENT",
+    "the_revelation",
+    "story_flag:m46_theo_revelation",
+    "branch:m46_theo_response",
+    "ending_path:hidden_debt_paid",
+    "campaign_pivot",
+    "no_combat"
+  ],
+  "asset_requirements": "Theo's apartment (modest, Crown Square middle-class); Theo NPC (alive, calm, guilty); no combat; voice-over for Vane (text subtitle fallback)."
+}

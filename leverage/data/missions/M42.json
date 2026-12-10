@@ -1,0 +1,84 @@
+{
+  "id": "M42",
+  "title": "Rhee's Bargain",
+  "district": "CROWN_SQUARE",
+  "act": 3,
+  "canon_purpose": "Councilwoman Rhee is the only Crown Square politician not in Vane's pocket. She Open Lines Marcus: she wants Vane gone as much as he does, but she can't be seen working with him. She offers a back-channel: she'll give Marcus the Vane penthouse building codes IF Marcus agrees to expose Vane publicly (which serves her political career). Choice: take Rhee's deal (penthouse codes, but obligation to expose Vane \u2014 feeds Burn It Down ending) or refuse (no codes, M45 infiltration harder, but no obligation).",
+  "characters": [
+    "Marcus",
+    "Councilwoman Rhee"
+  ],
+  "location": "Rhee's private office, Crown Square municipal building",
+  "min_duration_min": 9,
+  "objectives": [
+    {
+      "id": "obj_rhee_call",
+      "text": "Rhee Open Lines Marcus \u2014 back-channel offer",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_meet_rhee",
+      "text": "Meet Rhee at her private office",
+      "requires": [
+        "obj_rhee_call"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_hear_rhee_offer",
+      "text": "Hear Rhee's offer: penthouse codes for public Vane exposure",
+      "requires": [
+        "obj_meet_rhee"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_decide_rhee_deal",
+      "text": "DECIDE: take Rhee's deal (codes + exposure obligation) or refuse",
+      "requires": [
+        "obj_hear_rhee_offer"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_take",
+      "text": "[Take route] Take the deal \u2014 penthouse codes received; Burn It Down ending path advanced",
+      "requires": [
+        "obj_decide_rhee_deal"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_refuse",
+      "text": "[Refuse route] Refuse \u2014 no codes; M45 harder; no exposure obligation",
+      "requires": [
+        "obj_decide_rhee_deal"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_rhee_call",
+    "obj_meet_rhee",
+    "obj_hear_rhee_offer",
+    "obj_decide_rhee_deal"
+  ],
+  "branch": {
+    "key": "m42_rhee_deal",
+    "prompt": "Take Rhee's deal (penthouse codes + obligation to expose Vane publicly = Burn It Down ending path) or refuse (no codes, M45 harder, no obligation)?",
+    "options": {
+      "take": "Take the deal. Penthouse building codes. Obligation: expose Vane publicly (M48 Burn It Down ending path advanced). Rhee trust +5.",
+      "refuse": "Refuse. No codes. M45 infiltration harder (must crack security manually). No exposure obligation. Rhee trust 0."
+    }
+  },
+  "persistent_consequence": "Take route: penthouse codes gained (M45 easier); Burn It Down ending path advanced; Rhee trust +5. Refuse route: no codes (M45 harder); no obligation. Either way, Rhee becomes a recurring contact.",
+  "gameplay_tags": [
+    "dialogue",
+    "branch:rhee_deal",
+    "ending_path:burn_it_down",
+    "introduce_npc:councilwoman_rhee",
+    "story_thread:vane_penthouse_codes"
+  ],
+  "asset_requirements": "Rhee's office (clean, modern, municipal); Rhee NPC (sharp, political); no combat."
+}

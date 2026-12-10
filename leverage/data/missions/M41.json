@@ -1,0 +1,120 @@
+{
+  "id": "M41",
+  "title": "The Old Money",
+  "district": "CROWN_SQUARE",
+  "act": 3,
+  "canon_purpose": "Marcus arrives in Crown Square \u2014 old money, marble, glass. Sen. Holloway is the political face of Vane (M31 spare route gives his aide as contact; otherwise harder). Marcus's goal: build leverage on Holloway to get access to Vane's penthouse (M45). Holloway is hosting a campaign fundraiser. Marcus attends (cover: Mags gets him a catering uniform). Social engineering mission: photograph Holloway meeting Vane's lawyer, plant a listening device.",
+  "characters": [
+    "Marcus",
+    "Sen. Holloway",
+    "Holloway's aide (if M31 spare)",
+    "Vane's lawyer",
+    "Mags (cover help)"
+  ],
+  "location": "Crown Square fundraiser venue (Holloway estate)",
+  "min_duration_min": 13,
+  "objectives": [
+    {
+      "id": "obj_arrive_crown_square",
+      "text": "Arrive at Crown Square (interlude I5 transition)",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_mags_cover",
+      "text": "Get catering uniform from Mags (cover)",
+      "requires": [
+        "obj_arrive_crown_square"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_use_aide_contact",
+      "text": "[If M31 spare] Use the Sen. Holloway aide contact for inside access",
+      "requires": [
+        "obj_mags_cover"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_enter_venue",
+      "text": "Enter the fundraiser venue (catering staff entrance)",
+      "requires": [
+        "obj_mags_cover"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_find_holloway",
+      "text": "Find Sen. Holloway on the floor",
+      "requires": [
+        "obj_enter_venue"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_observe_lawyer_meet",
+      "text": "Observe Holloway meeting Vane's lawyer in the side room",
+      "requires": [
+        "obj_find_holloway"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_photograph_meeting",
+      "text": "Photograph the meeting (3 angles)",
+      "requires": [
+        "obj_observe_lawyer_meet"
+      ],
+      "kind": "interact_count",
+      "count": 3
+    },
+    {
+      "id": "obj_plant_bug",
+      "text": "Plant a listening device under the side-room table",
+      "requires": [
+        "obj_photograph_meeting"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_escape_venue",
+      "text": "Escape the venue before the bug is found",
+      "requires": [
+        "obj_plant_bug"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_hear_bug_audio",
+      "text": "Hear the bug audio: Holloway + lawyer discuss Vane's penthouse security protocols",
+      "requires": [
+        "obj_escape_venue"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_arrive_crown_square",
+    "obj_mags_cover",
+    "obj_enter_venue",
+    "obj_find_holloway",
+    "obj_observe_lawyer_meet",
+    "obj_photograph_meeting",
+    "obj_plant_bug",
+    "obj_escape_venue",
+    "obj_hear_bug_audio"
+  ],
+  "branch": null,
+  "persistent_consequence": "Holloway leverage built (Blue Ledger link). Vane penthouse security protocols partially learned (full protocols if M40 spare). M42 unlocks: Councilwoman Rhee offers a back-channel.",
+  "gameplay_tags": [
+    "dialogue",
+    "social_engineering",
+    "introduce_npc:sen_holloway",
+    "introduce_district:crown_square",
+    "blue_ledger_link",
+    "conditional:m31_spare",
+    "story_thread:vane_penthouse_security"
+  ],
+  "asset_requirements": "Fundraiser venue (marble, chandeliers, catering kitchen); Sen. Holloway NPC (polished, political); Vane's lawyer NPC; listening device prop; camera prop; Mags cover uniform."
+}

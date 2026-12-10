@@ -1,0 +1,100 @@
+{
+  "id": "M47",
+  "title": "Reckoning",
+  "district": "CROWN_SQUARE",
+  "act": 3,
+  "canon_purpose": "Marcus chooses his finale path. Two branches: CONFRONT VANE (go to his penthouse, end this) or HUNT THEO (Theo escaped with the ledger if M46 accept; Marcus must find him). The confrontation path is the main Vane finale (M48). The hunt path leads to a different M48 variant \u2014 Marcus confronting Theo instead of Vane, and Vane wins either way.",
+  "characters": [
+    "Marcus",
+    "Theo (if hunt)",
+    "Nina (if M44 forgive, supports Marcus)",
+    "Mags, Mendez, Linh (radio support)"
+  ],
+  "location": "Crown Square \u2014 Marcus's safehouse",
+  "min_duration_min": 9,
+  "objectives": [
+    {
+      "id": "obj_return_safehouse",
+      "text": "Return to the Crown Square safehouse",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_decide_finale_path",
+      "text": "DECIDE: confront Vane or hunt Theo",
+      "requires": [
+        "obj_return_safehouse"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_vane",
+      "text": "[Vane route] Prepare for Vane penthouse assault",
+      "requires": [
+        "obj_decide_finale_path"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_vane_call_nina",
+      "text": "[Vane route, if M44 forgive] Call Nina \u2014 she'll help in the finale",
+      "requires": [
+        "obj_route_vane"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_vane_call_all",
+      "text": "[Vane route] Call all surviving allies \u2014 they'll create distractions during the assault",
+      "requires": [
+        "obj_route_vane"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_hunt",
+      "text": "[Hunt route] Track Theo \u2014 he fled to the Crown Square metro",
+      "requires": [
+        "obj_decide_finale_path"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_route_hunt_find_theo",
+      "text": "[Hunt route] Find Theo at the metro platform",
+      "requires": [
+        "obj_route_hunt"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_route_hunt_dialogue",
+      "text": "[Hunt route] Confront Theo \u2014 he has the ledger",
+      "requires": [
+        "obj_route_hunt_find_theo"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_return_safehouse",
+    "obj_decide_finale_path"
+  ],
+  "branch": {
+    "key": "m47_finale_path",
+    "prompt": "Confront Vane (assault his penthouse; end this; M48 Vane finale) or hunt Theo (the actual debt is his; M48 Theo finale; Vane wins either way)?",
+    "options": {
+      "vane": "Confront Vane. Penthouse assault. M48 = Vane finale. Standard ending selector (Clean Hands / Iron Hand / Burn It Down / Hidden Debt Paid).",
+      "hunt": "Hunt Theo. He fled with the ledger. M48 = Theo finale. Vane wins either way. Hidden Debt Paid ending path (the debt was Theo's)."
+    }
+  },
+  "persistent_consequence": "PERMANENT. m47_finale_path determines M48 variant. Vane route: standard M48 boss fight + 4-way ending selector. Hunt route: M48 Theo confrontation; Hidden Debt Paid ending only. The M46 + M47 combo determines which endings are reachable.",
+  "gameplay_tags": [
+    "branch:finale_path",
+    "PERMANENT",
+    "story_flag:m47_finale_path",
+    "campaign_pivot",
+    "conditional_dialogue:m44_forgive_nina"
+  ],
+  "asset_requirements": "Crown Square safehouse; phone-call UI for allies; metro platform (hunt route); Theo NPC (hunt route)."
+}

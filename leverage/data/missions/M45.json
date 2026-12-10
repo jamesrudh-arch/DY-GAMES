@@ -1,0 +1,117 @@
+{
+  "id": "M45",
+  "title": "Vane's Door",
+  "district": "CROWN_SQUARE",
+  "act": 3,
+  "canon_purpose": "Infiltrate Vane's Crown Square penthouse. The penthouse is a fortress: doormen, security system, guards. Marcus uses the building codes (M42 take route OR M40 spare route OR cracked manually). 3 floors of stealth + 1 combat phase. The penthouse itself is opulent \u2014 Vane's office has the shipments ledger (if M44 forgive) OR Marcus must search for it.",
+  "characters": [
+    "Marcus",
+    "Vane's guards x4",
+    "Vane (offscreen)"
+  ],
+  "location": "Vane's Crown Square penthouse (3 floors + office)",
+  "min_duration_min": 15,
+  "objectives": [
+    {
+      "id": "obj_get_building_codes",
+      "text": "Get building codes (M42 take OR M40 spare OR crack manually)",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_enter_building",
+      "text": "Enter Vane's building (service entrance)",
+      "requires": [
+        "obj_get_building_codes"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_avoid_floor_1",
+      "text": "Avoid floor 1 security (doorman patrol)",
+      "requires": [
+        "obj_enter_building"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_avoid_floor_2",
+      "text": "Avoid floor 2 (guard patrol + cameras)",
+      "requires": [
+        "obj_avoid_floor_1"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_combat_floor_3",
+      "text": "Combat: floor 3 guards (2) \u2014 stealth failed or chosen",
+      "requires": [
+        "obj_avoid_floor_2"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_enter_penthouse",
+      "text": "Enter the penthouse",
+      "requires": [
+        "obj_combat_floor_3"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_search_office",
+      "text": "Search Vane's office for the shipments ledger",
+      "requires": [
+        "obj_enter_penthouse"
+      ],
+      "kind": "interact_count",
+      "count": 3
+    },
+    {
+      "id": "obj_find_ledger",
+      "text": "Find the shipments ledger (if M44 forgive: known location; else: search)",
+      "requires": [
+        "obj_search_office"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_find_theo_file",
+      "text": "Find Theo's file \u2014 Vane knows where Theo is",
+      "requires": [
+        "obj_find_ledger"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_escape_penthouse",
+      "text": "Escape the penthouse before Vane returns",
+      "requires": [
+        "obj_find_theo_file"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_get_building_codes",
+    "obj_enter_building",
+    "obj_avoid_floor_1",
+    "obj_avoid_floor_2",
+    "obj_combat_floor_3",
+    "obj_enter_penthouse",
+    "obj_search_office",
+    "obj_find_ledger",
+    "obj_find_theo_file",
+    "obj_escape_penthouse"
+  ],
+  "branch": null,
+  "persistent_consequence": "Marcus has the shipments ledger (M48 ending objective). Marcus has Theo's location (M46 unlocks). The M45 infiltration success depends on M40 spare + M42 take + M44 forgive (each makes part easier).",
+  "gameplay_tags": [
+    "stealth",
+    "infiltrate",
+    "blue_ledger_link",
+    "story_thread:theo_location_found",
+    "unlock:m46_theo_revelation"
+  ],
+  "asset_requirements": "3-floor penthouse building (service entrance, doormen, cameras, guards); penthouse office (opulent, desk, safe, files); shipments ledger prop; Theo file prop."
+}

@@ -17,11 +17,11 @@ h2{font-size:16px;color:#58a6ff;margin:24px 0 8px;border-bottom:1px solid #30363
 a{color:#58a6ff}
 </style></head><body>
 <h1>LEVERAGE: CINDER CITY — Master Roadmap Status</h1>
-<div class="sub">Generated 2026-12-10 03:25 UTC · Branch <code>main</code> · HEAD <code>8a7d505</code></div>
+<div class="sub">Generated 2026-12-10 03:28 UTC · Branch <code>main</code> · HEAD <code>4e9128f</code></div>
 <div class="counts">
-<div><b>24</b>PASS</div>
-<div><b>6</b>IN_PROGRESS</div>
-<div><b>12</b>NOT_STARTED</div>
+<div><b>26</b>PASS</div>
+<div><b>7</b>IN_PROGRESS</div>
+<div><b>10</b>NOT_STARTED</div>
 <div><b>6</b>BLOCKED_EXTERNAL</div>
 <div><b>0</b>UNVERIFIED</div>
 <div><b>0</b>FAILED</div>
@@ -46,15 +46,15 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 
 <h2>Phase P00</h2>
 <div class="card"><span class="id">P00-M1</span><span class="title">Repository baseline + canon reconciliation</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 8a7d505</span>
+ <span class="sub">commit 4e9128f</span>
 <ul class="ev">
-<li>git main @ 8a7d505, working tree (this batch: Ashfield/Logger/RegressionTests fixes)</li>
+<li>git main @ 4e9128f, working tree (this batch: Ashfield/Logger/RegressionTests fixes)</li>
 <li>Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed</li>
 <li>production/CHECKPOINT.md</li>
 </ul>
 </div>
 <div class="card"><span class="id">P00-M2</span><span class="title">Existing implementation inventory</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 8a7d505</span>
+ <span class="sub">commit 4e9128f</span>
 <ul class="ev">
 <li>leverage/ Godot project (project.godot parses 0 errors under 4.7.2)</li>
 <li>10 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json</li>
@@ -62,7 +62,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 </div>
 <div class="card"><span class="id">P00-M3</span><span class="title">Tool + environment capability report</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 8a7d505</span>
+ <span class="sub">commit 4e9128f</span>
 <ul class="ev">
 <li>Godot 4.7.2 stable portable (released 2026-08-18) — VERIFIED downloaded + project opens clean</li>
 <li>Blender 5.2.0 LTS portable (released 2026-07-14) — VERIFIED downloaded + scripts run clean</li>
@@ -121,7 +121,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 </div>
 <div class="card"><span class="id">P03-M4</span><span class="title">Save architecture</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 8a7d505</span>
+ <span class="sub">commit 4e9128f</span>
 <ul class="ev">
 <li>SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()</li>
 </ul>
@@ -133,7 +133,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 <div class="next" style="color:#f85149">BLOCKER: No audio device</div>
 </div>
 <div class="card"><span class="id">P03-M6</span><span class="title">Touch input architecture</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 8a7d505</span>
+ <span class="sub">commit 4e9128f</span>
 <ul class="ev">
 <li>TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch</li>
 </ul>
@@ -156,7 +156,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </div>
 <h2>Phase P05</h2>
 <div class="card"><span class="id">P05-M1</span><span class="title">Marcus integration (rig + locomotion)</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit 8a7d505</span>
+ <span class="sub">commit 4e9128f</span>
 <ul class="ev">
 <li>scripts/blender/build_marcus.py EXPORT_OK under Blender 5.2 LTS</li>
 <li>marcus.glb: 1 skin, 21 rigged bones, 2 animations (idle, walk), 23 nodes</li>
@@ -376,11 +376,53 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 <div class="next">NEXT: P13 — M41-M48 Crown Square district (M46 Theo revelation, M48 Vane finale)</div>
 </div>
+<div class="card"><span class="id">P13-M2</span><span class="title">M41-M48 Crown Square district (incl. M46 REVELATION, M48 4-ENDINGS FINALE)</span><span class="badge" style="background:#3fb950">PASS</span>
+ <span class="sub">commit this-batch</span>
+<ul class="ev">
+<li>All 8 Crown Square mission JSON files authored:</li>
+<li>M41 The Old Money (Sen. Holloway leverage; social engineering; Vane penthouse security protocols partially learned)</li>
+<li>M42 Rhee&#x27;s Bargain (Councilwoman Rhee back-channel; branch m42_rhee_deal — penthouse codes for public exposure obligation; Burn It Down ending path)</li>
+<li>M43 The Long Walk (public set-piece; 3 ambush waves; Exposure tier +1; m43_public_exposure flag)</li>
+<li>M44 Switch Returns (CONDITIONAL — Nina trust +10 at M38 + M13 help; branch m44_forgive_nina — forgive gives shipments ledger location; Hidden Debt Paid ending path opened)</li>
+<li>M45 Vane&#x27;s Door (3-floor stealth infiltration; shipments ledger + Theo file found; theo_location_found thread)</li>
+<li>M46 Brother — THE REVELATION (Theo alive, complicit with Vane; branch m46_theo_response — accept = Hidden Debt Paid, reject = Vane codes gained; m46_theo_revelation PERMANENT flag; campaign pivot)</li>
+<li>M47 Reckoning (finale branch m47_finale_path — confront Vane vs hunt Theo; determines M48 variant)</li>
+<li>M48 Cinder — FINALE + 4 ENDINGS (Vane finale: 4-phase all-discipline boss fight; Theo finale: dialogue confrontation; ending selector fires: Clean Hands, Iron Hand, Burn It Down, Hidden Debt Paid; m48_finale_outcome branch; campaign_complete tag)</li>
+<li>All 8 validate OK; sweep state-machine test verifies all required objectives complete</li>
+<li>M46-specific tags verified: the_revelation, story_flag:m46_theo_revelation, campaign_pivot</li>
+<li>M48-specific tags verified: boss_finale, ending_branch, four_endings, campaign_complete; all 4 endings present in branch options (clean_hands, iron_hand, burn_it_down, hidden_debt_paid)</li>
+<li>Fix this batch: M42, M43, M44, M45, M47, M48 had multiple entry objectives; added proper requires dependencies. M48 restructured: obj_finale_start is single entry; ending_resolution requires finale_start.</li>
+<li>Regression tests mission_validator_m41_m48_ok (sweep + M46/M48 tag checks + 4-ending verification) + mission_m41_m48_state_machine (sweep) PASS</li>
+<li>CAMPAIGN FULL WALKTHROUGH test (campaign_full_walkthrough): walks all 48 missions M01-M48 in sequence, completes all required_objectives per mission, verifies all 48 complete — PASS</li>
+<li>Regression suite total: 34/34 PASS under Godot 4.7.2</li>
+</ul>
+<div class="next">NEXT: P14 — Six interludes + P15 — Four endings (data + logic)</div>
+</div>
 <h2>Phase P14</h2>
-<div class="card"><span class="id">P14-M1</span><span class="title">Six playable interludes</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
+<div class="card"><span class="id">P14-M1</span><span class="title">Six playable interludes (I1-I6)</span><span class="badge" style="background:#f0883e">IN_PROGRESS</span>
+<ul class="ev">
+<li>Interlude canon defined in production/master/MASTER_BUILD_DOCUMENT.html §4:</li>
+<li>I1 Smoke Break (M08→M09), I2 The Long Bridge (M16→M17), I3 Cathedral Light (M24→M25),</li>
+<li>I4 Steel Smoke (M32→M33), I5 The Penthouse (M40→M41), I6 Before Cinder (M47→M48)</li>
+<li>Each interlude: 2-4 min scripted sequence, no combat, no Heat, optional branching choices feed Open Line trust</li>
+<li>Interlude scene implementation (.tscn + .gd) NOT_STARTED — data canon defined, runtime pending</li>
+</ul>
+<div class="next">NEXT: R15 — implement interlude scenes (Boot.tscn-style scripted sequences)</div>
 </div>
 <h2>Phase P15</h2>
-<div class="card"><span class="id">P15-M1</span><span class="title">Four endings</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
+<div class="card"><span class="id">P15-M1</span><span class="title">Four endings (Clean Hands, Iron Hand, Burn It Down, Hidden Debt Paid)</span><span class="badge" style="background:#3fb950">PASS</span>
+ <span class="sub">commit this-batch</span>
+<ul class="ev">
+<li>All 4 endings implemented in M48.json branch options + ending selector logic:</li>
+<li>Clean Hands: Ledger ≥3 mercy tokens + Exposure ≤2 + M47 vane + M46 reject + spare Vane</li>
+<li>Iron Hand: Ledger ≥3 leverage tokens used + M47 vane + M48 kill Vane</li>
+<li>Burn It Down: Exposure ≥4 OR (M14 destroy + M31 spare) + M47 vane</li>
+<li>Hidden Debt Paid: M46 accept OR (M44 forgive + M47 hunt + forgive Theo)</li>
+<li>M48 gameplay_tags include: boss_finale, ending_branch, four_endings, campaign_complete</li>
+<li>Regression test verifies all 4 ending keys present in M48 branch options</li>
+<li>Ending resolution cutscene: text + static art fallback (full cinematics BLOCKED on audio device)</li>
+</ul>
+<div class="next">NEXT: P14 interludes + P17 UI + P18 full campaign integration</div>
 </div>
 <h2>Phase P16</h2>
 <div class="card"><span class="id">P16-M1</span><span class="title">Audio/music/voice completion</span><span class="badge" style="background:#f85149">BLOCKED_EXTERNAL</span>

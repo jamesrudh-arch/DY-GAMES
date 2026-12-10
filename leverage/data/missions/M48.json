@@ -1,0 +1,137 @@
+{
+  "id": "M48",
+  "title": "Cinder",
+  "district": "CROWN_SQUARE",
+  "act": 3,
+  "canon_purpose": "FINALE. Two variants based on M47. VANE FINALE (M47 vane route): Marcus assaults Vane's penthouse. Boss fight: Augustin Vane himself \u2014 all 5 disciplines available. 4-phase fight (Vane uses each discipline's counter). After the fight, the ending selector fires based on Ledger state + Exposure tier + branch decisions (M14, M21, M23, M31, M38, M46, M47). THEO FINALE (M47 hunt route): Marcus confronts Theo on the metro platform. Theo has the ledger. Dialogue-only finale. Either Marcus forgives (Hidden Debt Paid ending) or executes (Iron Hand ending variant). Vane wins either way in the Theo finale \u2014 the organisation continues under new management.",
+  "characters": [
+    "Marcus",
+    "Augustin Vane (Vane finale)",
+    "Theo (Theo finale)",
+    "Nina (if M44 forgive, Vane finale support)"
+  ],
+  "location": "Vane's penthouse (Vane finale) / Crown Square metro (Theo finale)",
+  "min_duration_min": 20,
+  "objectives": [
+    {
+      "id": "obj_finale_start",
+      "text": "Begin the finale (Vane or Theo, per M47 choice)",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_vane_ally_distractions",
+      "text": "[Vane route] Surviving allies create distractions (Linh, Mendez, Mags, Salim, Yuki/Diego/Pulse conditional)",
+      "requires": [
+        "obj_finale_start"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_vane_phase_1_brawler",
+      "text": "[Vane route] Phase 1: Vane uses Brawler counter \u2014 deplete to 25%",
+      "requires": [
+        "obj_vane_ally_distractions"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_vane_phase_2_kickboxing",
+      "text": "[Vane route] Phase 2: Vane switches to Kickboxing counter",
+      "requires": [
+        "obj_vane_phase_1_brawler"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_vane_phase_3_weapon",
+      "text": "[Vane route] Phase 3: Vane draws a sword (Weapon Fighting)",
+      "requires": [
+        "obj_vane_phase_2_kickboxing"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_vane_phase_4_cornered",
+      "text": "[Vane route] Phase 4: Vane's Cornered Fury \u2014 finish him",
+      "requires": [
+        "obj_vane_phase_3_weapon"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_vane_defeated",
+      "text": "[Vane route] Vane defeated",
+      "requires": [
+        "obj_vane_phase_4_cornered"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_ending_selector",
+      "text": "[Vane route] Ending selector fires based on Ledger + Exposure + branch decisions",
+      "requires": [
+        "obj_vane_defeated"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_hunt_find_theo_metro",
+      "text": "[Hunt route] Find Theo on the metro platform",
+      "requires": [
+        "obj_finale_start"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_hunt_theo_dialogue",
+      "text": "[Hunt route] Confront Theo \u2014 he has the ledger",
+      "requires": [
+        "obj_hunt_find_theo_metro"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_hunt_decide_theo_fate",
+      "text": "[Hunt route] DECIDE: forgive Theo (Hidden Debt Paid) or execute (Iron Hand variant)",
+      "requires": [
+        "obj_hunt_theo_dialogue"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_ending_resolution",
+      "text": "FINALE: ending resolution cutscene",
+      "requires": [
+        "obj_finale_start"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_finale_start",
+    "obj_ending_resolution"
+  ],
+  "branch": {
+    "key": "m48_finale_outcome",
+    "prompt": "M48 ending is determined by accumulated branch decisions and M47 finale path. The selector computes one of: Clean Hands, Iron Hand, Burn It Down, Hidden Debt Paid.",
+    "options": {
+      "clean_hands": "Clean Hands: Ledger \u22653 mercy tokens + Exposure \u22642 + M47 vane + M46 reject + spare Vane. Marcus walks away. Theo lives. Vane organisation fractures.",
+      "iron_hand": "Iron Hand: Ledger \u22653 leverage tokens used + M47 vane + M48 kill Vane. Marcus kills Vane, takes the organisation. Becomes what he hunted.",
+      "burn_it_down": "Burn It Down: Exposure \u22654 OR (M14 destroy + M31 spare) + M47 vane. Marcus burns the Vane network publicly. City underworld collapses.",
+      "hidden_debt_paid": "Hidden Debt Paid: M46 accept OR (M44 forgive + M47 hunt + forgive Theo). The actual debt was Theo's. Marcus chose family. Vane wins."
+    }
+  },
+  "persistent_consequence": "CAMPAIGN COMPLETE. The ending is recorded in the save file as campaign.ending_path. New Game+ unlocks (carries over discipline unlocks but not story flags). The 4 endings are: Clean Hands, Iron Hand, Burn It Down, Hidden Debt Paid. Each ending has a unique outro cutscene (text + static art fallback; full cinematics BLOCKED on audio device).",
+  "gameplay_tags": [
+    "boss_finale",
+    "ending_branch",
+    "cornered_fury_forced",
+    "campaign_complete",
+    "branch:m48_finale_outcome",
+    "conditional:m47_finale_path",
+    "four_endings",
+    "unlock:new_game_plus"
+  ],
+  "asset_requirements": "Vane's penthouse (boss arena, opulent); Vane NPC (final boss, all-discipline); metro platform (hunt route); Theo NPC (hunt route); ending-resolution cutscene (4 variants)."
+}

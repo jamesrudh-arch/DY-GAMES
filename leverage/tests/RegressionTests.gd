@@ -45,6 +45,7 @@ func _ready() -> void:
         _run("mission_validator_m17_m24_ok", _test_mission_validator_m17_m24_ok)
         _run("mission_validator_m25_m32_ok", _test_mission_validator_m25_m32_ok)
         _run("mission_validator_m33_m40_ok", _test_mission_validator_m33_m40_ok)
+        _run("mission_validator_m41_m48_ok", _test_mission_validator_m41_m48_ok)
         _run("mission_validator_rejects_no_entry", _test_mission_validator_rejects)
         _run("mission_state_machine_complete", _test_mission_state_machine)
         _run("mission_m02_state_machine", _test_m02_state_machine)
@@ -58,6 +59,8 @@ func _ready() -> void:
         _run("mission_m17_m24_state_machine", _test_m17_m24_state_machine)
         _run("mission_m25_m32_state_machine", _test_m25_m32_state_machine)
         _run("mission_m33_m40_state_machine", _test_m33_m40_state_machine)
+        _run("mission_m41_m48_state_machine", _test_m41_m48_state_machine)
+        _run("campaign_full_walkthrough", _test_campaign_full_walkthrough)
         _run("heat_incident_distinct_deltas", _test_heat_distinct)
         _run("openline_trust_gating", _test_openline_trust)
         _run("ledger_debt_token", _test_ledger_token)
@@ -543,6 +546,98 @@ func _test_m33_m40_state_machine() -> void:
                         MissionService.complete_objective(o)
                         _assert(MissionService.completed_objectives(mid).has(o), mid + " objective not recorded: " + o)
                 _assert(MissionService.is_mission_complete(mid), mid + " should be complete after all required objectives")
+
+func _test_mission_validator_m41_m48_ok() -> void:
+        # Sweep-validate all 8 Crown Square missions — including M46 REVELATION + M48 4-ENDINGS FINALE
+        var branch_keys := {
+                "M41": null,                          # linear social engineering
+                "M42": "m42_rhee_deal",               # branch (Burn It Down path)
+                "M43": null,                          # linear combat set-piece
+                "M44": "m44_forgive_nina",            # branch (Hidden Debt Paid path)
+                "M45": null,                          # linear stealth
+                "M46": "m46_theo_response",           # THE REVELATION branch
+                "M47": "m47_finale_path",             # finale branch (vane vs hunt)
+                "M48": "m48_finale_outcome"           # 4-ending branch
+        }
+        for mid in ["M41","M42","M43","M44","M45","M46","M47","M48"]:
+                var path: String = "res://data/missions/" + mid + ".json"
+                var f := FileAccess.open(path, FileAccess.READ)
+                _assert(f != null, mid + ".json could not be opened")
+                if f == null: continue
+                var d: Variant = JSON.parse_string(f.get_as_text())
+                f.close()
+                _assert(d != null, mid + ".json could not be parsed")
+                if d == null: continue
+                _assert(MissionService.validate(d) == OK, mid + " should validate OK")
+                var dd: Dictionary = d
+                var expected: Variant = branch_keys[mid]
+                if expected == null:
+                        _assert(dd.get("branch", null) == null, mid + " should have null branch")
+                else:
+                        _assert(dd.has("branch") and dd["branch"].has("key"), mid + " missing branch key")
+                        _assert(dd["branch"]["key"] == expected, mid + " branch key mismatch")
+                _assert(dd["district"] == "CROWN_SQUARE", mid + " should be in CROWN_SQUARE district")
+                _assert(dd.has("canon_purpose") and dd["canon_purpose"].length() > 50, mid + " canon_purpose too short (stub?)")
+                _assert(dd.has("persistent_consequence") and dd["persistent_consequence"].length() > 30, mid + " missing persistent_consequence")
+                # M46-specific: verify THE REVELATION tags
+                if mid == "M46":
+                        _assert(dd["gameplay_tags"].has("the_revelation"), "M46 must tag the_revelation")
+                        _assert(dd["gameplay_tags"].has("story_flag:m46_theo_revelation"), "M46 must set story_flag:m46_theo_revelation")
+                        _assert(dd["gameplay_tags"].has("campaign_pivot"), "M46 must tag campaign_pivot")
+                # M48-specific: verify 4-ending tags
+                if mid == "M48":
+                        _assert(dd["gameplay_tags"].has("boss_finale"), "M48 must tag boss_finale")
+                        _assert(dd["gameplay_tags"].has("ending_branch"), "M48 must tag ending_branch")
+                        _assert(dd["gameplay_tags"].has("four_endings"), "M48 must tag four_endings")
+                        _assert(dd["gameplay_tags"].has("campaign_complete"), "M48 must tag campaign_complete")
+                        # verify the 4 endings are in the branch options
+                        var opts: Dictionary = dd["branch"]["options"]
+                        _assert(opts.has("clean_hands"), "M48 must have clean_hands ending")
+                        _assert(opts.has("iron_hand"), "M48 must have iron_hand ending")
+                        _assert(opts.has("burn_it_down"), "M48 must have burn_it_down ending")
+                        _assert(opts.has("hidden_debt_paid"), "M48 must have hidden_debt_paid ending")
+
+func _test_m41_m48_state_machine() -> void:
+        # Sweep-test all 8 Crown Square missions
+        var mission_required := {
+                "M41": ["obj_arrive_crown_square","obj_mags_cover","obj_enter_venue","obj_find_holloway","obj_observe_lawyer_meet","obj_photograph_meeting","obj_plant_bug","obj_escape_venue","obj_hear_bug_audio"],
+                "M42": ["obj_rhee_call","obj_meet_rhee","obj_hear_rhee_offer","obj_decide_rhee_deal"],
+                "M43": ["obj_walk_to_plaza","obj_meet_intermediary","obj_ambush_wave_1","obj_ambush_wave_2","obj_ambush_wave_3","obj_civilian_reaction","obj_escape_plaza"],
+                "M44": ["obj_nina_calls_again","obj_decide_meet_nina"],
+                "M45": ["obj_get_building_codes","obj_enter_building","obj_avoid_floor_1","obj_avoid_floor_2","obj_combat_floor_3","obj_enter_penthouse","obj_search_office","obj_find_ledger","obj_find_theo_file","obj_escape_penthouse"],
+                "M46": ["obj_go_to_theo_apartment","obj_knock_door","obj_see_theo_alive","obj_hear_theo_confession","obj_theo_pleads","obj_decide_theo_response"],
+                "M47": ["obj_return_safehouse","obj_decide_finale_path"],
+                "M48": ["obj_finale_start","obj_ending_resolution"]
+        }
+        for mid in mission_required.keys():
+                _assert(MissionService.start(mid) == true, "start " + mid + " failed")
+                _assert(MissionService.active_id() == mid, "active not " + mid)
+                for o in mission_required[mid]:
+                        MissionService.complete_objective(o)
+                        _assert(MissionService.completed_objectives(mid).has(o), mid + " objective not recorded: " + o)
+                _assert(MissionService.is_mission_complete(mid), mid + " should be complete after all required objectives")
+
+func _test_campaign_full_walkthrough() -> void:
+        # THE master test: walk all 48 missions in sequence, completing each.
+        # This verifies the entire campaign canon is playable end-to-end.
+        print("  (walking all 48 missions in sequence...)")
+        var completed: int = 0
+        for i in range(1, 49):
+                var mid := "M%02d" % i
+                _assert(MissionService.start(mid) == true, "CAMPAIGN: failed to start " + mid)
+                # for each mission, complete all required objectives
+                var def: Dictionary = MissionService.definition(mid)
+                _assert(def.size() > 0, "CAMPAIGN: " + mid + " definition missing")
+                if def.size() == 0: continue
+                var required: Array = def.get("required_objectives", [])
+                _assert(required.size() > 0, "CAMPAIGN: " + mid + " has no required_objectives")
+                for o in required:
+                        MissionService.complete_objective(o)
+                _assert(MissionService.is_mission_complete(mid), "CAMPAIGN: " + mid + " did not complete")
+                if MissionService.is_mission_complete(mid):
+                        completed += 1
+        _assert(completed == 48, "CAMPAIGN: expected 48 missions complete, got " + str(completed))
+        print("  (campaign complete: %d/48 missions)" % completed)
 
 # ---- HeatService ----
 func _test_heat_distinct() -> void:

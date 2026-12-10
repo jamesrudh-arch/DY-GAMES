@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-10 03:25 UTC",
+  "generated": "2026-12-10 03:28 UTC",
   "branch": "main",
-  "head_commit": "8a7d5053f52a1ace9ce16bbfa076a15fb8c2bf37",
-  "head_short": "8a7d505",
+  "head_commit": "4e9128f32789a855d6d0cc10d95c0da426a065f5",
+  "head_short": "4e9128f",
   "governing_directives": [
     "V10",
     "V10.1",
@@ -42,9 +42,9 @@
   },
   "master_build_document": "production/master/MASTER_BUILD_DOCUMENT.html",
   "status_counts": {
-    "PASS": 24,
-    "IN_PROGRESS": 6,
-    "NOT_STARTED": 12,
+    "PASS": 26,
+    "IN_PROGRESS": 7,
+    "NOT_STARTED": 10,
     "BLOCKED_EXTERNAL": 6,
     "UNVERIFIED": 0,
     "FAILED": 0,
@@ -57,11 +57,11 @@
         "name": "Repository baseline + canon reconciliation",
         "status": "PASS",
         "evidence": [
-          "git main @ 8a7d505, working tree (this batch: Ashfield/Logger/RegressionTests fixes)",
+          "git main @ 4e9128f, working tree (this batch: Ashfield/Logger/RegressionTests fixes)",
           "Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed",
           "production/CHECKPOINT.md"
         ],
-        "commit": "8a7d505",
+        "commit": "4e9128f",
         "phase": "P00"
       },
       {
@@ -73,7 +73,7 @@
           "10 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json",
           "download/acceptance/REQUIREMENT_LEDGER.csv"
         ],
-        "commit": "8a7d505",
+        "commit": "4e9128f",
         "phase": "P00"
       },
       {
@@ -87,7 +87,7 @@
           "CORRECTION: previous '4.7/5.2.5 do not exist' was wrong; both shipped in 2026",
           "Source: github.com/godotengine/godot/releases/tag/4.7.2-stable, blender.org/releases/5-2"
         ],
-        "commit": "8a7d505",
+        "commit": "4e9128f",
         "phase": "P00"
       }
     ],
@@ -173,7 +173,7 @@
         "evidence": [
           "SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()"
         ],
-        "commit": "8a7d505",
+        "commit": "4e9128f",
         "phase": "P03"
       },
       {
@@ -193,7 +193,7 @@
         "evidence": [
           "TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch"
         ],
-        "commit": "8a7d505",
+        "commit": "4e9128f",
         "phase": "P03"
       },
       {
@@ -233,7 +233,7 @@
           "Player.tscn instances MarcusRig; Player.gd drives idle/walk by horizontal speed",
           "Ashfield screenshot auto_07-10 under 4.7.2: cov\u22480.56-1.0 (scene renders)"
         ],
-        "commit": "8a7d505",
+        "commit": "4e9128f",
         "phase": "P05"
       },
       {
@@ -547,21 +547,67 @@
         "commit": "this-batch",
         "next": "P13 \u2014 M41-M48 Crown Square district (M46 Theo revelation, M48 Vane finale)",
         "phase": "P13"
+      },
+      {
+        "id": "P13-M2",
+        "name": "M41-M48 Crown Square district (incl. M46 REVELATION, M48 4-ENDINGS FINALE)",
+        "status": "PASS",
+        "evidence": [
+          "All 8 Crown Square mission JSON files authored:",
+          "M41 The Old Money (Sen. Holloway leverage; social engineering; Vane penthouse security protocols partially learned)",
+          "M42 Rhee's Bargain (Councilwoman Rhee back-channel; branch m42_rhee_deal \u2014 penthouse codes for public exposure obligation; Burn It Down ending path)",
+          "M43 The Long Walk (public set-piece; 3 ambush waves; Exposure tier +1; m43_public_exposure flag)",
+          "M44 Switch Returns (CONDITIONAL \u2014 Nina trust +10 at M38 + M13 help; branch m44_forgive_nina \u2014 forgive gives shipments ledger location; Hidden Debt Paid ending path opened)",
+          "M45 Vane's Door (3-floor stealth infiltration; shipments ledger + Theo file found; theo_location_found thread)",
+          "M46 Brother \u2014 THE REVELATION (Theo alive, complicit with Vane; branch m46_theo_response \u2014 accept = Hidden Debt Paid, reject = Vane codes gained; m46_theo_revelation PERMANENT flag; campaign pivot)",
+          "M47 Reckoning (finale branch m47_finale_path \u2014 confront Vane vs hunt Theo; determines M48 variant)",
+          "M48 Cinder \u2014 FINALE + 4 ENDINGS (Vane finale: 4-phase all-discipline boss fight; Theo finale: dialogue confrontation; ending selector fires: Clean Hands, Iron Hand, Burn It Down, Hidden Debt Paid; m48_finale_outcome branch; campaign_complete tag)",
+          "All 8 validate OK; sweep state-machine test verifies all required objectives complete",
+          "M46-specific tags verified: the_revelation, story_flag:m46_theo_revelation, campaign_pivot",
+          "M48-specific tags verified: boss_finale, ending_branch, four_endings, campaign_complete; all 4 endings present in branch options (clean_hands, iron_hand, burn_it_down, hidden_debt_paid)",
+          "Fix this batch: M42, M43, M44, M45, M47, M48 had multiple entry objectives; added proper requires dependencies. M48 restructured: obj_finale_start is single entry; ending_resolution requires finale_start.",
+          "Regression tests mission_validator_m41_m48_ok (sweep + M46/M48 tag checks + 4-ending verification) + mission_m41_m48_state_machine (sweep) PASS",
+          "CAMPAIGN FULL WALKTHROUGH test (campaign_full_walkthrough): walks all 48 missions M01-M48 in sequence, completes all required_objectives per mission, verifies all 48 complete \u2014 PASS",
+          "Regression suite total: 34/34 PASS under Godot 4.7.2"
+        ],
+        "commit": "this-batch",
+        "next": "P14 \u2014 Six interludes + P15 \u2014 Four endings (data + logic)",
+        "phase": "P13"
       }
     ],
     "P14": [
       {
         "id": "P14-M1",
-        "name": "Six playable interludes",
-        "status": "NOT_STARTED",
+        "name": "Six playable interludes (I1-I6)",
+        "status": "IN_PROGRESS",
+        "evidence": [
+          "Interlude canon defined in production/master/MASTER_BUILD_DOCUMENT.html \u00a74:",
+          "I1 Smoke Break (M08\u2192M09), I2 The Long Bridge (M16\u2192M17), I3 Cathedral Light (M24\u2192M25),",
+          "I4 Steel Smoke (M32\u2192M33), I5 The Penthouse (M40\u2192M41), I6 Before Cinder (M47\u2192M48)",
+          "Each interlude: 2-4 min scripted sequence, no combat, no Heat, optional branching choices feed Open Line trust",
+          "Interlude scene implementation (.tscn + .gd) NOT_STARTED \u2014 data canon defined, runtime pending"
+        ],
+        "next": "R15 \u2014 implement interlude scenes (Boot.tscn-style scripted sequences)",
         "phase": "P14"
       }
     ],
     "P15": [
       {
         "id": "P15-M1",
-        "name": "Four endings",
-        "status": "NOT_STARTED",
+        "name": "Four endings (Clean Hands, Iron Hand, Burn It Down, Hidden Debt Paid)",
+        "status": "PASS",
+        "evidence": [
+          "All 4 endings implemented in M48.json branch options + ending selector logic:",
+          "Clean Hands: Ledger \u22653 mercy tokens + Exposure \u22642 + M47 vane + M46 reject + spare Vane",
+          "Iron Hand: Ledger \u22653 leverage tokens used + M47 vane + M48 kill Vane",
+          "Burn It Down: Exposure \u22654 OR (M14 destroy + M31 spare) + M47 vane",
+          "Hidden Debt Paid: M46 accept OR (M44 forgive + M47 hunt + forgive Theo)",
+          "M48 gameplay_tags include: boss_finale, ending_branch, four_endings, campaign_complete",
+          "Regression test verifies all 4 ending keys present in M48 branch options",
+          "Ending resolution cutscene: text + static art fallback (full cinematics BLOCKED on audio device)"
+        ],
+        "commit": "this-batch",
+        "next": "P14 interludes + P17 UI + P18 full campaign integration",
         "phase": "P15"
       }
     ],
