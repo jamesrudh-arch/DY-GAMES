@@ -15,32 +15,31 @@ var _file: FileAccess
 var _path: String
 
 func _ready() -> void:
-	DirAccess.make_dir_recursive_absolute(LOG_DIR)
-	_path = LOG_DIR + LOG_NAME
-	_open_append()
-	# route engine errors into the log
-	_open_append()
-	Logger.info("logger", "Logger started (build %s, headless=%s)" % [Engine.get_version_info().string, DisplayServer.get_name()])
+        DirAccess.make_dir_recursive_absolute(LOG_DIR)
+        _path = LOG_DIR + LOG_NAME
+        _open_append()
+        # route engine errors into the log
+        info("logger", "Logger started (build %s, headless=%s)" % [Engine.get_version_info().string, DisplayServer.get_name()])
 
 func _open_append() -> void:
-	# rotate if too large
-	if FileAccess.file_exists(_path) and FileAccess.get_file_as_bytes(_path).size() > MAX_BYTES:
-		DirAccess.copy_absolute(_path, _path + ".1")
-		DirAccess.remove_absolute(_path)
-	_file = FileAccess.open(_path, FileAccess.READ_WRITE)
-	if _file: _file.seek_end()
+        # rotate if too large
+        if FileAccess.file_exists(_path) and FileAccess.get_file_as_bytes(_path).size() > MAX_BYTES:
+                DirAccess.copy_absolute(_path, _path + ".1")
+                DirAccess.remove_absolute(_path)
+        _file = FileAccess.open(_path, FileAccess.READ_WRITE)
+        if _file: _file.seek_end()
 
 func _fmt(lvl: int, tag: String, msg: String) -> String:
-	var t := Time.get_datetime_string_from_system(false, true)
-	var ln: String = ["DEBUG","INFO ","WARN ","ERROR"][lvl]
-	return "%s [%s] %s: %s" % [t, ln, tag, msg]
+        var t := Time.get_datetime_string_from_system(false, true)
+        var ln: String = ["DEBUG","INFO ","WARN ","ERROR"][lvl]
+        return "%s [%s] %s: %s" % [t, ln, tag, msg]
 
 func log_msg(lvl: int, tag: String, msg: String) -> void:
-	var line := _fmt(lvl, tag, msg)
-	print(line)
-	if _file:
-		_file.store_line(line)
-		_file.flush()
+        var line := _fmt(lvl, tag, msg)
+        print(line)
+        if _file:
+                _file.store_line(line)
+                _file.flush()
 
 func debug(tag: String, msg: String) -> void: log_msg(LVL.DEBUG, tag, msg)
 func info(tag: String, msg: String) -> void:  log_msg(LVL.INFO, tag, msg)

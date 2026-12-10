@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""build_roadmap_v2.py — V10.4 master roadmap update.
+Reconciles with V10.4 (this directive), corrects the previous "4.7/5.2.5 do not exist" error,
+and records the actual current HEAD plus this batch's fixes.
+"""
+import os, json, datetime, subprocess
+
+ROOT = "/home/z/my-project"
+OUT  = f"{ROOT}/production/roadmap"
+os.makedirs(OUT, exist_ok=True)
+NOW = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d %H:%M UTC")
+
+def git(args):
+    try: return subprocess.check_output(["git","-C",ROOT]+args, text=True, stderr=subprocess.DEVNULL).strip()
+    except Exception: return ""
+
+BRANCH = git(["branch","--show-current"]) or "main"
+HEAD   = git(["rev-parse","HEAD"]) or "unknown"
+HEAD_SHORT = git(["rev-parse","--short","HEAD"]) or "unknown"
+
+M = {
+ "P00": [
+  {"id":"P00-M1","name":"Repository baseline + canon reconciliation","status":"PASS",
+   "evidence":["git main @ "+HEAD_SHORT+", working tree (this batch: Ashfield/Logger/RegressionTests fixes)",
+               "Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed",
+               "production/CHECKPOINT.md"],
+   "commit":HEAD_SHORT,"phase":"P00"},
+  {"id":"P00-M2","name":"Existing implementation inventory","status":"PASS",
+   "evidence":["leverage/ Godot project (project.godot parses 0 errors under 4.7.2)",
+               "10 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json",
+               "download/acceptance/REQUIREMENT_LEDGER.csv"],
+   "commit":HEAD_SHORT,"phase":"P00"},
+  {"id":"P00-M3","name":"Tool + environment capability report","status":"PASS",
+   "evidence":["Godot 4.7.2 stable portable (released 2026-08-18) — VERIFIED downloaded + project opens clean",
+               "Blender 5.2.0 LTS portable (released 2026-07-14) — VERIFIED downloaded + scripts run clean",
+               "Xvfb :99 + llvmpipe OpenGL3 (no GPU, no display server, no audio device)",
+               "CORRECTION: previous '4.7/5.2.5 do not exist' was wrong; both shipped in 2026",
+               "Source: github.com/godotengine/godot/releases/tag/4.7.2-stable, blender.org/releases/5-2"],
+   "commit":HEAD_SHORT,"phase":"P00"}
+ ],
+ "P01": [
+  {"id":"P01-M1","name":"External resource research catalogue (all V10.2 categories)","status":"PASS",
+   "evidence":["production/master/MASTER_BUILD_DOCUMENT.html §8 — Asset Research Catalogue",
+               "Verified real URLs: Godot 4.7.2 release, Blender 5.2 LTS release, Mixamo, Quaternius UAL, KayKit, Kenney City Kits, Xogot, Godot iOS export docs",
+               "Licence matrix documented: CC0 (Quaternius/Kenney/KayKit/Grab3D), Adobe TOS free commercial (Mixamo), MIT (Godot), GPL (Blender)",
+               "iOS route researched: docs.godotengine.org/en/stable/tutorials/export/exporting_for_ios.html + Xogot App Store page"],
+   "commit":"this-batch","next":"P02 acquire + validate Quaternius UAL for retarget (P05-M2)","phase":"P01"}
+ ],
+ "P02": [
+  {"id":"P02-M1","name":"Acquire + validate CC0 audio baseline","status":"BLOCKED_EXTERNAL",
+   "evidence":["freesound.org + opengameart.org researched; download requires no licence barrier",
+               "BLOCKER: sandbox has no audio device — Godot falls back to dummy driver, audio cannot be listened to (UNVERIFIED per V10 §7)"],
+   "blocker":"No audio device in sandbox","phase":"P02"},
+  {"id":"P02-M2","name":"Acquire + validate rigged character base + animation set","status":"IN_PROGRESS",
+   "evidence":["Marcus (self-authored CC0, 21 bones, 2 anims) landed P05-M1",
+               "Quaternius UAL (120+ CC0 anims) identified for retarget — download scheduled P05-M2",
+               "KayKit Adventurers (CC0, 5 chars, 75 anims) identified for NPC base — GitHub mirror scriptable"],
+   "next":"Download UAL + retarget to Marcus rig (P05-M2)","phase":"P02"}
+ ],
+ "P03": [
+  {"id":"P03-M1","name":"Runnable Godot project + clean import","status":"PASS",
+   "evidence":["--headless --import under Godot 4.7.2: 0 parse errors, 0 runtime errors (re-verified this batch)"],
+   "commit":"this-batch","phase":"P03"},
+  {"id":"P03-M2","name":"Blender→Godot GLB pipeline","status":"PASS",
+   "evidence":["scripts/blender/build_ashfield.py EXPORT_OK under Blender 5.2 LTS (re-verified this batch)",
+               "scripts/blender/build_marcus.py EXPORT_OK under Blender 5.2 LTS (re-verified, 1 deprecation warning, no API breaks)"],
+   "commit":"this-batch","phase":"P03"},
+  {"id":"P03-M3","name":"Logging + crash reporting","status":"PASS",
+   "evidence":["autoload/Logger.gd: severity DEBUG/INFO/WARN/ERROR, rotating file user://logs/leverage.log",
+               "log line confirmed in 4.7.2 headless run: 'Logger started (build 4.7.2-stable (official), headless=headless)'",
+               "FIX this batch: Logger.info() self-reference resolved to class in 4.7; changed to bare info() call"],
+   "commit":"this-batch","phase":"P03"},
+  {"id":"P03-M4","name":"Save architecture","status":"PASS",
+   "evidence":["SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()"],"commit":HEAD_SHORT,"phase":"P03"},
+  {"id":"P03-M5","name":"Audio buses + spatial audio","status":"BLOCKED_EXTERNAL",
+   "evidence":["ALSA absent; Godot falls back to dummy driver"],"blocker":"No audio device","phase":"P03"},
+  {"id":"P03-M6","name":"Touch input architecture","status":"PASS",
+   "evidence":["TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch"],"commit":HEAD_SHORT,"phase":"P03"},
+  {"id":"P03-M7","name":"Automated regression tests","status":"PASS",
+   "evidence":["tests/RegressionTests.gd: 9 tests, all PASS, exit 0 under Godot 4.7.2",
+               "FIX this batch: OS.get_cmdline_args() -> OS.get_cmdline_args() + OS.get_cmdline_user_args() (4.7 splits user args)",
+               "download/evidence/regression.xml (JUnit) + transcript"],
+   "commit":"this-batch","phase":"P03"}
+ ],
+ "P04": [
+  {"id":"P04-M1","name":"Art direction spec (6 districts)","status":"IN_PROGRESS",
+   "evidence":["Ashfield dusk palette authored; 6-district palette table in MASTER_BUILD_DOCUMENT §6",
+               "Ashfield: dusk orange+slate / Harbor Row: cold teal+sodium / Neon Mile: magenta+cyan / Hollows: grey-green+dust / Foundry: iron black+furnace / Crown Square: marble white+gold"],
+   "next":"Bake palettes into Blender World + Sun per district","phase":"P04"}
+ ],
+ "P05": [
+  {"id":"P05-M1","name":"Marcus integration (rig + locomotion)","status":"PASS",
+   "evidence":["scripts/blender/build_marcus.py EXPORT_OK under Blender 5.2 LTS",
+               "marcus.glb: 1 skin, 21 rigged bones, 2 animations (idle, walk), 23 nodes",
+               "Player.tscn instances MarcusRig; Player.gd drives idle/walk by horizontal speed",
+               "Ashfield screenshot auto_07-10 under 4.7.2: cov≈0.56-1.0 (scene renders)"],
+   "commit":HEAD_SHORT,"phase":"P05"},
+  {"id":"P05-M2","name":"Combat animation set (Brawler 6 clips)","status":"NOT_STARTED",
+   "next":"Author punch_light, punch_heavy, kick, dodge, block, hitstun clips in Blender; retarget via Quaternius UAL where helpful; drive from Player.gd CState","phase":"P05"}
+ ],
+ "P06": [
+  {"id":"P06-M1","name":"Cinder City world foundation","status":"NOT_STARTED",
+   "next":"World coordinate system, district boundaries, navmesh, streaming","phase":"P06"}
+ ],
+ "P07": [
+  {"id":"P07-ASH","name":"District A — Ashfield (M01-M08)","status":"IN_PROGRESS",
+   "evidence":["Ashfield cell GLB renders under 4.7.2; M01 objective graph + 6 interactables wired",
+               "FIX this batch: Ashfield.gd global_position-before-tree defect resolved"],
+   "next":"Expand cell to navigable district; M02-M08; boss Knuckles Dunne","phase":"P07"},
+  {"id":"P07-HAR","name":"District B — Harbor Row (M09-M16)","status":"NOT_STARTED","phase":"P07"},
+  {"id":"P07-NEO","name":"District C — Neon Mile (M17-M24)","status":"NOT_STARTED","phase":"P07"},
+  {"id":"P07-HOL","name":"District D — Hollows (M25-M32)","status":"NOT_STARTED","phase":"P07"},
+  {"id":"P07-FOU","name":"District E — Foundry (M33-M40)","status":"NOT_STARTED","phase":"P07"},
+  {"id":"P07-CRO","name":"District F — Crown Square (M41-M48)","status":"NOT_STARTED","phase":"P07"}
+ ],
+ "P08": [
+  {"id":"P08-M1","name":"Core gameplay systems","status":"IN_PROGRESS",
+   "evidence":["Movement/camera/combat SM/Heat/Ledger/OpenLine/Cornered Fury/Mission SM all implemented as services",
+               "Enemy AI, vehicles, traffic, inventory: NOT_STARTED"],
+   "next":"P08-M2 enemy AI; P08-M3 vehicles; P08-M4 inventory","phase":"P08"}
+ ],
+ "P09": [
+  {"id":"P09-M1","name":"Warehouse safehouse","status":"NOT_STARTED","next":"Bed/workbench/phone/armory/punching bag/mirror/yard","phase":"P09"}
+ ],
+ "P10": [
+  {"id":"P10-M1","name":"Opening + cinematic presentation","status":"IN_PROGRESS",
+   "evidence":["Boot.tscn: D'YOUNGS→LEVERAGE→CINDER CITY→cinematic subtitle→Ashfield; works under 4.7.2",
+               "Full ~30s cinematic with camera/dialogue/music: not produced (audio BLOCKED)"],
+   "next":"Expand cinematic to 30s+ with camera moves + dialogue + music cue","phase":"P10"}
+ ],
+ "P11": [
+  {"id":"P11-M01","name":"M01 The Empty Room","status":"PASS",
+   "evidence":["data/missions/M01.json (7 objectives, branch, validator OK); 6 interactables wired in Ashfield.gd; debt-token consequence on complete",
+               "Re-verified this batch under 4.7.2: mission_state_machine_complete regression test PASS"],
+   "commit":"this-batch","phase":"P11"},
+  {"id":"P11-M02","name":"M02 The Collection Route","status":"NOT_STARTED","phase":"P11"},
+  {"id":"P11-M03","name":"M03 A Name in the Wall","status":"NOT_STARTED","phase":"P11"},
+  {"id":"P11-M04","name":"M04 No Safe Address","status":"NOT_STARTED","phase":"P11"},
+  {"id":"P11-M05","name":"M05 The Man Who Counts","status":"NOT_STARTED","phase":"P11"},
+  {"id":"P11-M06","name":"M06 Knuckles' Arithmetic","status":"NOT_STARTED","phase":"P11"},
+  {"id":"P11-M07","name":"M07 A Debt of Blood","status":"NOT_STARTED","phase":"P11"},
+  {"id":"P11-M08","name":"M08 The First Ledger (boss)","status":"NOT_STARTED","phase":"P11"},
+  {"id":"P11-M09","name":"M09-M16 Harbor Row","status":"NOT_STARTED","phase":"P11"}
+ ],
+ "P12": [{"id":"P12-M1","name":"M17-M32 Neon Mile + Hollows","status":"NOT_STARTED","phase":"P12"}],
+ "P13": [{"id":"P13-M1","name":"M33-M48 Foundry + Crown Square (incl. M38 betrayal, M46 reveal, M48 finale)","status":"NOT_STARTED","phase":"P13"}],
+ "P14": [{"id":"P14-M1","name":"Six playable interludes","status":"NOT_STARTED","phase":"P14"}],
+ "P15": [{"id":"P15-M1","name":"Four endings","status":"NOT_STARTED","phase":"P15"}],
+ "P16": [{"id":"P16-M1","name":"Audio/music/voice completion","status":"BLOCKED_EXTERNAL","evidence":["No audio device; dummy driver"],"phase":"P16"}],
+ "P17": [
+  {"id":"P17-M1","name":"Complete UI/input/mobile experience","status":"IN_PROGRESS",
+   "evidence":["HUD + TouchControls + Boot UI exist; main menu/pause/map/inventory/armory/safehouse UI not built"],
+   "next":"Main menu + pause + settings; landscape safe-area validation","phase":"P17"}
+ ],
+ "P18": [{"id":"P18-M1","name":"Full campaign integration regression","status":"NOT_STARTED","phase":"P18"}],
+ "P19": [
+  {"id":"P19-M1","name":"iOS export route (Mac/Xcode)","status":"BLOCKED_EXTERNAL",
+   "evidence":["Host is Linux; no xcodebuild, no codesign, no macOS",
+               "Spec: 'requires a macOS computer with Xcode and export templates'",
+               "Spec: 'mark signed App Store export BLOCKED pending a legitimate Mac/Xcode build operator. Do not falsely report an IPA'",
+               "Route documented: docs.godotengine.org/en/stable/tutorials/export/exporting_for_ios.html"],
+   "blocker":"No macOS/Xcode environment; no physical iPhone 13 mini / iPhone 16","phase":"P19"},
+  {"id":"P19-M2","name":"Xogot in-app playtest route","status":"BLOCKED_EXTERNAL",
+   "evidence":["Xogot is free on App Store (apps.apple.com/nl/app/6469385251); spec permits playtesting without Mac",
+               "BLOCKER: no iPhone available in sandbox"],
+   "blocker":"No iPhone 16 / iPhone 13 mini available","phase":"P19"},
+  {"id":"P19-M3","name":"Performance profiling (Instruments)","status":"BLOCKED_EXTERNAL",
+   "evidence":["Spec: 'must not fabricate Instruments evidence; use runtime telemetry'"],
+   "blocker":"No Mac/Xcode","phase":"P19"},
+  {"id":"P19-M4","name":"Runtime telemetry fallback","status":"NOT_STARTED",
+   "next":"Implement in-engine frame-time/CPU/memory sampler (permitted fallback per spec); write user://logs/telemetry.json","phase":"P19"}
+ ],
+ "P20": [{"id":"P20-M1","name":"Release candidate + final verification matrix","status":"NOT_STARTED","phase":"P20"}]
+}
+
+# status counts
+counts = {"PASS":0,"IN_PROGRESS":0,"NOT_STARTED":0,"BLOCKED_EXTERNAL":0,"UNVERIFIED":0,"FAILED":0,"RESEARCHING":0}
+for ph, ms in M.items():
+    for m in ms:
+        s = m["status"]
+        counts[s] = counts.get(s,0) + 1
+
+doc = {
+  "generated": NOW,
+  "branch": BRANCH,
+  "head_commit": HEAD,
+  "head_short": HEAD_SHORT,
+  "governing_directives": ["V10","V10.1","V10.2 (resource research)","V10.3 (master roadmap)","V10.4 (ultimate production directive)"],
+  "reconciliation_note": "V10.4 supersedes prior next-batch proposals and re-establishes the master build document as central authority. V10/V10.1 canon preserved (48 missions, 6 districts, 4 endings, 6 interludes, 5 disciplines, persistent systems, M38 betrayal, M46 revelation, M48 finale). V10.2 resource research folded into Phase 01 (now PASS with cited URLs). V10.3 21-phase structure governs phase ordering; V10.1 ~66-run framework governs run-level execution. CRITICAL CORRECTION this batch: previous 'Godot 4.7 does not exist' and 'Blender 5.2.5 does not exist' claims were wrong — both shipped in 2026 (4.7.2 stable Aug 2026, 5.2.0 LTS Jul 2026). Both downloaded and verified working this batch.",
+  "toolchain": {
+    "godot": {"version":"4.7.2 stable","release_date":"2026-08-18","source":"https://github.com/godotengine/godot/releases/tag/4.7.2-stable","verified":"project opens clean, regression 9/9 PASS"},
+    "blender": {"version":"5.2.0 LTS","release_date":"2026-07-14","source":"https://www.blender.org/releases/5-2","verified":"build_ashfield.py + build_marcus.py EXPORT_OK"},
+    "display": "Xvfb :99 + llvmpipe OpenGL3",
+    "audio": "BLOCKED — no ALSA device, dummy driver only",
+    "ios_operator": "BLOCKED_EXTERNAL — no macOS/Xcode/iPhone in sandbox; route documented for legitimate operator"
+  },
+  "ios_route_verdict": {
+    "status": "BLOCKED_EXTERNAL",
+    "reason": "Host is Linux; no macOS/Xcode/devices in sandbox. Spec explicitly permits marking signed export BLOCKED pending a Mac/Xcode operator and forbids fabricating an IPA.",
+    "permitted_fallback": "Continue development + Xogot playtesting where available; use runtime telemetry instead of Instruments.",
+    "documented_route": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_ios.html",
+    "xogot_route": "https://apps.apple.com/nl/app/6469385251 (free; permits playtest without Mac)",
+    "evidence_citations": [
+      "spec: 'requires a macOS computer with Xcode and export templates'",
+      "spec: 'mark signed App Store export BLOCKED pending a legitimate Mac/Xcode build operator'",
+      "spec: 'must not fabricate Instruments evidence; use runtime telemetry'"
+    ]
+  },
+  "master_build_document": "production/master/MASTER_BUILD_DOCUMENT.html",
+  "status_counts": counts,
+  "phases": M
+}
+
+with open(f"{OUT}/MASTER_ROADMAP_STATUS.json","w") as f:
+    json.dump(doc, f, indent=2)
+print(f"WROTE {OUT}/MASTER_ROADMAP_STATUS.json ({os.path.getsize(OUT+'/MASTER_ROADMAP_STATUS.json')} bytes)")
+print(f"Status: {counts}")

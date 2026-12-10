@@ -1,6 +1,6 @@
 ; Engine configuration file for LEVERAGE: CINDER CITY
-; D'YOUNGS GAMES · V10 implementation
-; Engine: Godot 4.3 stable (spec called for 4.7; 4.7 does not exist as a release — see STATE.md)
+; D'YOUNGS GAMES · V10 production
+; Engine: Godot 4.7.2 stable (released 2026-08-18) — verified working this project
 
 config_version=5
 
@@ -8,7 +8,7 @@ config_version=5
 config/name="LEVERAGE: CINDER CITY"
 config/description="D'YOUNGS GAMES — Everybody has something on you."
 run/main_scene="res://scenes/Boot.tscn"
-config/features=PackedStringArray("4.3","Forward Plus")
+config/features=PackedStringArray("4.7","Forward Plus")
 config/icon="res://assets/textures/icon.png"
 
 [autoload]

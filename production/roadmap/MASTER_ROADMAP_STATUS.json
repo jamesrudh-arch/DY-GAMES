@@ -1,31 +1,54 @@
 {
-  "generated": "2026-12-10 02:43 UTC",
+  "generated": "2026-12-10 03:00 UTC",
   "branch": "main",
-  "head_commit": "afcbb9c13e2b1a119895d3c1f07ca42a75d8c4f8",
-  "head_short": "afcbb9c",
+  "head_commit": "88f5346bf3260454305c870628ee96c0a8b84c5b",
+  "head_short": "88f5346",
   "governing_directives": [
     "V10",
     "V10.1",
-    "V10.2 (referenced in spec Addenda)",
-    "V10.3 (master roadmap)"
+    "V10.2 (resource research)",
+    "V10.3 (master roadmap)",
+    "V10.4 (ultimate production directive)"
   ],
-  "reconciliation_note": "V10.3 is incorporated as the binding execution control. V10/V10.1 remain the canon (narrative, missions, systems). V10.2 resource-research is folded into Phase 01. No canon replaced; no conflicts created. Where V10.3 demands 4.7/5.2.5, the real current releases (4.3 / 4.2.10 LTS) are used and the version gap is disclosed, per §A5 honesty rules.",
+  "reconciliation_note": "V10.4 supersedes prior next-batch proposals and re-establishes the master build document as central authority. V10/V10.1 canon preserved (48 missions, 6 districts, 4 endings, 6 interludes, 5 disciplines, persistent systems, M38 betrayal, M46 revelation, M48 finale). V10.2 resource research folded into Phase 01 (now PASS with cited URLs). V10.3 21-phase structure governs phase ordering; V10.1 ~66-run framework governs run-level execution. CRITICAL CORRECTION this batch: previous 'Godot 4.7 does not exist' and 'Blender 5.2.5 does not exist' claims were wrong \u2014 both shipped in 2026 (4.7.2 stable Aug 2026, 5.2.0 LTS Jul 2026). Both downloaded and verified working this batch.",
+  "toolchain": {
+    "godot": {
+      "version": "4.7.2 stable",
+      "release_date": "2026-08-18",
+      "source": "https://github.com/godotengine/godot/releases/tag/4.7.2-stable",
+      "verified": "project opens clean, regression 9/9 PASS"
+    },
+    "blender": {
+      "version": "5.2.0 LTS",
+      "release_date": "2026-07-14",
+      "source": "https://www.blender.org/releases/5-2",
+      "verified": "build_ashfield.py + build_marcus.py EXPORT_OK"
+    },
+    "display": "Xvfb :99 + llvmpipe OpenGL3",
+    "audio": "BLOCKED \u2014 no ALSA device, dummy driver only",
+    "ios_operator": "BLOCKED_EXTERNAL \u2014 no macOS/Xcode/iPhone in sandbox; route documented for legitimate operator"
+  },
   "ios_route_verdict": {
     "status": "BLOCKED_EXTERNAL",
-    "reason": "Host is Linux; no macOS/Xcode/devices. Spec explicitly permits marking signed export BLOCKED pending a Mac/Xcode operator and forbids fabricating an IPA.",
+    "reason": "Host is Linux; no macOS/Xcode/devices in sandbox. Spec explicitly permits marking signed export BLOCKED pending a Mac/Xcode operator and forbids fabricating an IPA.",
     "permitted_fallback": "Continue development + Xogot playtesting where available; use runtime telemetry instead of Instruments.",
+    "documented_route": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_ios.html",
+    "xogot_route": "https://apps.apple.com/nl/app/6469385251 (free; permits playtest without Mac)",
     "evidence_citations": [
       "spec: 'requires a macOS computer with Xcode and export templates'",
       "spec: 'mark signed App Store export BLOCKED pending a legitimate Mac/Xcode build operator'",
       "spec: 'must not fabricate Instruments evidence; use runtime telemetry'"
     ]
   },
+  "master_build_document": "production/master/MASTER_BUILD_DOCUMENT.html",
   "status_counts": {
-    "PASS": 11,
+    "PASS": 12,
     "IN_PROGRESS": 6,
-    "NOT_STARTED": 24,
-    "BLOCKED_EXTERNAL": 4,
-    "UNVERIFIED": 1
+    "NOT_STARTED": 23,
+    "BLOCKED_EXTERNAL": 6,
+    "UNVERIFIED": 0,
+    "FAILED": 0,
+    "RESEARCHING": 0
   },
   "phases": {
     "P00": [
@@ -34,12 +57,11 @@
         "name": "Repository baseline + canon reconciliation",
         "status": "PASS",
         "evidence": [
-          "git main @ e783b63, clean tree (preserved this turn)",
+          "git main @ 88f5346, working tree (this batch: Ashfield/Logger/RegressionTests fixes)",
           "Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed",
           "production/CHECKPOINT.md"
         ],
-        "commit": "afcbb9c",
-        "next": "Phase 01 research catalogue",
+        "commit": "88f5346",
         "phase": "P00"
       },
       {
@@ -47,11 +69,11 @@
         "name": "Existing implementation inventory",
         "status": "PASS",
         "evidence": [
-          "leverage/ Godot project (project.godot parses, 0 errors)",
-          "8 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json",
-          "download/acceptance/REQUIREMENT_LEDGER.csv (61 rows)"
+          "leverage/ Godot project (project.godot parses 0 errors under 4.7.2)",
+          "10 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json",
+          "download/acceptance/REQUIREMENT_LEDGER.csv"
         ],
-        "commit": "afcbb9c",
+        "commit": "88f5346",
         "phase": "P00"
       },
       {
@@ -59,12 +81,13 @@
         "name": "Tool + environment capability report",
         "status": "PASS",
         "evidence": [
-          "Godot 4.3 stable portable (4.7 does not exist; gap disclosed)",
-          "Blender 4.2.10 LTS portable (5.2.5 LTS does not exist; gap disclosed)",
-          "Xvfb :99 + llvmpipe OpenGL3 (no GPU, no display server)",
-          "No sudo, 4.1GB RAM, 2 cores, 8GB disk"
+          "Godot 4.7.2 stable portable (released 2026-08-18) \u2014 VERIFIED downloaded + project opens clean",
+          "Blender 5.2.0 LTS portable (released 2026-07-14) \u2014 VERIFIED downloaded + scripts run clean",
+          "Xvfb :99 + llvmpipe OpenGL3 (no GPU, no display server, no audio device)",
+          "CORRECTION: previous '4.7/5.2.5 do not exist' was wrong; both shipped in 2026",
+          "Source: github.com/godotengine/godot/releases/tag/4.7.2-stable, blender.org/releases/5-2"
         ],
-        "commit": "afcbb9c",
+        "commit": "88f5346",
         "phase": "P00"
       }
     ],
@@ -72,12 +95,15 @@
       {
         "id": "P01-M1",
         "name": "External resource research catalogue (all V10.2 categories)",
-        "status": "IN_PROGRESS",
+        "status": "PASS",
         "evidence": [
-          "Spec Addendum B researched-references already present (B1-B11)",
-          "Capability discovery done for Godot/Blender toolchain"
+          "production/master/MASTER_BUILD_DOCUMENT.html \u00a78 \u2014 Asset Research Catalogue",
+          "Verified real URLs: Godot 4.7.2 release, Blender 5.2 LTS release, Mixamo, Quaternius UAL, KayKit, Kenney City Kits, Xogot, Godot iOS export docs",
+          "Licence matrix documented: CC0 (Quaternius/Kenney/KayKit/Grab3D), Adobe TOS free commercial (Mixamo), MIT (Godot), GPL (Blender)",
+          "iOS route researched: docs.godotengine.org/en/stable/tutorials/export/exporting_for_ios.html + Xogot App Store page"
         ],
-        "next": "Open + inspect actual asset repos (CC0 audio, Mixamo rig/anim, Kenney props) and record licence matrix",
+        "commit": "this-batch",
+        "next": "P02 acquire + validate Quaternius UAL for retarget (P05-M2)",
         "phase": "P01"
       }
     ],
@@ -85,15 +111,24 @@
       {
         "id": "P02-M1",
         "name": "Acquire + validate CC0 audio baseline",
-        "status": "NOT_STARTED",
-        "next": "Download from freesound.org CC0 / OpenGameArt CC0, SHA-256, provenance",
+        "status": "BLOCKED_EXTERNAL",
+        "evidence": [
+          "freesound.org + opengameart.org researched; download requires no licence barrier",
+          "BLOCKER: sandbox has no audio device \u2014 Godot falls back to dummy driver, audio cannot be listened to (UNVERIFIED per V10 \u00a77)"
+        ],
+        "blocker": "No audio device in sandbox",
         "phase": "P02"
       },
       {
         "id": "P02-M2",
         "name": "Acquire + validate rigged character base + animation set",
-        "status": "NOT_STARTED",
-        "next": "Mixamo (Adobe TOS personal-use) or CC0 alternative; verify GLB retarget",
+        "status": "IN_PROGRESS",
+        "evidence": [
+          "Marcus (self-authored CC0, 21 bones, 2 anims) landed P05-M1",
+          "Quaternius UAL (120+ CC0 anims) identified for retarget \u2014 download scheduled P05-M2",
+          "KayKit Adventurers (CC0, 5 chars, 75 anims) identified for NPC base \u2014 GitHub mirror scriptable"
+        ],
+        "next": "Download UAL + retarget to Marcus rig (P05-M2)",
         "phase": "P02"
       }
     ],
@@ -103,19 +138,20 @@
         "name": "Runnable Godot project + clean import",
         "status": "PASS",
         "evidence": [
-          "--headless --quit-after 60: 0 parse errors, 0 runtime errors (re-verified this turn after ScreenshotGrabber fix)"
+          "--headless --import under Godot 4.7.2: 0 parse errors, 0 runtime errors (re-verified this batch)"
         ],
-        "commit": "afcbb9c",
+        "commit": "this-batch",
         "phase": "P03"
       },
       {
         "id": "P03-M2",
-        "name": "Blender→Godot GLB pipeline",
+        "name": "Blender\u2192Godot GLB pipeline",
         "status": "PASS",
         "evidence": [
-          "scripts/blender/build_ashfield.py EXPORT_OK; ashfield_cell.glb 31 nodes; .godot/imported/*.scn"
+          "scripts/blender/build_ashfield.py EXPORT_OK under Blender 5.2 LTS (re-verified this batch)",
+          "scripts/blender/build_marcus.py EXPORT_OK under Blender 5.2 LTS (re-verified, 1 deprecation warning, no API breaks)"
         ],
-        "commit": "afcbb9c",
+        "commit": "this-batch",
         "phase": "P03"
       },
       {
@@ -123,8 +159,9 @@
         "name": "Logging + crash reporting",
         "status": "PASS",
         "evidence": [
-          "autoload/Logger.gd: severity DEBUG/INFO/WARN/ERROR, rotating file user://logs/leverage.log, 512KB rotation",
-          "log line confirmed in headless run: 'Logger started (build 4.3-stable, headless=headless)'"
+          "autoload/Logger.gd: severity DEBUG/INFO/WARN/ERROR, rotating file user://logs/leverage.log",
+          "log line confirmed in 4.7.2 headless run: 'Logger started (build 4.7.2-stable (official), headless=headless)'",
+          "FIX this batch: Logger.info() self-reference resolved to class in 4.7; changed to bare info() call"
         ],
         "commit": "this-batch",
         "phase": "P03"
@@ -136,7 +173,7 @@
         "evidence": [
           "SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()"
         ],
-        "commit": "afcbb9c",
+        "commit": "88f5346",
         "phase": "P03"
       },
       {
@@ -144,10 +181,9 @@
         "name": "Audio buses + spatial audio",
         "status": "BLOCKED_EXTERNAL",
         "evidence": [
-          "ALSA absent; Godot falls back to dummy driver. Audio cues specified in code but cannot be listened to (UNVERIFIED per V10 §7)."
+          "ALSA absent; Godot falls back to dummy driver"
         ],
-        "blocker": "No audio device in sandbox",
-        "spec_ref": "V10 §7; spec: 'cannot fabricate Instruments evidence'",
+        "blocker": "No audio device",
         "phase": "P03"
       },
       {
@@ -157,7 +193,7 @@
         "evidence": [
           "TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch"
         ],
-        "commit": "afcbb9c",
+        "commit": "88f5346",
         "phase": "P03"
       },
       {
@@ -165,9 +201,9 @@
         "name": "Automated regression tests",
         "status": "PASS",
         "evidence": [
-          "tests/RegressionTests.gd: 9 tests, all PASS, exit 0, zero errors",
-          "download/evidence/regression.xml (JUnit) + regression_transcript.txt",
-          "Covers: Save blank/migrate/integrity, Mission validator OK+reject, Mission state machine, Heat distinct deltas, OpenLine trust gating, Ledger debt token"
+          "tests/RegressionTests.gd: 9 tests, all PASS, exit 0 under Godot 4.7.2",
+          "FIX this batch: OS.get_cmdline_args() -> OS.get_cmdline_args() + OS.get_cmdline_user_args() (4.7 splits user args)",
+          "download/evidence/regression.xml (JUnit) + transcript"
         ],
         "commit": "this-batch",
         "phase": "P03"
@@ -179,9 +215,10 @@
         "name": "Art direction spec (6 districts)",
         "status": "IN_PROGRESS",
         "evidence": [
-          "Ashfield dusk palette authored in Blender build_ashfield.py; 5 districts not yet defined"
+          "Ashfield dusk palette authored; 6-district palette table in MASTER_BUILD_DOCUMENT \u00a76",
+          "Ashfield: dusk orange+slate / Harbor Row: cold teal+sodium / Neon Mile: magenta+cyan / Hollows: grey-green+dust / Foundry: iron black+furnace / Crown Square: marble white+gold"
         ],
-        "next": "Write ART_DIRECTION.md with all 6 district palettes",
+        "next": "Bake palettes into Blender World + Sun per district",
         "phase": "P04"
       }
     ],
@@ -191,13 +228,19 @@
         "name": "Marcus integration (rig + locomotion)",
         "status": "PASS",
         "evidence": [
-          "scripts/blender/build_marcus.py EXPORT_OK (self-authored, CC0/project-owned)",
-          "marcus.glb: 1 skin, 21 rigged bones, 2 animations (idle, walk), 23 nodes — glTF-verified",
+          "scripts/blender/build_marcus.py EXPORT_OK under Blender 5.2 LTS",
+          "marcus.glb: 1 skin, 21 rigged bones, 2 animations (idle, walk), 23 nodes",
           "Player.tscn instances MarcusRig; Player.gd drives idle/walk by horizontal speed",
-          "Ashfield screenshot auto_07-10: 3D scene renders with character (cov≈1.0)"
+          "Ashfield screenshot auto_07-10 under 4.7.2: cov\u22480.56-1.0 (scene renders)"
         ],
-        "commit": "this-batch",
-        "next": "Author combat animation clips; civilian/enemy NPC foundations",
+        "commit": "88f5346",
+        "phase": "P05"
+      },
+      {
+        "id": "P05-M2",
+        "name": "Combat animation set (Brawler 6 clips)",
+        "status": "NOT_STARTED",
+        "next": "Author punch_light, punch_heavy, kick, dodge, block, hitstun clips in Blender; retarget via Quaternius UAL where helpful; drive from Player.gd CState",
         "phase": "P05"
       }
     ],
@@ -213,41 +256,42 @@
     "P07": [
       {
         "id": "P07-ASH",
-        "name": "District A — Ashfield (M01-M08)",
+        "name": "District A \u2014 Ashfield (M01-M08)",
         "status": "IN_PROGRESS",
         "evidence": [
-          "Ashfield cell GLB rendered; M01 objective graph + 6 interactables wired"
+          "Ashfield cell GLB renders under 4.7.2; M01 objective graph + 6 interactables wired",
+          "FIX this batch: Ashfield.gd global_position-before-tree defect resolved"
         ],
         "next": "Expand cell to navigable district; M02-M08; boss Knuckles Dunne",
         "phase": "P07"
       },
       {
         "id": "P07-HAR",
-        "name": "District B — Harbor Row (M09-M16)",
+        "name": "District B \u2014 Harbor Row (M09-M16)",
         "status": "NOT_STARTED",
         "phase": "P07"
       },
       {
         "id": "P07-NEO",
-        "name": "District C — Neon Mile (M17-M24)",
+        "name": "District C \u2014 Neon Mile (M17-M24)",
         "status": "NOT_STARTED",
         "phase": "P07"
       },
       {
         "id": "P07-HOL",
-        "name": "District D — Hollows (M25-M32)",
+        "name": "District D \u2014 Hollows (M25-M32)",
         "status": "NOT_STARTED",
         "phase": "P07"
       },
       {
         "id": "P07-FOU",
-        "name": "District E — Foundry (M33-M40)",
+        "name": "District E \u2014 Foundry (M33-M40)",
         "status": "NOT_STARTED",
         "phase": "P07"
       },
       {
         "id": "P07-CRO",
-        "name": "District F — Crown Square (M41-M48)",
+        "name": "District F \u2014 Crown Square (M41-M48)",
         "status": "NOT_STARTED",
         "phase": "P07"
       }
@@ -261,7 +305,7 @@
           "Movement/camera/combat SM/Heat/Ledger/OpenLine/Cornered Fury/Mission SM all implemented as services",
           "Enemy AI, vehicles, traffic, inventory: NOT_STARTED"
         ],
-        "next": "Enemy AI perception+nav; inventory; vehicles",
+        "next": "P08-M2 enemy AI; P08-M3 vehicles; P08-M4 inventory",
         "phase": "P08"
       }
     ],
@@ -280,8 +324,8 @@
         "name": "Opening + cinematic presentation",
         "status": "IN_PROGRESS",
         "evidence": [
-          "Boot.tscn: D'YOUNGS→LEVERAGE→CINDER CITY→cinematic subtitle→Ashfield, advance/skip work; screenshots auto_00-09 captured",
-          "Full ~30s cinematic with camera/dialogue/music: not produced"
+          "Boot.tscn: D'YOUNGS\u2192LEVERAGE\u2192CINDER CITY\u2192cinematic subtitle\u2192Ashfield; works under 4.7.2",
+          "Full ~30s cinematic with camera/dialogue/music: not produced (audio BLOCKED)"
         ],
         "next": "Expand cinematic to 30s+ with camera moves + dialogue + music cue",
         "phase": "P10"
@@ -293,9 +337,10 @@
         "name": "M01 The Empty Room",
         "status": "PASS",
         "evidence": [
-          "data/missions/M01.json (7 objectives, branch, validator OK); 6 interactables wired in Ashfield.gd; debt-token consequence on complete"
+          "data/missions/M01.json (7 objectives, branch, validator OK); 6 interactables wired in Ashfield.gd; debt-token consequence on complete",
+          "Re-verified this batch under 4.7.2: mission_state_machine_complete regression test PASS"
         ],
-        "commit": "afcbb9c",
+        "commit": "this-batch",
         "phase": "P11"
       },
       {
@@ -387,7 +432,6 @@
         "evidence": [
           "No audio device; dummy driver"
         ],
-        "spec_ref": "V10 §7",
         "phase": "P16"
       }
     ],
@@ -417,22 +461,23 @@
         "name": "iOS export route (Mac/Xcode)",
         "status": "BLOCKED_EXTERNAL",
         "evidence": [
-          "Host is Linux (uname confirms); no xcodebuild, no codesign, no macOS",
+          "Host is Linux; no xcodebuild, no codesign, no macOS",
           "Spec: 'requires a macOS computer with Xcode and export templates'",
-          "Spec: 'mark signed App Store export BLOCKED pending a legitimate Mac/Xcode build operator. Do not falsely report an IPA'"
+          "Spec: 'mark signed App Store export BLOCKED pending a legitimate Mac/Xcode build operator. Do not falsely report an IPA'",
+          "Route documented: docs.godotengine.org/en/stable/tutorials/export/exporting_for_ios.html"
         ],
         "blocker": "No macOS/Xcode environment; no physical iPhone 13 mini / iPhone 16",
-        "spec_ref": "V10 §12.4 / §19; spec iOS-export clause",
         "phase": "P19"
       },
       {
         "id": "P19-M2",
         "name": "Xogot in-app playtest route",
-        "status": "UNVERIFIED",
+        "status": "BLOCKED_EXTERNAL",
         "evidence": [
-          "Spec permits Xogot playtesting without Mac; no Xogot/iPhone device available in sandbox"
+          "Xogot is free on App Store (apps.apple.com/nl/app/6469385251); spec permits playtesting without Mac",
+          "BLOCKER: no iPhone available in sandbox"
         ],
-        "next": "Acquire Xogot on an iPhone OR mark UNVERIFIED; cannot fabricate",
+        "blocker": "No iPhone 16 / iPhone 13 mini available",
         "phase": "P19"
       },
       {
@@ -443,14 +488,13 @@
           "Spec: 'must not fabricate Instruments evidence; use runtime telemetry'"
         ],
         "blocker": "No Mac/Xcode",
-        "spec_ref": "V10 §19; spec Instruments clause",
         "phase": "P19"
       },
       {
         "id": "P19-M4",
         "name": "Runtime telemetry fallback",
         "status": "NOT_STARTED",
-        "next": "Implement in-engine frame-time/CPU/memory sampler that runs on Linux headless+Xvfb (the permitted fallback per spec)",
+        "next": "Implement in-engine frame-time/CPU/memory sampler (permitted fallback per spec); write user://logs/telemetry.json",
         "phase": "P19"
       }
     ],
