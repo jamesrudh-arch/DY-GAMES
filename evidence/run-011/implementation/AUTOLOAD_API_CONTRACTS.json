@@ -1,0 +1,319 @@
+{
+  "Events": {
+    "path": "res://autoload/Events.gd",
+    "extends": "Node",
+    "signals": [
+      {
+        "name": "notification_shown",
+        "args": "text: String"
+      },
+      {
+        "name": "scene_requested",
+        "args": "path: String"
+      }
+    ],
+    "constants": [],
+    "vars": [],
+    "functions": [],
+    "dependencies": [],
+    "comment_references": []
+  },
+  "Logger": {
+    "path": "res://autoload/Logger.gd",
+    "extends": "Node",
+    "signals": [],
+    "constants": [],
+    "vars": [],
+    "functions": [
+      {
+        "name": "info",
+        "args": "msg: String"
+      },
+      {
+        "name": "warn",
+        "args": "msg: String"
+      },
+      {
+        "name": "error",
+        "args": "msg: String"
+      }
+    ],
+    "dependencies": [],
+    "comment_references": []
+  },
+  "AudioManager": {
+    "path": "res://autoload/AudioManager.gd",
+    "extends": "Node",
+    "signals": [
+      {
+        "name": "sfx_played",
+        "args": "name: String"
+      }
+    ],
+    "constants": [
+      {
+        "name": "AMBIENCE_ASHFIELD",
+        "value": "preload(\"res://assets/audio/district_ambience_ashfield.wav\")"
+      },
+      {
+        "name": "FOOTSTEPS_CONCRETE",
+        "value": "preload(\"res://assets/audio/footsteps_concrete.wav\")"
+      },
+      {
+        "name": "VEHICLE_ENGINE",
+        "value": "preload(\"res://assets/audio/vehicle_engine_idle.wav\")"
+      },
+      {
+        "name": "WATER_LAPPING",
+        "value": "preload(\"res://assets/audio/water_lapping.wav\")"
+      },
+      {
+        "name": "UI_CONFIRM",
+        "value": "preload(\"res://assets/audio/ui_confirm.wav\")"
+      }
+    ],
+    "vars": [
+      {
+        "name": "_ambience_player",
+        "type": "AudioStreamPlayer"
+      },
+      {
+        "name": "_sfx_players",
+        "type": "Array[AudioStreamPlayer] = []"
+      },
+      {
+        "name": "_max_sfx_voices",
+        "type": "8"
+      }
+    ],
+    "functions": [
+      {
+        "name": "_ready",
+        "args": ""
+      },
+      {
+        "name": "_build_bus_graph",
+        "args": ""
+      },
+      {
+        "name": "play_ambience",
+        "args": "stream: AudioStream, volume_db: float = 0.0"
+      },
+      {
+        "name": "play_sfx",
+        "args": "stream: AudioStream, volume_db: float = 0.0"
+      },
+      {
+        "name": "play_3d_emitter",
+        "args": "stream: AudioStream, pos: Vector3, max_distance: float = 20.0"
+      },
+      {
+        "name": "play_footstep",
+        "args": "surface: String = \"concrete\""
+      },
+      {
+        "name": "play_ui_confirm",
+        "args": ""
+      },
+      {
+        "name": "stop_ambience",
+        "args": ""
+      }
+    ],
+    "dependencies": [],
+    "comment_references": []
+  },
+  "MissionService": {
+    "path": "res://autoload/MissionService.gd",
+    "extends": "Node",
+    "signals": [
+      {
+        "name": "objective_completed",
+        "args": "mission_id: String, objective_id: String"
+      },
+      {
+        "name": "mission_started",
+        "args": "mission_id: String"
+      },
+      {
+        "name": "mission_completed",
+        "args": "mission_id: String"
+      },
+      {
+        "name": "progress_changed",
+        "args": "mission_id: String, completed: int, total: int"
+      }
+    ],
+    "constants": [
+      {
+        "name": "MISSIONS_DIR",
+        "value": "\"res://data/missions/\""
+      }
+    ],
+    "vars": [
+      {
+        "name": "_current_mission",
+        "type": "String = \"\""
+      },
+      {
+        "name": "_objectives",
+        "type": "Dictionary = {}  # obj_id -> {text, kind, target, count, done}"
+      },
+      {
+        "name": "_completed_missions",
+        "type": "Array[String] = []"
+      },
+      {
+        "name": "_mission_data",
+        "type": "Dictionary = {}  # cached dossier data"
+      }
+    ],
+    "functions": [
+      {
+        "name": "_log",
+        "args": "msg: String"
+      },
+      {
+        "name": "_ready",
+        "args": ""
+      },
+      {
+        "name": "load_mission",
+        "args": "mission_id: String"
+      },
+      {
+        "name": "record_interaction",
+        "args": "objective_id: String"
+      },
+      {
+        "name": "record_reach_trigger",
+        "args": "objective_id: String"
+      },
+      {
+        "name": "record_dialogue",
+        "args": "objective_id: String"
+      },
+      {
+        "name": "count_done",
+        "args": ""
+      },
+      {
+        "name": "reset_state",
+        "args": ""
+      },
+      {
+        "name": "_check_mission_complete",
+        "args": ""
+      },
+      {
+        "name": "get_current_mission",
+        "args": ""
+      },
+      {
+        "name": "get_objectives",
+        "args": ""
+      },
+      {
+        "name": "is_objective_done",
+        "args": "obj_id: String"
+      },
+      {
+        "name": "get_mission_data",
+        "args": "mission_id: String"
+      },
+      {
+        "name": "get_completed_missions",
+        "args": ""
+      },
+      {
+        "name": "serialize",
+        "args": ""
+      },
+      {
+        "name": "deserialize",
+        "args": "data: Dictionary"
+      }
+    ],
+    "dependencies": [],
+    "comment_references": [
+      "GameState"
+    ]
+  },
+  "GameState": {
+    "path": "res://autoload/GameState.gd",
+    "extends": "Node",
+    "signals": [
+      {
+        "name": "saved",
+        "args": "slot: int"
+      },
+      {
+        "name": "loaded",
+        "args": "slot: int"
+      },
+      {
+        "name": "save_failed",
+        "args": "reason: String"
+      }
+    ],
+    "constants": [
+      {
+        "name": "SAVE_VERSION",
+        "value": "1"
+      },
+      {
+        "name": "SAVE_DIR",
+        "value": "\"user://saves/\""
+      },
+      {
+        "name": "AUTOSLOT",
+        "value": "0"
+      }
+    ],
+    "vars": [
+      {
+        "name": "_current_slot",
+        "type": "int = AUTOSLOT"
+      }
+    ],
+    "functions": [
+      {
+        "name": "_log",
+        "args": "msg: String"
+      },
+      {
+        "name": "_get_service",
+        "args": "name: String"
+      },
+      {
+        "name": "_ready",
+        "args": ""
+      },
+      {
+        "name": "save_game",
+        "args": "slot: int = _current_slot"
+      },
+      {
+        "name": "load_game",
+        "args": "slot: int = _current_slot"
+      },
+      {
+        "name": "has_save",
+        "args": "slot: int = _current_slot"
+      },
+      {
+        "name": "get_current_slot",
+        "args": ""
+      },
+      {
+        "name": "autosave",
+        "args": ""
+      }
+    ],
+    "dependencies": [
+      "AudioManager",
+      "MissionService"
+    ],
+    "comment_references": []
+  }
+}

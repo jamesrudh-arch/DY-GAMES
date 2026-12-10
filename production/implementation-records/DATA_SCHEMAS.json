@@ -1,0 +1,31 @@
+{
+  "mission": {
+    "id": "string",
+    "title": "string",
+    "district": "string",
+    "act": "number",
+    "canon_purpose": "string",
+    "characters": "array",
+    "location": "string",
+    "min_duration_min": "number",
+    "objectives": "array<{'id': 'str', 'text': 'str', 'requires': 'list', 'kind': 'str'}>",
+    "required_objectives": "array",
+    "branch": "object<['key', 'prompt', 'options']>",
+    "persistent_consequence": "string",
+    "gameplay_tags": "array",
+    "asset_requirements": "string"
+  },
+  "save": {
+    "version": 1,
+    "fields": [
+      "slot",
+      "current_mission",
+      "objectives",
+      "completed_missions",
+      "schema_rev",
+      "checksum"
+    ],
+    "path": "user://saves/save_<slot>.json",
+    "write_method": "atomic (tmp file + rename)"
+  }
+}

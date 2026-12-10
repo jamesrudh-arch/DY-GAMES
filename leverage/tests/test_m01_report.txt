@@ -1,10 +1,10 @@
 M01 PLAYABLE INTEGRATION TEST
-Date: { "year": 2026, "month": 12, "day": 10, "weekday": 4, "hour": 12, "minute": 35, "second": 49, "dst": false }
+Date: { "year": 2026, "month": 12, "day": 10, "weekday": 4, "hour": 18, "minute": 38, "second": 56, "dst": false }
 
 scene_load: PASS: M01 scene loaded + instantiated
 mission_loaded: PASS: MissionService loaded M01
 objectives_count: PASS: 7 objectives loaded
-player_exists: PASS: Player is CharacterBody3D at (0.022777, 0.871614, 3.0)
+player_exists: PASS: Player is CharacterBody3D at (0.009395, 0.886708, 3.0)
 interactables: PASS: 5 interactables placed
 interaction_advances: PASS: objectives done: 0 -> 4
 obj_done_obj_search_room: PASS: obj_search_room completed

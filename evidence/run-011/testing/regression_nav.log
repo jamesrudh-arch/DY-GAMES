@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+=== NAVIGATION + NPC PATHFINDING TEST ===
+  [PASS] navigator_created - GridNavigator 40x40 @ 0.5m = 20x20m area
+  [PASS] obstacle_marked - obstacle at (3,0,0) is unwalkable
+  [PASS] path_found - path with 33 waypoints found around obstacle
+  [PASS] path_avoids_obstacle - path avoids obstacle region
+  [PASS] path_clear - path found in clear area: 33 waypoints
+  [PASS] unreachable_handled - unreachable query handled (path=0)
+[AUDIO] bus graph built, 8 SFX voices allocated
+[GridNPC] path found: 33 waypoints from (-8.0, 1.0, -8.0) to (8.0, 0.0, 8.0)
+  [test] NPC reached waypoint 0: (8.0, 1.0, 8.0)
+[GridNPC] path found: 32 waypoints from (8.0, 1.0, 8.0) to (-8.0, 0.0, 8.0)
+  [test] NPC reached waypoint 1: (-8.0, 1.0, 8.0)
+[GridNPC] path found: 16 waypoints from (-8.0, 1.0, 8.0) to (0.0, 0.0, 0.0)
+  [test] NPC reached waypoint 2: (0.0, 1.0, 0.0)
+  [PASS] npc_navigation - NPC reached 3/3 waypoints
+
+=== TEST SUMMARY ===
+PASS: 7/7
+OVERALL: PASS
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

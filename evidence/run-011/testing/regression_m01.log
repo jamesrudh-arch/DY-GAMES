@@ -1,0 +1,67 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+=== M01 PLAYABLE INTEGRATION TEST ===
+[AUDIO] bus graph built, 8 SFX voices allocated
+ERROR: Cannot get class 'Margin'.
+   at: _instantiate_internal (core/object/class_db.cpp:587)
+   GDScript backtrace (most recent call first):
+       [0] _run_test (res://tests/test_m01_playable.gd:37)
+WARNING: Node Margin of type Margin cannot be created. A placeholder will be created instead.
+     at: instantiate (scene/resources/packed_scene.cpp:335)
+     GDScript backtrace (most recent call first):
+         [0] _run_test (res://tests/test_m01_playable.gd:37)
+[MissionService] [MissionService] loaded mission M01 with 7 objectives
+ERROR: Signal 'mission_started' is already connected to given callable 'CanvasLayer(HUD.gd)::_on_mission_started' in that object.
+   at: connect (core/object/object.cpp:1562)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://scripts/M01Playable.gd:21)
+       [1] _run_test (res://tests/test_m01_playable.gd:41)
+ERROR: Signal 'objective_completed' is already connected to given callable 'CanvasLayer(HUD.gd)::_on_objective_completed' in that object.
+   at: connect (core/object/object.cpp:1562)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://scripts/M01Playable.gd:22)
+       [1] _run_test (res://tests/test_m01_playable.gd:41)
+ERROR: Signal 'progress_changed' is already connected to given callable 'CanvasLayer(HUD.gd)::_on_progress_changed' in that object.
+   at: connect (core/object/object.cpp:1562)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://scripts/M01Playable.gd:23)
+       [1] _run_test (res://tests/test_m01_playable.gd:41)
+[M01] playable scene ready — mission loaded, 7 objectives
+  [PASS] scene_load - M01 scene loaded + instantiated
+  [PASS] mission_loaded - MissionService loaded M01
+  [PASS] objectives_count - 7 objectives loaded
+  [PASS] player_exists - Player is CharacterBody3D at (0.009395, 0.886708, 3.0)
+  [PASS] interactables - 5 interactables placed
+[M01] interacted: Search the drawers (obj=obj_search_room)
+[GameState] [GameState] saved to slot 0
+[MissionService] [MissionService] objective COMPLETE: obj_search_room
+[M01] interacted: Search the clothing (obj=obj_search_room)
+[GameState] [GameState] saved to slot 0
+[M01] interacted: Answer the charging phone (obj=obj_phone_call)
+[GameState] [GameState] saved to slot 0
+[MissionService] [MissionService] objective COMPLETE: obj_phone_call
+[M01] interacted: Inspect the window latch (obj=obj_inspect_window)
+[GameState] [GameState] saved to slot 0
+[MissionService] [MissionService] objective COMPLETE: obj_inspect_window
+[M01] interacted: Examine the exterior footprints (obj=obj_yard_footprints)
+[GameState] [GameState] saved to slot 0
+[MissionService] [MissionService] objective COMPLETE: obj_yard_footprints
+  [PASS] interaction_advances - objectives done: 0 -> 4
+  [PASS] obj_done_obj_search_room - obj_search_room completed
+  [PASS] obj_done_obj_phone_call - obj_phone_call completed
+  [PASS] obj_done_obj_inspect_window - obj_inspect_window completed
+  [PASS] obj_done_obj_yard_footprints - obj_yard_footprints completed
+[GameState] [GameState] saved to slot 99
+  [PASS] save - saved to slot 99
+[GameState] [GameState] loaded slot 99
+  [PASS] load - loaded slot 99
+  [PASS] save_restore - state restored: 4 objectives done
+  [PASS] hud_objectives - HUD objective list populated
+
+=== TEST SUMMARY ===
+PASS: 14/14
+OVERALL: PASS
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

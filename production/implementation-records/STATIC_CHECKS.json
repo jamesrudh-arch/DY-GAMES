@@ -1,0 +1,171 @@
+{
+  "checks": [
+    {
+      "check": "autoload_Events_extends_node",
+      "result": "PASS",
+      "detail": "extends Node"
+    },
+    {
+      "check": "autoload_Logger_extends_node",
+      "result": "PASS",
+      "detail": "extends Node"
+    },
+    {
+      "check": "autoload_AudioManager_extends_node",
+      "result": "PASS",
+      "detail": "extends Node"
+    },
+    {
+      "check": "autoload_MissionService_extends_node",
+      "result": "PASS",
+      "detail": "extends Node"
+    },
+    {
+      "check": "autoload_GameState_extends_node",
+      "result": "PASS",
+      "detail": "extends Node"
+    },
+    {
+      "check": "project_godot_exists",
+      "result": "PASS"
+    },
+    {
+      "check": "autoload_Events_registered",
+      "result": "PASS"
+    },
+    {
+      "check": "autoload_Logger_registered",
+      "result": "PASS"
+    },
+    {
+      "check": "autoload_AudioManager_registered",
+      "result": "PASS"
+    },
+    {
+      "check": "autoload_MissionService_registered",
+      "result": "PASS"
+    },
+    {
+      "check": "autoload_GameState_registered",
+      "result": "PASS"
+    },
+    {
+      "check": "missions_48_present",
+      "result": "PASS",
+      "detail": "48/48"
+    },
+    {
+      "check": "scene_syntax_AshfieldDistrict.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_AudioPilot.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_Boat.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_BoatPilot.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_BoatTest.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_Boot.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_JunctionPilot.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_M01_Playable.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_M01_Render.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_M01_SimpleRender.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_MarcusPilot.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_NavTest.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_Player.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_R05_Check.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_R05_Render.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_R07_QualityAnchor.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_R08_Render.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_R09_Render.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_R10_CastReveal.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_RoadPilot.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_SedanPilot.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_Vehicle.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_VehicleMinimal.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_VehicleTest.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "scene_syntax_WarehousePilot.tscn",
+      "result": "PASS"
+    },
+    {
+      "check": "boot_is_main_scene",
+      "result": "PASS"
+    },
+    {
+      "check": "renderer_gl_compatibility",
+      "result": "PASS"
+    }
+  ],
+  "summary": {
+    "total": 39,
+    "pass": 39,
+    "fail": 0
+  }
+}

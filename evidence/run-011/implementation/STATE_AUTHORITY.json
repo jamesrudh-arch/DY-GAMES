@@ -1,0 +1,27 @@
+{
+  "Logger": {
+    "owns": "log buffer (debug only)",
+    "persistence": "in-memory only",
+    "authority": "diagnostic messages"
+  },
+  "Events": {
+    "owns": "global notification bus",
+    "persistence": "none",
+    "authority": "scene-request routing, UI notifications"
+  },
+  "AudioManager": {
+    "owns": "audio bus graph, SFX voice pool, ambience player",
+    "persistence": "none (rebuilt on ready)",
+    "authority": "all audio playback"
+  },
+  "MissionService": {
+    "owns": "current mission id, objective states, completed missions list",
+    "persistence": "via GameState (serialize/deserialize)",
+    "authority": "mission progression, objective completion, mission lifecycle signals"
+  },
+  "GameState": {
+    "owns": "save slot, save version, autosave schedule",
+    "persistence": "user://saves/ (atomic write + rename)",
+    "authority": "save/load, schema migration, integrity check"
+  }
+}

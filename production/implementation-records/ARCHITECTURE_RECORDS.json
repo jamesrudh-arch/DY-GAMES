@@ -1,0 +1,1752 @@
+{
+  "folder_map": {
+    ".": {
+      "dirs": [
+        "assets",
+        "autoload",
+        "data",
+        "scenes",
+        "scripts",
+        "tests"
+      ],
+      "files": [
+        "icon.svg",
+        "project.godot"
+      ]
+    },
+    "tests": {
+      "dirs": [],
+      "files": [
+        "test_boat_report.txt",
+        "test_combat_cstate.gd",
+        "test_combat_cstate_report.txt",
+        "test_m01_playable.gd",
+        "test_m01_report.txt",
+        "test_nav_report.txt",
+        "test_navigation.gd",
+        "test_npc_ai.gd",
+        "test_npc_ai_report.txt",
+        "test_vehicle_report.txt"
+      ]
+    },
+    "data": {
+      "dirs": [
+        "missions"
+      ],
+      "files": []
+    },
+    "data/missions": {
+      "dirs": [],
+      "files": [
+        "M01.json",
+        "M02.json",
+        "M03.json",
+        "M04.json",
+        "M05.json",
+        "M06.json",
+        "M07.json",
+        "M08.json",
+        "M09.json",
+        "M10.json",
+        "M11.json",
+        "M12.json",
+        "M13.json",
+        "M14.json",
+        "M15.json",
+        "M16.json",
+        "M17.json",
+        "M18.json",
+        "M19.json",
+        "M20.json",
+        "M21.json",
+        "M22.json",
+        "M23.json",
+        "M24.json",
+        "M25.json",
+        "M26.json",
+        "M27.json",
+        "M28.json",
+        "M29.json",
+        "M30.json",
+        "M31.json",
+        "M32.json",
+        "M33.json",
+        "M34.json",
+        "M35.json",
+        "M36.json",
+        "M37.json",
+        "M38.json",
+        "M39.json",
+        "M40.json",
+        "M41.json",
+        "M42.json",
+        "M43.json",
+        "M44.json",
+        "M45.json",
+        "M46.json",
+        "M47.json",
+        "M48.json"
+      ]
+    },
+    "assets": {
+      "dirs": [
+        "audio",
+        "fonts",
+        "models",
+        "pbr",
+        "shaders"
+      ],
+      "files": []
+    },
+    "assets/shaders": {
+      "dirs": [],
+      "files": [
+        "water.gdshader"
+      ]
+    },
+    "assets/fonts": {
+      "dirs": [],
+      "files": [
+        "DejaVuSans-Bold.ttf",
+        "DejaVuSans.ttf"
+      ]
+    },
+    "assets/audio": {
+      "dirs": [],
+      "files": [
+        "LICENSE.txt",
+        "district_ambience_ashfield.wav",
+        "dygames_sting.wav",
+        "footsteps_concrete.wav",
+        "leverage_title.wav",
+        "ui_confirm.wav",
+        "vehicle_engine_idle.wav",
+        "water_lapping.wav"
+      ]
+    },
+    "assets/models": {
+      "dirs": [],
+      "files": [
+        "ashfield_district_run1.glb",
+        "ashfield_district_run1_Diffuse.jpg",
+        "ashfield_district_run1_Diffuse_10.jpg",
+        "ashfield_district_run1_Diffuse_7.jpg",
+        "ashfield_district_run1_Rough.png",
+        "ashfield_district_run1_Rough_11.png",
+        "ashfield_district_run1_Rough_8.png",
+        "ashfield_district_run1_albedo.jpg",
+        "ashfield_district_run1_nor_gl.jpg",
+        "ashfield_district_run1_nor_gl_6.jpg",
+        "ashfield_district_run1_nor_gl_9.jpg",
+        "ashfield_district_run1_normal_gl.jpg",
+        "ashfield_district_run1_roughness.png",
+        "ashfield_junction_pilot.glb",
+        "ashfield_junction_pilot_Diffuse.jpg",
+        "ashfield_junction_pilot_Diffuse_4.jpg",
+        "ashfield_junction_pilot_Rough.png",
+        "ashfield_junction_pilot_Rough_5.png",
+        "ashfield_junction_pilot_albedo.jpg",
+        "ashfield_junction_pilot_nor_gl.jpg",
+        "ashfield_junction_pilot_nor_gl_3.jpg",
+        "ashfield_junction_pilot_normal_gl.jpg",
+        "ashfield_junction_pilot_roughness.png",
+        "dygames_emblem.glb",
+        "leverage_title.glb",
+        "marcus_combat.glb",
+        "marcus_combat_barbarian_texture.png",
+        "marcus_hero_pilot.glb",
+        "road_segment_pilot.glb",
+        "road_segment_pilot_albedo.jpg",
+        "road_segment_pilot_normal_gl.jpg",
+        "road_segment_pilot_roughness.png",
+        "sedan_pilot.glb",
+        "sedan_pilot_Diffuse.jpg",
+        "sedan_pilot_Rough.png",
+        "sedan_pilot_nor_gl.jpg",
+        "service_boat_pilot.glb",
+        "service_boat_pilot_Diffuse.jpg",
+        "service_boat_pilot_Rough.png",
+        "service_boat_pilot_nor_gl.jpg",
+        "warehouse_home_m01.glb",
+        "warehouse_home_m01_Diffuse.jpg",
+        "warehouse_home_m01_Diffuse_10.jpg",
+        "warehouse_home_m01_Diffuse_4.jpg",
+        "warehouse_home_m01_Diffuse_7.jpg",
+        "warehouse_home_m01_Rough.png",
+        "warehouse_home_m01_Rough_11.png",
+        "warehouse_home_m01_Rough_5.png",
+        "warehouse_home_m01_Rough_8.png",
+        "warehouse_home_m01_albedo.jpg",
+        "warehouse_home_m01_nor_gl.jpg",
+        "warehouse_home_m01_nor_gl_3.jpg",
+        "warehouse_home_m01_nor_gl_6.jpg",
+        "warehouse_home_m01_nor_gl_9.jpg",
+        "warehouse_home_m01_normal_gl.jpg",
+        "warehouse_home_m01_roughness.png",
+        "warehouse_playable.glb",
+        "warehouse_playable_Diffuse.jpg",
+        "warehouse_playable_Diffuse_10.jpg",
+        "warehouse_playable_Diffuse_4.jpg",
+        "warehouse_playable_Diffuse_7.jpg",
+        "warehouse_playable_Rough.png",
+        "warehouse_playable_Rough_11.png",
+        "warehouse_playable_Rough_5.png",
+        "warehouse_playable_Rough_8.png",
+        "warehouse_playable_albedo.jpg",
+        "warehouse_playable_nor_gl.jpg",
+        "warehouse_playable_nor_gl_3.jpg",
+        "warehouse_playable_nor_gl_6.jpg",
+        "warehouse_playable_nor_gl_9.jpg",
+        "warehouse_playable_normal_gl.jpg",
+        "warehouse_playable_roughness.png"
+      ]
+    },
+    "assets/pbr": {
+      "dirs": [
+        "asphalt",
+        "brick_crosswalk",
+        "concrete",
+        "metal_plate",
+        "wood_planks"
+      ],
+      "files": []
+    },
+    "assets/pbr/wood_planks": {
+      "dirs": [],
+      "files": [
+        "AO.jpg",
+        "Diffuse.jpg",
+        "LICENSE.txt",
+        "Rough.jpg",
+        "arm.jpg",
+        "nor_gl.jpg"
+      ]
+    },
+    "assets/pbr/concrete": {
+      "dirs": [],
+      "files": [
+        "AO.jpg",
+        "Diffuse.jpg",
+        "LICENSE.txt",
+        "Rough.jpg",
+        "arm.jpg",
+        "nor_gl.jpg"
+      ]
+    },
+    "assets/pbr/metal_plate": {
+      "dirs": [],
+      "files": [
+        "AO.jpg",
+        "Diffuse.jpg",
+        "LICENSE.txt",
+        "Rough.jpg",
+        "arm.jpg",
+        "nor_gl.jpg"
+      ]
+    },
+    "assets/pbr/brick_crosswalk": {
+      "dirs": [],
+      "files": [
+        "AO.jpg",
+        "Diffuse.jpg",
+        "LICENSE.txt",
+        "Rough.jpg",
+        "arm.jpg",
+        "nor_gl.jpg"
+      ]
+    },
+    "assets/pbr/asphalt": {
+      "dirs": [],
+      "files": [
+        "LICENSE.txt",
+        "albedo.jpg",
+        "ao.jpg",
+        "arm.jpg",
+        "displacement.jpg",
+        "normal_dx.jpg",
+        "normal_gl.jpg",
+        "rough_ao.jpg",
+        "roughness.jpg"
+      ]
+    },
+    "scenes": {
+      "dirs": [],
+      "files": [
+        "AshfieldDistrict.tscn",
+        "AudioPilot.tscn",
+        "Boat.tscn",
+        "BoatPilot.tscn",
+        "BoatTest.tscn",
+        "Boot.tscn",
+        "JunctionPilot.tscn",
+        "M01_Playable.tscn",
+        "M01_Render.tscn",
+        "M01_SimpleRender.tscn",
+        "MarcusPilot.tscn",
+        "NavTest.tscn",
+        "Player.tscn",
+        "R05_Check.tscn",
+        "R05_Render.tscn",
+        "R07_QualityAnchor.tscn",
+        "R08_Render.tscn",
+        "R09_Render.tscn",
+        "R10_CastReveal.tscn",
+        "RoadPilot.tscn",
+        "SedanPilot.tscn",
+        "Vehicle.tscn",
+        "VehicleMinimal.tscn",
+        "VehicleTest.tscn",
+        "WarehousePilot.tscn"
+      ]
+    },
+    "scripts": {
+      "dirs": [],
+      "files": [
+        "AshfieldDistrictRender.gd",
+        "AudioPilot.gd",
+        "BoatPilotCam.gd",
+        "BoatTest.gd",
+        "Boot.gd",
+        "GridNPC.gd",
+        "GridNavigator.gd",
+        "HUD.gd",
+        "Interactable.gd",
+        "JunctionPilotCam.gd",
+        "M01Playable.gd",
+        "M01PlayableRender.gd",
+        "M01SimpleRender.gd",
+        "MarcusPilotCam.gd",
+        "NPCAI.gd",
+        "NavNPC.gd",
+        "NavTest.gd",
+        "PlayerController.gd",
+        "RoadPilotCam.gd",
+        "SedanPilotCam.gd",
+        "VehicleController.gd",
+        "VehicleMinimalTest.gd",
+        "VehicleTest.gd",
+        "WarehousePilotCam.gd",
+        "WatercraftController.gd",
+        "r05_check_skeleton.gd",
+        "r05_render_evidence.gd",
+        "run07_quality_anchor.gd",
+        "run08_render_emblem.gd",
+        "run09_render_title.gd",
+        "run10_cast_reveal.gd"
+      ]
+    },
+    "autoload": {
+      "dirs": [],
+      "files": [
+        "AudioManager.gd",
+        "Events.gd",
+        "GameState.gd",
+        "Logger.gd",
+        "MissionService.gd"
+      ]
+    }
+  },
+  "autoloads": {
+    "Events": {
+      "path": "res://autoload/Events.gd",
+      "extends": "Node",
+      "signals": [
+        {
+          "name": "notification_shown",
+          "args": "text: String"
+        },
+        {
+          "name": "scene_requested",
+          "args": "path: String"
+        }
+      ],
+      "constants": [],
+      "vars": [],
+      "functions": [],
+      "dependencies": [],
+      "comment_references": []
+    },
+    "Logger": {
+      "path": "res://autoload/Logger.gd",
+      "extends": "Node",
+      "signals": [],
+      "constants": [],
+      "vars": [],
+      "functions": [
+        {
+          "name": "info",
+          "args": "msg: String"
+        },
+        {
+          "name": "warn",
+          "args": "msg: String"
+        },
+        {
+          "name": "error",
+          "args": "msg: String"
+        }
+      ],
+      "dependencies": [],
+      "comment_references": []
+    },
+    "AudioManager": {
+      "path": "res://autoload/AudioManager.gd",
+      "extends": "Node",
+      "signals": [
+        {
+          "name": "sfx_played",
+          "args": "name: String"
+        }
+      ],
+      "constants": [
+        {
+          "name": "AMBIENCE_ASHFIELD",
+          "value": "preload(\"res://assets/audio/district_ambience_ashfield.wav\")"
+        },
+        {
+          "name": "FOOTSTEPS_CONCRETE",
+          "value": "preload(\"res://assets/audio/footsteps_concrete.wav\")"
+        },
+        {
+          "name": "VEHICLE_ENGINE",
+          "value": "preload(\"res://assets/audio/vehicle_engine_idle.wav\")"
+        },
+        {
+          "name": "WATER_LAPPING",
+          "value": "preload(\"res://assets/audio/water_lapping.wav\")"
+        },
+        {
+          "name": "UI_CONFIRM",
+          "value": "preload(\"res://assets/audio/ui_confirm.wav\")"
+        }
+      ],
+      "vars": [
+        {
+          "name": "_ambience_player",
+          "type": "AudioStreamPlayer"
+        },
+        {
+          "name": "_sfx_players",
+          "type": "Array[AudioStreamPlayer] = []"
+        },
+        {
+          "name": "_max_sfx_voices",
+          "type": "8"
+        }
+      ],
+      "functions": [
+        {
+          "name": "_ready",
+          "args": ""
+        },
+        {
+          "name": "_build_bus_graph",
+          "args": ""
+        },
+        {
+          "name": "play_ambience",
+          "args": "stream: AudioStream, volume_db: float = 0.0"
+        },
+        {
+          "name": "play_sfx",
+          "args": "stream: AudioStream, volume_db: float = 0.0"
+        },
+        {
+          "name": "play_3d_emitter",
+          "args": "stream: AudioStream, pos: Vector3, max_distance: float = 20.0"
+        },
+        {
+          "name": "play_footstep",
+          "args": "surface: String = \"concrete\""
+        },
+        {
+          "name": "play_ui_confirm",
+          "args": ""
+        },
+        {
+          "name": "stop_ambience",
+          "args": ""
+        }
+      ],
+      "dependencies": [],
+      "comment_references": []
+    },
+    "MissionService": {
+      "path": "res://autoload/MissionService.gd",
+      "extends": "Node",
+      "signals": [
+        {
+          "name": "objective_completed",
+          "args": "mission_id: String, objective_id: String"
+        },
+        {
+          "name": "mission_started",
+          "args": "mission_id: String"
+        },
+        {
+          "name": "mission_completed",
+          "args": "mission_id: String"
+        },
+        {
+          "name": "progress_changed",
+          "args": "mission_id: String, completed: int, total: int"
+        }
+      ],
+      "constants": [
+        {
+          "name": "MISSIONS_DIR",
+          "value": "\"res://data/missions/\""
+        }
+      ],
+      "vars": [
+        {
+          "name": "_current_mission",
+          "type": "String = \"\""
+        },
+        {
+          "name": "_objectives",
+          "type": "Dictionary = {}  # obj_id -> {text, kind, target, count, done}"
+        },
+        {
+          "name": "_completed_missions",
+          "type": "Array[String] = []"
+        },
+        {
+          "name": "_mission_data",
+          "type": "Dictionary = {}  # cached dossier data"
+        }
+      ],
+      "functions": [
+        {
+          "name": "_log",
+          "args": "msg: String"
+        },
+        {
+          "name": "_ready",
+          "args": ""
+        },
+        {
+          "name": "load_mission",
+          "args": "mission_id: String"
+        },
+        {
+          "name": "record_interaction",
+          "args": "objective_id: String"
+        },
+        {
+          "name": "record_reach_trigger",
+          "args": "objective_id: String"
+        },
+        {
+          "name": "record_dialogue",
+          "args": "objective_id: String"
+        },
+        {
+          "name": "count_done",
+          "args": ""
+        },
+        {
+          "name": "reset_state",
+          "args": ""
+        },
+        {
+          "name": "_check_mission_complete",
+          "args": ""
+        },
+        {
+          "name": "get_current_mission",
+          "args": ""
+        },
+        {
+          "name": "get_objectives",
+          "args": ""
+        },
+        {
+          "name": "is_objective_done",
+          "args": "obj_id: String"
+        },
+        {
+          "name": "get_mission_data",
+          "args": "mission_id: String"
+        },
+        {
+          "name": "get_completed_missions",
+          "args": ""
+        },
+        {
+          "name": "serialize",
+          "args": ""
+        },
+        {
+          "name": "deserialize",
+          "args": "data: Dictionary"
+        }
+      ],
+      "dependencies": [],
+      "comment_references": [
+        "GameState"
+      ]
+    },
+    "GameState": {
+      "path": "res://autoload/GameState.gd",
+      "extends": "Node",
+      "signals": [
+        {
+          "name": "saved",
+          "args": "slot: int"
+        },
+        {
+          "name": "loaded",
+          "args": "slot: int"
+        },
+        {
+          "name": "save_failed",
+          "args": "reason: String"
+        }
+      ],
+      "constants": [
+        {
+          "name": "SAVE_VERSION",
+          "value": "1"
+        },
+        {
+          "name": "SAVE_DIR",
+          "value": "\"user://saves/\""
+        },
+        {
+          "name": "AUTOSLOT",
+          "value": "0"
+        }
+      ],
+      "vars": [
+        {
+          "name": "_current_slot",
+          "type": "int = AUTOSLOT"
+        }
+      ],
+      "functions": [
+        {
+          "name": "_log",
+          "args": "msg: String"
+        },
+        {
+          "name": "_get_service",
+          "args": "name: String"
+        },
+        {
+          "name": "_ready",
+          "args": ""
+        },
+        {
+          "name": "save_game",
+          "args": "slot: int = _current_slot"
+        },
+        {
+          "name": "load_game",
+          "args": "slot: int = _current_slot"
+        },
+        {
+          "name": "has_save",
+          "args": "slot: int = _current_slot"
+        },
+        {
+          "name": "get_current_slot",
+          "args": ""
+        },
+        {
+          "name": "autosave",
+          "args": ""
+        }
+      ],
+      "dependencies": [
+        "AudioManager",
+        "MissionService"
+      ],
+      "comment_references": []
+    }
+  },
+  "scenes": [
+    {
+      "path": "res://scenes/AshfieldDistrict.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/ashfield_district_run1.glb",
+          "id": "1"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/AshfieldDistrictRender.gd",
+          "id": "2"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "AshfieldDistrict",
+      "nodes": [
+        {
+          "name": "AshfieldDistrict",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "WorldEnvironment",
+          "type": "WorldEnvironment",
+          "parent": "."
+        },
+        {
+          "name": "SunLight",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "Camera3D",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/AshfieldDistrictRender.gd"
+    },
+    {
+      "path": "res://scenes/AudioPilot.tscn",
+      "ext_resources": [
+        {
+          "type": "Script",
+          "path": "res://scripts/AudioPilot.gd",
+          "id": "1"
+        }
+      ],
+      "root_type": "Node",
+      "root_name": "AudioPilot",
+      "nodes": [
+        {
+          "name": "AudioPilot",
+          "type": "Node",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/AudioPilot.gd"
+    },
+    {
+      "path": "res://scenes/Boat.tscn",
+      "ext_resources": [
+        {
+          "type": "Script",
+          "path": "res://scripts/WatercraftController.gd",
+          "id": "1"
+        },
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/service_boat_pilot.glb",
+          "id": "2"
+        }
+      ],
+      "root_type": "CharacterBody3D",
+      "root_name": "Boat",
+      "nodes": [
+        {
+          "name": "Boat",
+          "type": "CharacterBody3D",
+          "parent": "."
+        },
+        {
+          "name": "CollisionShape3D",
+          "type": "CollisionShape3D",
+          "parent": "."
+        },
+        {
+          "name": "CameraPivot",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "ChaseCamera",
+          "type": "Camera3D",
+          "parent": "CameraPivot"
+        }
+      ],
+      "script": "res://scripts/WatercraftController.gd"
+    },
+    {
+      "path": "res://scenes/BoatPilot.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/service_boat_pilot.glb",
+          "id": "1"
+        },
+        {
+          "type": "Shader",
+          "path": "res://assets/shaders/water.gdshader",
+          "id": "2"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/BoatPilotCam.gd",
+          "id": "3"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "BoatPilot",
+      "nodes": [
+        {
+          "name": "BoatPilot",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "WorldEnvironment",
+          "type": "WorldEnvironment",
+          "parent": "."
+        },
+        {
+          "name": "SunLight",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "WaterSurface",
+          "type": "MeshInstance3D",
+          "parent": "."
+        },
+        {
+          "name": "Shoreline",
+          "type": "CSGBox3D",
+          "parent": "."
+        },
+        {
+          "name": "Camera3D",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/BoatPilotCam.gd"
+    },
+    {
+      "path": "res://scenes/BoatTest.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://scenes/Boat.tscn",
+          "id": "1"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/BoatTest.gd",
+          "id": "2"
+        },
+        {
+          "type": "Shader",
+          "path": "res://assets/shaders/water.gdshader",
+          "id": "3"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "BoatTest",
+      "nodes": [
+        {
+          "name": "BoatTest",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "WorldEnvironment",
+          "type": "WorldEnvironment",
+          "parent": "."
+        },
+        {
+          "name": "SunLight",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "WaterSurface",
+          "type": "MeshInstance3D",
+          "parent": "."
+        },
+        {
+          "name": "TestCamera",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/BoatTest.gd"
+    },
+    {
+      "path": "res://scenes/Boot.tscn",
+      "ext_resources": [
+        {
+          "type": "Script",
+          "path": "res://scripts/Boot.gd",
+          "id": "1"
+        }
+      ],
+      "root_type": "Control",
+      "root_name": "Boot",
+      "nodes": [
+        {
+          "name": "Boot",
+          "type": "Control",
+          "parent": "."
+        },
+        {
+          "name": "BG",
+          "type": "ColorRect",
+          "parent": "."
+        },
+        {
+          "name": "Center",
+          "type": "CenterContainer",
+          "parent": "."
+        },
+        {
+          "name": "VBox",
+          "type": "VBoxContainer",
+          "parent": "Center"
+        },
+        {
+          "name": "Title",
+          "type": "Label",
+          "parent": "Center/VBox"
+        },
+        {
+          "name": "Sub",
+          "type": "Label",
+          "parent": "Center/VBox"
+        },
+        {
+          "name": "Hint",
+          "type": "Label",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/Boot.gd"
+    },
+    {
+      "path": "res://scenes/JunctionPilot.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/ashfield_junction_pilot.glb",
+          "id": "1"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/JunctionPilotCam.gd",
+          "id": "2"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "JunctionPilot",
+      "nodes": [
+        {
+          "name": "JunctionPilot",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "WorldEnvironment",
+          "type": "WorldEnvironment",
+          "parent": "."
+        },
+        {
+          "name": "DirectionalLight3D",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "Camera3D",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/JunctionPilotCam.gd"
+    },
+    {
+      "path": "res://scenes/M01_Playable.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://scenes/Player.tscn",
+          "id": "1"
+        },
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/warehouse_playable.glb",
+          "id": "2"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/Interactable.gd",
+          "id": "3"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/HUD.gd",
+          "id": "4"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/M01Playable.gd",
+          "id": "5"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "M01",
+      "nodes": [
+        {
+          "name": "M01",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "WorldEnvironment",
+          "type": "WorldEnvironment",
+          "parent": "."
+        },
+        {
+          "name": "Interact_Drawers",
+          "type": "Area3D",
+          "parent": "."
+        },
+        {
+          "name": "Col",
+          "type": "CollisionShape3D",
+          "parent": "Interact_Drawers"
+        },
+        {
+          "name": "Interact_Clothing",
+          "type": "Area3D",
+          "parent": "."
+        },
+        {
+          "name": "Col",
+          "type": "CollisionShape3D",
+          "parent": "Interact_Clothing"
+        },
+        {
+          "name": "Interact_Phone",
+          "type": "Area3D",
+          "parent": "."
+        },
+        {
+          "name": "Col",
+          "type": "CollisionShape3D",
+          "parent": "Interact_Phone"
+        },
+        {
+          "name": "Interact_Window",
+          "type": "Area3D",
+          "parent": "."
+        },
+        {
+          "name": "Col",
+          "type": "CollisionShape3D",
+          "parent": "Interact_Window"
+        },
+        {
+          "name": "Interact_Footprints",
+          "type": "Area3D",
+          "parent": "."
+        },
+        {
+          "name": "Col",
+          "type": "CollisionShape3D",
+          "parent": "Interact_Footprints"
+        },
+        {
+          "name": "HUD",
+          "type": "CanvasLayer",
+          "parent": "."
+        },
+        {
+          "name": "Margin",
+          "type": "Margin",
+          "parent": "HUD"
+        },
+        {
+          "name": "Prompt",
+          "type": "Label",
+          "parent": "HUD/Margin"
+        },
+        {
+          "name": "MissionTitle",
+          "type": "Label",
+          "parent": "HUD/Margin"
+        },
+        {
+          "name": "Objectives",
+          "type": "Label",
+          "parent": "HUD/Margin"
+        }
+      ],
+      "script": "res://scripts/Interactable.gd"
+    },
+    {
+      "path": "res://scenes/M01_Render.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://scenes/Player.tscn",
+          "id": "1"
+        },
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/warehouse_playable.glb",
+          "id": "2"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/M01PlayableRender.gd",
+          "id": "3"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "M01Render",
+      "nodes": [
+        {
+          "name": "M01Render",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "WorldEnvironment",
+          "type": "WorldEnvironment",
+          "parent": "."
+        },
+        {
+          "name": "SunLight",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "InteriorLamp",
+          "type": "OmniLight3D",
+          "parent": "."
+        },
+        {
+          "name": "RenderCamera",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/M01PlayableRender.gd"
+    },
+    {
+      "path": "res://scenes/M01_SimpleRender.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/warehouse_playable.glb",
+          "id": "1"
+        },
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/marcus_hero_pilot.glb",
+          "id": "2"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/M01SimpleRender.gd",
+          "id": "3"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "M01Simple",
+      "nodes": [
+        {
+          "name": "M01Simple",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "WorldEnvironment",
+          "type": "WorldEnvironment",
+          "parent": "."
+        },
+        {
+          "name": "SunLight",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "InteriorLamp",
+          "type": "OmniLight3D",
+          "parent": "."
+        },
+        {
+          "name": "Camera3D",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/M01SimpleRender.gd"
+    },
+    {
+      "path": "res://scenes/MarcusPilot.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/marcus_hero_pilot.glb",
+          "id": "1"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/MarcusPilotCam.gd",
+          "id": "2"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "MarcusPilot",
+      "nodes": [
+        {
+          "name": "MarcusPilot",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "WorldEnvironment",
+          "type": "WorldEnvironment",
+          "parent": "."
+        },
+        {
+          "name": "KeyLight",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "FillLight",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "RimLight",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "Camera3D",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/MarcusPilotCam.gd"
+    },
+    {
+      "path": "res://scenes/NavTest.tscn",
+      "ext_resources": [
+        {
+          "type": "Script",
+          "path": "res://scripts/NavTest.gd",
+          "id": "1"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "NavTest",
+      "nodes": [
+        {
+          "name": "NavTest",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "Camera3D",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/NavTest.gd"
+    },
+    {
+      "path": "res://scenes/Player.tscn",
+      "ext_resources": [
+        {
+          "type": "Script",
+          "path": "res://scripts/PlayerController.gd",
+          "id": "1"
+        },
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/marcus_combat.glb",
+          "id": "2"
+        }
+      ],
+      "root_type": "CharacterBody3D",
+      "root_name": "Player",
+      "nodes": [
+        {
+          "name": "Player",
+          "type": "CharacterBody3D",
+          "parent": "."
+        },
+        {
+          "name": "CollisionShape3D",
+          "type": "CollisionShape3D",
+          "parent": "."
+        },
+        {
+          "name": "Model",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "SpringArm3D",
+          "type": "SpringArm3D",
+          "parent": "."
+        },
+        {
+          "name": "Camera3D",
+          "type": "Camera3D",
+          "parent": "SpringArm3D"
+        },
+        {
+          "name": "InteractionRay",
+          "type": "RayCast3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/PlayerController.gd"
+    },
+    {
+      "path": "res://scenes/R05_Check.tscn",
+      "ext_resources": [
+        {
+          "type": "Script",
+          "path": "res://scripts/r05_check_skeleton.gd",
+          "id": "1"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "R05Check",
+      "nodes": [
+        {
+          "name": "R05Check",
+          "type": "Node3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/r05_check_skeleton.gd"
+    },
+    {
+      "path": "res://scenes/R05_Render.tscn",
+      "ext_resources": [
+        {
+          "type": "Script",
+          "path": "res://scripts/r05_render_evidence.gd",
+          "id": "1"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "R05Render",
+      "nodes": [
+        {
+          "name": "R05Render",
+          "type": "Node3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/r05_render_evidence.gd"
+    },
+    {
+      "path": "res://scenes/R07_QualityAnchor.tscn",
+      "ext_resources": [
+        {
+          "type": "Script",
+          "path": "res://scripts/run07_quality_anchor.gd",
+          "id": "1"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "R07QualityAnchor",
+      "nodes": [
+        {
+          "name": "R07QualityAnchor",
+          "type": "Node3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/run07_quality_anchor.gd"
+    },
+    {
+      "path": "res://scenes/R08_Render.tscn",
+      "ext_resources": [
+        {
+          "type": "Script",
+          "path": "res://scripts/run08_render_emblem.gd",
+          "id": "1"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "R08Render",
+      "nodes": [
+        {
+          "name": "R08Render",
+          "type": "Node3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/run08_render_emblem.gd"
+    },
+    {
+      "path": "res://scenes/R09_Render.tscn",
+      "ext_resources": [
+        {
+          "type": "Script",
+          "path": "res://scripts/run09_render_title.gd",
+          "id": "1"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "R09Render",
+      "nodes": [
+        {
+          "name": "R09Render",
+          "type": "Node3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/run09_render_title.gd"
+    },
+    {
+      "path": "res://scenes/R10_CastReveal.tscn",
+      "ext_resources": [
+        {
+          "type": "Script",
+          "path": "res://scripts/run10_cast_reveal.gd",
+          "id": "1"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "R10CastReveal",
+      "nodes": [
+        {
+          "name": "R10CastReveal",
+          "type": "Node3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/run10_cast_reveal.gd"
+    },
+    {
+      "path": "res://scenes/RoadPilot.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/road_segment_pilot.glb",
+          "id": "1"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/RoadPilotCam.gd",
+          "id": "2"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "RoadPilot",
+      "nodes": [
+        {
+          "name": "RoadPilot",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "WorldEnvironment",
+          "type": "WorldEnvironment",
+          "parent": "."
+        },
+        {
+          "name": "DirectionalLight3D",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "Camera3D",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/RoadPilotCam.gd"
+    },
+    {
+      "path": "res://scenes/SedanPilot.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/sedan_pilot.glb",
+          "id": "1"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/SedanPilotCam.gd",
+          "id": "2"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "SedanPilot",
+      "nodes": [
+        {
+          "name": "SedanPilot",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "WorldEnvironment",
+          "type": "WorldEnvironment",
+          "parent": "."
+        },
+        {
+          "name": "KeyLight",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "FillLight",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "Camera3D",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/SedanPilotCam.gd"
+    },
+    {
+      "path": "res://scenes/Vehicle.tscn",
+      "ext_resources": [
+        {
+          "type": "Script",
+          "path": "res://scripts/VehicleController.gd",
+          "id": "1"
+        },
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/sedan_pilot.glb",
+          "id": "2"
+        }
+      ],
+      "root_type": "CharacterBody3D",
+      "root_name": "Vehicle",
+      "nodes": [
+        {
+          "name": "Vehicle",
+          "type": "CharacterBody3D",
+          "parent": "."
+        },
+        {
+          "name": "CollisionShape3D",
+          "type": "CollisionShape3D",
+          "parent": "."
+        },
+        {
+          "name": "CameraPivot",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "ChaseCamera",
+          "type": "Camera3D",
+          "parent": "CameraPivot"
+        }
+      ],
+      "script": "res://scripts/VehicleController.gd"
+    },
+    {
+      "path": "res://scenes/VehicleMinimal.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/sedan_pilot.glb",
+          "id": "1"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/VehicleMinimalTest.gd",
+          "id": "2"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "Minimal",
+      "nodes": [
+        {
+          "name": "Minimal",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "SunLight",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "Road",
+          "type": "StaticBody3D",
+          "parent": "."
+        },
+        {
+          "name": "RoadMesh",
+          "type": "MeshInstance3D",
+          "parent": "Road"
+        },
+        {
+          "name": "RoadCollision",
+          "type": "CollisionShape3D",
+          "parent": "Road"
+        },
+        {
+          "name": "Vehicle",
+          "type": "VehicleBody3D",
+          "parent": "."
+        },
+        {
+          "name": "WheelFL",
+          "type": "VehicleWheel3D",
+          "parent": "Vehicle"
+        },
+        {
+          "name": "WheelFR",
+          "type": "VehicleWheel3D",
+          "parent": "Vehicle"
+        },
+        {
+          "name": "WheelRL",
+          "type": "VehicleWheel3D",
+          "parent": "Vehicle"
+        },
+        {
+          "name": "WheelRR",
+          "type": "VehicleWheel3D",
+          "parent": "Vehicle"
+        },
+        {
+          "name": "Camera3D",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/VehicleMinimalTest.gd"
+    },
+    {
+      "path": "res://scenes/VehicleTest.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://scenes/Vehicle.tscn",
+          "id": "1"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/VehicleTest.gd",
+          "id": "2"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "VehicleTest",
+      "nodes": [
+        {
+          "name": "VehicleTest",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "WorldEnvironment",
+          "type": "WorldEnvironment",
+          "parent": "."
+        },
+        {
+          "name": "SunLight",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "Road",
+          "type": "StaticBody3D",
+          "parent": "."
+        },
+        {
+          "name": "RoadMesh",
+          "type": "MeshInstance3D",
+          "parent": "Road"
+        },
+        {
+          "name": "RoadCollision",
+          "type": "CollisionShape3D",
+          "parent": "Road"
+        },
+        {
+          "name": "TestCamera",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/VehicleTest.gd"
+    },
+    {
+      "path": "res://scenes/WarehousePilot.tscn",
+      "ext_resources": [
+        {
+          "type": "PackedScene",
+          "path": "res://assets/models/warehouse_home_m01.glb",
+          "id": "1"
+        },
+        {
+          "type": "Script",
+          "path": "res://scripts/WarehousePilotCam.gd",
+          "id": "2"
+        }
+      ],
+      "root_type": "Node3D",
+      "root_name": "WarehousePilot",
+      "nodes": [
+        {
+          "name": "WarehousePilot",
+          "type": "Node3D",
+          "parent": "."
+        },
+        {
+          "name": "WorldEnvironment",
+          "type": "WorldEnvironment",
+          "parent": "."
+        },
+        {
+          "name": "DirectionalLight3D",
+          "type": "DirectionalLight3D",
+          "parent": "."
+        },
+        {
+          "name": "Camera3D",
+          "type": "Camera3D",
+          "parent": "."
+        }
+      ],
+      "script": "res://scripts/WarehousePilotCam.gd"
+    }
+  ],
+  "state_authority": {
+    "Logger": {
+      "owns": "log buffer (debug only)",
+      "persistence": "in-memory only",
+      "authority": "diagnostic messages"
+    },
+    "Events": {
+      "owns": "global notification bus",
+      "persistence": "none",
+      "authority": "scene-request routing, UI notifications"
+    },
+    "AudioManager": {
+      "owns": "audio bus graph, SFX voice pool, ambience player",
+      "persistence": "none (rebuilt on ready)",
+      "authority": "all audio playback"
+    },
+    "MissionService": {
+      "owns": "current mission id, objective states, completed missions list",
+      "persistence": "via GameState (serialize/deserialize)",
+      "authority": "mission progression, objective completion, mission lifecycle signals"
+    },
+    "GameState": {
+      "owns": "save slot, save version, autosave schedule",
+      "persistence": "user://saves/ (atomic write + rename)",
+      "authority": "save/load, schema migration, integrity check"
+    }
+  }
+}

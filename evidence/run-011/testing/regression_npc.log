@@ -1,0 +1,35 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+=== NPC AI PERCEPTION + STATE MACHINE TEST ===
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] navigate_to (res://scripts/GridNPC.gd:28)
+       [1] _start_patrol (res://scripts/NPCAI.gd:53)
+       [2] set_patrol_points (res://scripts/NPCAI.gd:48)
+       [3] _run_test (res://tests/test_npc_ai.gd:63)
+       [4] _init (res://tests/test_npc_ai.gd:16)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:649)
+   GDScript backtrace (most recent call first):
+       [0] navigate_to (res://scripts/GridNPC.gd:32)
+       [1] _start_patrol (res://scripts/NPCAI.gd:53)
+       [2] set_patrol_points (res://scripts/NPCAI.gd:48)
+       [3] _run_test (res://tests/test_npc_ai.gd:63)
+       [4] _init (res://tests/test_npc_ai.gd:16)
+[GridNPC] path found: 11 waypoints from (0.0, 0.0, 0.0) to (5.0, 0.0, 0.0)
+[AUDIO] bus graph built, 8 SFX voices allocated
+  [PASS] patrol_start - NPC entered PATROL state
+  [PASS] no_omniscience - NPC doesn't see player at 20m (beyond range)
+[GridNPC] path found: 23 waypoints from (5.0, 1.0, 0.0) to (15.0, 1.0, 11.0)
+  [PASS] perceives_player - NPC state=flee after seeing player
+  [PASS] state_transitions - 4 state transitions: idle->patrol, patrol->investigate, investigate->flee, flee->alert
+  [PASS] flee_reaction - NPC reached flee/patrol state (state=flee)
+
+=== TEST SUMMARY ===
+PASS: 5/5
+OVERALL: PASS
+WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

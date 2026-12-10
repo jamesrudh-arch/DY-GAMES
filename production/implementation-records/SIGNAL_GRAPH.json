@@ -1,0 +1,45 @@
+{
+  "emitters": {
+    "Events.notification_shown": {
+      "source": "res://autoload/Events.gd",
+      "args": "text: String"
+    },
+    "Events.scene_requested": {
+      "source": "res://autoload/Events.gd",
+      "args": "path: String"
+    },
+    "AudioManager.sfx_played": {
+      "source": "res://autoload/AudioManager.gd",
+      "args": "name: String"
+    },
+    "MissionService.objective_completed": {
+      "source": "res://autoload/MissionService.gd",
+      "args": "mission_id: String, objective_id: String"
+    },
+    "MissionService.mission_started": {
+      "source": "res://autoload/MissionService.gd",
+      "args": "mission_id: String"
+    },
+    "MissionService.mission_completed": {
+      "source": "res://autoload/MissionService.gd",
+      "args": "mission_id: String"
+    },
+    "MissionService.progress_changed": {
+      "source": "res://autoload/MissionService.gd",
+      "args": "mission_id: String, completed: int, total: int"
+    },
+    "GameState.saved": {
+      "source": "res://autoload/GameState.gd",
+      "args": "slot: int"
+    },
+    "GameState.loaded": {
+      "source": "res://autoload/GameState.gd",
+      "args": "slot: int"
+    },
+    "GameState.save_failed": {
+      "source": "res://autoload/GameState.gd",
+      "args": "reason: String"
+    }
+  },
+  "consumers": []
+}

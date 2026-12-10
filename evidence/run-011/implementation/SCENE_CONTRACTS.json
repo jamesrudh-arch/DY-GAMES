@@ -1,0 +1,1057 @@
+[
+  {
+    "path": "res://scenes/AshfieldDistrict.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/ashfield_district_run1.glb",
+        "id": "1"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/AshfieldDistrictRender.gd",
+        "id": "2"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "AshfieldDistrict",
+    "nodes": [
+      {
+        "name": "AshfieldDistrict",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "WorldEnvironment",
+        "type": "WorldEnvironment",
+        "parent": "."
+      },
+      {
+        "name": "SunLight",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "Camera3D",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/AshfieldDistrictRender.gd"
+  },
+  {
+    "path": "res://scenes/AudioPilot.tscn",
+    "ext_resources": [
+      {
+        "type": "Script",
+        "path": "res://scripts/AudioPilot.gd",
+        "id": "1"
+      }
+    ],
+    "root_type": "Node",
+    "root_name": "AudioPilot",
+    "nodes": [
+      {
+        "name": "AudioPilot",
+        "type": "Node",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/AudioPilot.gd"
+  },
+  {
+    "path": "res://scenes/Boat.tscn",
+    "ext_resources": [
+      {
+        "type": "Script",
+        "path": "res://scripts/WatercraftController.gd",
+        "id": "1"
+      },
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/service_boat_pilot.glb",
+        "id": "2"
+      }
+    ],
+    "root_type": "CharacterBody3D",
+    "root_name": "Boat",
+    "nodes": [
+      {
+        "name": "Boat",
+        "type": "CharacterBody3D",
+        "parent": "."
+      },
+      {
+        "name": "CollisionShape3D",
+        "type": "CollisionShape3D",
+        "parent": "."
+      },
+      {
+        "name": "CameraPivot",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "ChaseCamera",
+        "type": "Camera3D",
+        "parent": "CameraPivot"
+      }
+    ],
+    "script": "res://scripts/WatercraftController.gd"
+  },
+  {
+    "path": "res://scenes/BoatPilot.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/service_boat_pilot.glb",
+        "id": "1"
+      },
+      {
+        "type": "Shader",
+        "path": "res://assets/shaders/water.gdshader",
+        "id": "2"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/BoatPilotCam.gd",
+        "id": "3"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "BoatPilot",
+    "nodes": [
+      {
+        "name": "BoatPilot",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "WorldEnvironment",
+        "type": "WorldEnvironment",
+        "parent": "."
+      },
+      {
+        "name": "SunLight",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "WaterSurface",
+        "type": "MeshInstance3D",
+        "parent": "."
+      },
+      {
+        "name": "Shoreline",
+        "type": "CSGBox3D",
+        "parent": "."
+      },
+      {
+        "name": "Camera3D",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/BoatPilotCam.gd"
+  },
+  {
+    "path": "res://scenes/BoatTest.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://scenes/Boat.tscn",
+        "id": "1"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/BoatTest.gd",
+        "id": "2"
+      },
+      {
+        "type": "Shader",
+        "path": "res://assets/shaders/water.gdshader",
+        "id": "3"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "BoatTest",
+    "nodes": [
+      {
+        "name": "BoatTest",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "WorldEnvironment",
+        "type": "WorldEnvironment",
+        "parent": "."
+      },
+      {
+        "name": "SunLight",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "WaterSurface",
+        "type": "MeshInstance3D",
+        "parent": "."
+      },
+      {
+        "name": "TestCamera",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/BoatTest.gd"
+  },
+  {
+    "path": "res://scenes/Boot.tscn",
+    "ext_resources": [
+      {
+        "type": "Script",
+        "path": "res://scripts/Boot.gd",
+        "id": "1"
+      }
+    ],
+    "root_type": "Control",
+    "root_name": "Boot",
+    "nodes": [
+      {
+        "name": "Boot",
+        "type": "Control",
+        "parent": "."
+      },
+      {
+        "name": "BG",
+        "type": "ColorRect",
+        "parent": "."
+      },
+      {
+        "name": "Center",
+        "type": "CenterContainer",
+        "parent": "."
+      },
+      {
+        "name": "VBox",
+        "type": "VBoxContainer",
+        "parent": "Center"
+      },
+      {
+        "name": "Title",
+        "type": "Label",
+        "parent": "Center/VBox"
+      },
+      {
+        "name": "Sub",
+        "type": "Label",
+        "parent": "Center/VBox"
+      },
+      {
+        "name": "Hint",
+        "type": "Label",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/Boot.gd"
+  },
+  {
+    "path": "res://scenes/JunctionPilot.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/ashfield_junction_pilot.glb",
+        "id": "1"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/JunctionPilotCam.gd",
+        "id": "2"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "JunctionPilot",
+    "nodes": [
+      {
+        "name": "JunctionPilot",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "WorldEnvironment",
+        "type": "WorldEnvironment",
+        "parent": "."
+      },
+      {
+        "name": "DirectionalLight3D",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "Camera3D",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/JunctionPilotCam.gd"
+  },
+  {
+    "path": "res://scenes/M01_Playable.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://scenes/Player.tscn",
+        "id": "1"
+      },
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/warehouse_playable.glb",
+        "id": "2"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/Interactable.gd",
+        "id": "3"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/HUD.gd",
+        "id": "4"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/M01Playable.gd",
+        "id": "5"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "M01",
+    "nodes": [
+      {
+        "name": "M01",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "WorldEnvironment",
+        "type": "WorldEnvironment",
+        "parent": "."
+      },
+      {
+        "name": "Interact_Drawers",
+        "type": "Area3D",
+        "parent": "."
+      },
+      {
+        "name": "Col",
+        "type": "CollisionShape3D",
+        "parent": "Interact_Drawers"
+      },
+      {
+        "name": "Interact_Clothing",
+        "type": "Area3D",
+        "parent": "."
+      },
+      {
+        "name": "Col",
+        "type": "CollisionShape3D",
+        "parent": "Interact_Clothing"
+      },
+      {
+        "name": "Interact_Phone",
+        "type": "Area3D",
+        "parent": "."
+      },
+      {
+        "name": "Col",
+        "type": "CollisionShape3D",
+        "parent": "Interact_Phone"
+      },
+      {
+        "name": "Interact_Window",
+        "type": "Area3D",
+        "parent": "."
+      },
+      {
+        "name": "Col",
+        "type": "CollisionShape3D",
+        "parent": "Interact_Window"
+      },
+      {
+        "name": "Interact_Footprints",
+        "type": "Area3D",
+        "parent": "."
+      },
+      {
+        "name": "Col",
+        "type": "CollisionShape3D",
+        "parent": "Interact_Footprints"
+      },
+      {
+        "name": "HUD",
+        "type": "CanvasLayer",
+        "parent": "."
+      },
+      {
+        "name": "Margin",
+        "type": "Margin",
+        "parent": "HUD"
+      },
+      {
+        "name": "Prompt",
+        "type": "Label",
+        "parent": "HUD/Margin"
+      },
+      {
+        "name": "MissionTitle",
+        "type": "Label",
+        "parent": "HUD/Margin"
+      },
+      {
+        "name": "Objectives",
+        "type": "Label",
+        "parent": "HUD/Margin"
+      }
+    ],
+    "script": "res://scripts/Interactable.gd"
+  },
+  {
+    "path": "res://scenes/M01_Render.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://scenes/Player.tscn",
+        "id": "1"
+      },
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/warehouse_playable.glb",
+        "id": "2"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/M01PlayableRender.gd",
+        "id": "3"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "M01Render",
+    "nodes": [
+      {
+        "name": "M01Render",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "WorldEnvironment",
+        "type": "WorldEnvironment",
+        "parent": "."
+      },
+      {
+        "name": "SunLight",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "InteriorLamp",
+        "type": "OmniLight3D",
+        "parent": "."
+      },
+      {
+        "name": "RenderCamera",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/M01PlayableRender.gd"
+  },
+  {
+    "path": "res://scenes/M01_SimpleRender.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/warehouse_playable.glb",
+        "id": "1"
+      },
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/marcus_hero_pilot.glb",
+        "id": "2"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/M01SimpleRender.gd",
+        "id": "3"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "M01Simple",
+    "nodes": [
+      {
+        "name": "M01Simple",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "WorldEnvironment",
+        "type": "WorldEnvironment",
+        "parent": "."
+      },
+      {
+        "name": "SunLight",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "InteriorLamp",
+        "type": "OmniLight3D",
+        "parent": "."
+      },
+      {
+        "name": "Camera3D",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/M01SimpleRender.gd"
+  },
+  {
+    "path": "res://scenes/MarcusPilot.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/marcus_hero_pilot.glb",
+        "id": "1"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/MarcusPilotCam.gd",
+        "id": "2"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "MarcusPilot",
+    "nodes": [
+      {
+        "name": "MarcusPilot",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "WorldEnvironment",
+        "type": "WorldEnvironment",
+        "parent": "."
+      },
+      {
+        "name": "KeyLight",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "FillLight",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "RimLight",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "Camera3D",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/MarcusPilotCam.gd"
+  },
+  {
+    "path": "res://scenes/NavTest.tscn",
+    "ext_resources": [
+      {
+        "type": "Script",
+        "path": "res://scripts/NavTest.gd",
+        "id": "1"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "NavTest",
+    "nodes": [
+      {
+        "name": "NavTest",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "Camera3D",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/NavTest.gd"
+  },
+  {
+    "path": "res://scenes/Player.tscn",
+    "ext_resources": [
+      {
+        "type": "Script",
+        "path": "res://scripts/PlayerController.gd",
+        "id": "1"
+      },
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/marcus_combat.glb",
+        "id": "2"
+      }
+    ],
+    "root_type": "CharacterBody3D",
+    "root_name": "Player",
+    "nodes": [
+      {
+        "name": "Player",
+        "type": "CharacterBody3D",
+        "parent": "."
+      },
+      {
+        "name": "CollisionShape3D",
+        "type": "CollisionShape3D",
+        "parent": "."
+      },
+      {
+        "name": "Model",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "SpringArm3D",
+        "type": "SpringArm3D",
+        "parent": "."
+      },
+      {
+        "name": "Camera3D",
+        "type": "Camera3D",
+        "parent": "SpringArm3D"
+      },
+      {
+        "name": "InteractionRay",
+        "type": "RayCast3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/PlayerController.gd"
+  },
+  {
+    "path": "res://scenes/R05_Check.tscn",
+    "ext_resources": [
+      {
+        "type": "Script",
+        "path": "res://scripts/r05_check_skeleton.gd",
+        "id": "1"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "R05Check",
+    "nodes": [
+      {
+        "name": "R05Check",
+        "type": "Node3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/r05_check_skeleton.gd"
+  },
+  {
+    "path": "res://scenes/R05_Render.tscn",
+    "ext_resources": [
+      {
+        "type": "Script",
+        "path": "res://scripts/r05_render_evidence.gd",
+        "id": "1"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "R05Render",
+    "nodes": [
+      {
+        "name": "R05Render",
+        "type": "Node3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/r05_render_evidence.gd"
+  },
+  {
+    "path": "res://scenes/R07_QualityAnchor.tscn",
+    "ext_resources": [
+      {
+        "type": "Script",
+        "path": "res://scripts/run07_quality_anchor.gd",
+        "id": "1"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "R07QualityAnchor",
+    "nodes": [
+      {
+        "name": "R07QualityAnchor",
+        "type": "Node3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/run07_quality_anchor.gd"
+  },
+  {
+    "path": "res://scenes/R08_Render.tscn",
+    "ext_resources": [
+      {
+        "type": "Script",
+        "path": "res://scripts/run08_render_emblem.gd",
+        "id": "1"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "R08Render",
+    "nodes": [
+      {
+        "name": "R08Render",
+        "type": "Node3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/run08_render_emblem.gd"
+  },
+  {
+    "path": "res://scenes/R09_Render.tscn",
+    "ext_resources": [
+      {
+        "type": "Script",
+        "path": "res://scripts/run09_render_title.gd",
+        "id": "1"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "R09Render",
+    "nodes": [
+      {
+        "name": "R09Render",
+        "type": "Node3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/run09_render_title.gd"
+  },
+  {
+    "path": "res://scenes/R10_CastReveal.tscn",
+    "ext_resources": [
+      {
+        "type": "Script",
+        "path": "res://scripts/run10_cast_reveal.gd",
+        "id": "1"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "R10CastReveal",
+    "nodes": [
+      {
+        "name": "R10CastReveal",
+        "type": "Node3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/run10_cast_reveal.gd"
+  },
+  {
+    "path": "res://scenes/RoadPilot.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/road_segment_pilot.glb",
+        "id": "1"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/RoadPilotCam.gd",
+        "id": "2"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "RoadPilot",
+    "nodes": [
+      {
+        "name": "RoadPilot",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "WorldEnvironment",
+        "type": "WorldEnvironment",
+        "parent": "."
+      },
+      {
+        "name": "DirectionalLight3D",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "Camera3D",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/RoadPilotCam.gd"
+  },
+  {
+    "path": "res://scenes/SedanPilot.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/sedan_pilot.glb",
+        "id": "1"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/SedanPilotCam.gd",
+        "id": "2"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "SedanPilot",
+    "nodes": [
+      {
+        "name": "SedanPilot",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "WorldEnvironment",
+        "type": "WorldEnvironment",
+        "parent": "."
+      },
+      {
+        "name": "KeyLight",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "FillLight",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "Camera3D",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/SedanPilotCam.gd"
+  },
+  {
+    "path": "res://scenes/Vehicle.tscn",
+    "ext_resources": [
+      {
+        "type": "Script",
+        "path": "res://scripts/VehicleController.gd",
+        "id": "1"
+      },
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/sedan_pilot.glb",
+        "id": "2"
+      }
+    ],
+    "root_type": "CharacterBody3D",
+    "root_name": "Vehicle",
+    "nodes": [
+      {
+        "name": "Vehicle",
+        "type": "CharacterBody3D",
+        "parent": "."
+      },
+      {
+        "name": "CollisionShape3D",
+        "type": "CollisionShape3D",
+        "parent": "."
+      },
+      {
+        "name": "CameraPivot",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "ChaseCamera",
+        "type": "Camera3D",
+        "parent": "CameraPivot"
+      }
+    ],
+    "script": "res://scripts/VehicleController.gd"
+  },
+  {
+    "path": "res://scenes/VehicleMinimal.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/sedan_pilot.glb",
+        "id": "1"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/VehicleMinimalTest.gd",
+        "id": "2"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "Minimal",
+    "nodes": [
+      {
+        "name": "Minimal",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "SunLight",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "Road",
+        "type": "StaticBody3D",
+        "parent": "."
+      },
+      {
+        "name": "RoadMesh",
+        "type": "MeshInstance3D",
+        "parent": "Road"
+      },
+      {
+        "name": "RoadCollision",
+        "type": "CollisionShape3D",
+        "parent": "Road"
+      },
+      {
+        "name": "Vehicle",
+        "type": "VehicleBody3D",
+        "parent": "."
+      },
+      {
+        "name": "WheelFL",
+        "type": "VehicleWheel3D",
+        "parent": "Vehicle"
+      },
+      {
+        "name": "WheelFR",
+        "type": "VehicleWheel3D",
+        "parent": "Vehicle"
+      },
+      {
+        "name": "WheelRL",
+        "type": "VehicleWheel3D",
+        "parent": "Vehicle"
+      },
+      {
+        "name": "WheelRR",
+        "type": "VehicleWheel3D",
+        "parent": "Vehicle"
+      },
+      {
+        "name": "Camera3D",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/VehicleMinimalTest.gd"
+  },
+  {
+    "path": "res://scenes/VehicleTest.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://scenes/Vehicle.tscn",
+        "id": "1"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/VehicleTest.gd",
+        "id": "2"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "VehicleTest",
+    "nodes": [
+      {
+        "name": "VehicleTest",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "WorldEnvironment",
+        "type": "WorldEnvironment",
+        "parent": "."
+      },
+      {
+        "name": "SunLight",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "Road",
+        "type": "StaticBody3D",
+        "parent": "."
+      },
+      {
+        "name": "RoadMesh",
+        "type": "MeshInstance3D",
+        "parent": "Road"
+      },
+      {
+        "name": "RoadCollision",
+        "type": "CollisionShape3D",
+        "parent": "Road"
+      },
+      {
+        "name": "TestCamera",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/VehicleTest.gd"
+  },
+  {
+    "path": "res://scenes/WarehousePilot.tscn",
+    "ext_resources": [
+      {
+        "type": "PackedScene",
+        "path": "res://assets/models/warehouse_home_m01.glb",
+        "id": "1"
+      },
+      {
+        "type": "Script",
+        "path": "res://scripts/WarehousePilotCam.gd",
+        "id": "2"
+      }
+    ],
+    "root_type": "Node3D",
+    "root_name": "WarehousePilot",
+    "nodes": [
+      {
+        "name": "WarehousePilot",
+        "type": "Node3D",
+        "parent": "."
+      },
+      {
+        "name": "WorldEnvironment",
+        "type": "WorldEnvironment",
+        "parent": "."
+      },
+      {
+        "name": "DirectionalLight3D",
+        "type": "DirectionalLight3D",
+        "parent": "."
+      },
+      {
+        "name": "Camera3D",
+        "type": "Camera3D",
+        "parent": "."
+      }
+    ],
+    "script": "res://scripts/WarehousePilotCam.gd"
+  }
+]

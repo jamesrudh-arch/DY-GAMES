@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+=== RUN 11 RUNTIME ARCHITECTURE CHECK ===
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1910)
+   GDScript backtrace (most recent call first):
+       [0] _init (/tmp/run11_check.gd:9)
+  [FAIL] autoload missing at runtime: Events
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1910)
+   GDScript backtrace (most recent call first):
+       [0] _init (/tmp/run11_check.gd:9)
+  [FAIL] autoload missing at runtime: Logger
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1910)
+   GDScript backtrace (most recent call first):
+       [0] _init (/tmp/run11_check.gd:9)
+  [FAIL] autoload missing at runtime: AudioManager
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1910)
+   GDScript backtrace (most recent call first):
+       [0] _init (/tmp/run11_check.gd:9)
+  [FAIL] autoload missing at runtime: MissionService
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1910)
+   GDScript backtrace (most recent call first):
+       [0] _init (/tmp/run11_check.gd:9)
+  [FAIL] autoload missing at runtime: GameState
+  [PASS] main_scene = res://scenes/Boot.tscn
+  [PASS] renderer = gl_compatibility
+  [PASS] GDScript-only runtime (no C#)
+  [PASS] features = ["4.7", "GL Compatibility"]
+  [PASS] mission JSONs = 48/48
+  [PASS] Boot.gd parses
+  [PASS] R10_CastReveal.tscn loads
+  [PASS] M01_Playable.tscn loads
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1910)
+   GDScript backtrace (most recent call first):
+       [0] _init (/tmp/run11_check.gd:58)
+ERROR: Node not found: "/root/MissionService" (absolute path attempted from "root").
+   at: get_node (scene/main/node.cpp:1972)
+   GDScript backtrace (most recent call first):
+       [0] _init (/tmp/run11_check.gd:58)
+SCRIPT ERROR: Attempt to call function 'load_mission' in base 'null instance' on a null instance.
+          at: _init (/tmp/run11_check.gd:59)
+          GDScript backtrace (most recent call first):
+              [0] _init (/tmp/run11_check.gd:59)
+[AUDIO] bus graph built, 8 SFX voices allocated
