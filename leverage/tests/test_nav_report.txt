@@ -1,0 +1,12 @@
+NAVIGATION + NPC PATHFINDING TEST
+Date: { "year": 2026, "month": 12, "day": 10, "weekday": 4, "hour": 9, "minute": 52, "second": 20, "dst": false }
+
+navigator_created: PASS: GridNavigator 40x40 @ 0.5m = 20x20m area
+obstacle_marked: PASS: obstacle at (3,0,0) is unwalkable
+path_found: PASS: path with 33 waypoints found around obstacle
+path_avoids_obstacle: PASS: path avoids obstacle region
+path_clear: PASS: path found in clear area: 33 waypoints
+unreachable_handled: PASS: unreachable query handled (path=0)
+npc_navigation: PASS: NPC reached 3/3 waypoints
+
+OVERALL: PASS
