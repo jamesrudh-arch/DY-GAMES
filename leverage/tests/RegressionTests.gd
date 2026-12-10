@@ -35,9 +35,13 @@ func _ready() -> void:
         _run("save_integrity_check", _test_save_integrity)
         _run("mission_validator_m01_ok", _test_mission_validator_ok)
         _run("mission_validator_m02_ok", _test_mission_validator_m02_ok)
+        _run("mission_validator_m03_ok", _test_mission_validator_m03_ok)
+        _run("mission_validator_m04_ok", _test_mission_validator_m04_ok)
         _run("mission_validator_rejects_no_entry", _test_mission_validator_rejects)
         _run("mission_state_machine_complete", _test_mission_state_machine)
         _run("mission_m02_state_machine", _test_m02_state_machine)
+        _run("mission_m03_state_machine", _test_m03_state_machine)
+        _run("mission_m04_state_machine", _test_m04_state_machine)
         _run("heat_incident_distinct_deltas", _test_heat_distinct)
         _run("openline_trust_gating", _test_openline_trust)
         _run("ledger_debt_token", _test_ledger_token)
@@ -117,6 +121,30 @@ func _test_mission_validator_m02_ok() -> void:
         _assert(dd["branch"].has("key") and dd["branch"]["key"] == "m02_intervention", "M02 branch key mismatch")
         _assert(dd.has("persistent_consequence"), "M02 missing persistent_consequence")
 
+func _test_mission_validator_m03_ok() -> void:
+        var f := FileAccess.open("res://data/missions/M03.json", FileAccess.READ)
+        var d: Variant = JSON.parse_string(f.get_as_text())
+        f.close()
+        _assert(d != null, "M03.json could not be parsed")
+        _assert(MissionService.validate(d) == OK, "M03 should validate OK")
+        var dd: Dictionary = d
+        _assert(dd.has("branch") and dd["branch"]["key"] == "m03_share_with_switch", "M03 branch key mismatch")
+        _assert(dd["gameplay_tags"].has("blue_ledger_link"), "M03 should tag blue_ledger_link")
+
+func _test_mission_validator_m04_ok() -> void:
+        var f := FileAccess.open("res://data/missions/M04.json", FileAccess.READ)
+        var d: Variant = JSON.parse_string(f.get_as_text())
+        f.close()
+        _assert(d != null, "M04.json could not be parsed")
+        _assert(MissionService.validate(d) == OK, "M04 should validate OK")
+        var dd: Dictionary = d
+        _assert(dd["branch"]["key"] == "m04_escort_or_hidden", "M04 branch key mismatch")
+        # M04 has two parallel route objectives both feeding into safehouse_arrival — verify the graph
+        var obj_ids: Array = []
+        for o in dd["objectives"]: obj_ids.append(o["id"])
+        _assert(obj_ids.has("obj_route_escort") and obj_ids.has("obj_route_hidden"), "M04 missing route objectives")
+        _assert(obj_ids.has("obj_safehouse_arrival"), "M04 missing safehouse_arrival")
+
 func _test_mission_validator_rejects() -> void:
         var bad := {
                 "id":"BAD","title":"Bad",
@@ -146,6 +174,36 @@ func _test_m02_state_machine() -> void:
                 MissionService.complete_objective(o)
                 _assert(MissionService.completed_objectives("M02").has(o), "M02 objective not recorded: " + o)
         _assert(MissionService.is_mission_complete("M02"), "M02 should be complete after all required objectives")
+
+func _test_m03_state_machine() -> void:
+        _assert(MissionService.start("M03") == true, "start M03 failed")
+        _assert(MissionService.active_id() == "M03", "active not M03")
+        var order := ["obj_return_warehouse","obj_find_boiler","obj_move_boiler","obj_read_wall",
+                      "obj_find_vane_name","obj_find_circled_date","obj_call_switch"]
+        for o in order:
+                MissionService.complete_objective(o)
+                _assert(MissionService.completed_objectives("M03").has(o), "M03 objective not recorded: " + o)
+        _assert(MissionService.is_mission_complete("M03"), "M03 should be complete after all required objectives")
+
+func _test_m04_state_machine() -> void:
+        _assert(MissionService.start("M04") == true, "start M04 failed")
+        _assert(MissionService.active_id() == "M04", "active not M04")
+        # M04 has two parallel routes; either one alone completes the safehouse arrival
+        var common := ["obj_hear_alarm","obj_run_to_workshop","obj_find_mags","obj_assess_threat","obj_decide_escort"]
+        for o in common:
+                MissionService.complete_objective(o)
+                _assert(MissionService.completed_objectives("M04").has(o), "M04 objective not recorded: " + o)
+        # take the escort route
+        MissionService.complete_objective("obj_route_escort")
+        MissionService.complete_objective("obj_safehouse_arrival")
+        _assert(MissionService.is_mission_complete("M04"), "M04 should be complete via escort route")
+        # verify hidden route also works (restart)
+        MissionService.start("M04")
+        for o in common:
+                MissionService.complete_objective(o)
+        MissionService.complete_objective("obj_route_hidden")
+        MissionService.complete_objective("obj_safehouse_arrival")
+        _assert(MissionService.is_mission_complete("M04"), "M04 should be complete via hidden route")
 
 # ---- HeatService ----
 func _test_heat_distinct() -> void:

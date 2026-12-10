@@ -17,11 +17,11 @@ h2{font-size:16px;color:#58a6ff;margin:24px 0 8px;border-bottom:1px solid #30363
 a{color:#58a6ff}
 </style></head><body>
 <h1>LEVERAGE: CINDER CITY — Master Roadmap Status</h1>
-<div class="sub">Generated 2026-12-10 03:11 UTC · Branch <code>main</code> · HEAD <code>a1d68ad</code></div>
+<div class="sub">Generated 2026-12-10 03:12 UTC · Branch <code>main</code> · HEAD <code>7b1bbf7</code></div>
 <div class="counts">
-<div><b>14</b>PASS</div>
+<div><b>16</b>PASS</div>
 <div><b>6</b>IN_PROGRESS</div>
-<div><b>21</b>NOT_STARTED</div>
+<div><b>19</b>NOT_STARTED</div>
 <div><b>6</b>BLOCKED_EXTERNAL</div>
 <div><b>0</b>UNVERIFIED</div>
 <div><b>0</b>FAILED</div>
@@ -46,15 +46,15 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 
 <h2>Phase P00</h2>
 <div class="card"><span class="id">P00-M1</span><span class="title">Repository baseline + canon reconciliation</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit a1d68ad</span>
+ <span class="sub">commit 7b1bbf7</span>
 <ul class="ev">
-<li>git main @ a1d68ad, working tree (this batch: Ashfield/Logger/RegressionTests fixes)</li>
+<li>git main @ 7b1bbf7, working tree (this batch: Ashfield/Logger/RegressionTests fixes)</li>
 <li>Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed</li>
 <li>production/CHECKPOINT.md</li>
 </ul>
 </div>
 <div class="card"><span class="id">P00-M2</span><span class="title">Existing implementation inventory</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit a1d68ad</span>
+ <span class="sub">commit 7b1bbf7</span>
 <ul class="ev">
 <li>leverage/ Godot project (project.godot parses 0 errors under 4.7.2)</li>
 <li>10 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json</li>
@@ -62,7 +62,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 </div>
 <div class="card"><span class="id">P00-M3</span><span class="title">Tool + environment capability report</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit a1d68ad</span>
+ <span class="sub">commit 7b1bbf7</span>
 <ul class="ev">
 <li>Godot 4.7.2 stable portable (released 2026-08-18) — VERIFIED downloaded + project opens clean</li>
 <li>Blender 5.2.0 LTS portable (released 2026-07-14) — VERIFIED downloaded + scripts run clean</li>
@@ -121,7 +121,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 </div>
 <div class="card"><span class="id">P03-M4</span><span class="title">Save architecture</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit a1d68ad</span>
+ <span class="sub">commit 7b1bbf7</span>
 <ul class="ev">
 <li>SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()</li>
 </ul>
@@ -133,7 +133,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 <div class="next" style="color:#f85149">BLOCKER: No audio device</div>
 </div>
 <div class="card"><span class="id">P03-M6</span><span class="title">Touch input architecture</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit a1d68ad</span>
+ <span class="sub">commit 7b1bbf7</span>
 <ul class="ev">
 <li>TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch</li>
 </ul>
@@ -156,7 +156,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </div>
 <h2>Phase P05</h2>
 <div class="card"><span class="id">P05-M1</span><span class="title">Marcus integration (rig + locomotion)</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit a1d68ad</span>
+ <span class="sub">commit 7b1bbf7</span>
 <ul class="ev">
 <li>scripts/blender/build_marcus.py EXPORT_OK under Blender 5.2 LTS</li>
 <li>marcus.glb: 1 skin, 21 rigged bones, 2 animations (idle, walk), 23 nodes</li>
@@ -239,9 +239,23 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 <div class="next">NEXT: P11-M03 A Name in the Wall</div>
 </div>
-<div class="card"><span class="id">P11-M03</span><span class="title">M03 A Name in the Wall</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
+<div class="card"><span class="id">P11-M03</span><span class="title">M03 A Name in the Wall</span><span class="badge" style="background:#3fb950">PASS</span>
+ <span class="sub">commit this-batch</span>
+<ul class="ev">
+<li>data/missions/M03.json authored (7 objectives, branch m03_share_with_switch, blue_ledger_link tag)</li>
+<li>First Vane organisation name-drop; introduces m03_theo_date story flag</li>
+<li>Regression tests mission_validator_m03_ok + mission_m03_state_machine PASS (15/15 total)</li>
+</ul>
+<div class="next">NEXT: P11-M04</div>
 </div>
-<div class="card"><span class="id">P11-M04</span><span class="title">M04 No Safe Address</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
+<div class="card"><span class="id">P11-M04</span><span class="title">M04 No Safe Address</span><span class="badge" style="background:#3fb950">PASS</span>
+ <span class="sub">commit this-batch</span>
+<ul class="ev">
+<li>data/missions/M04.json authored (9 objectives incl. parallel route Escort/Hidden → safehouse_arrival)</li>
+<li>Branch m04_escort_or_hidden; permanent: m04_workshop_burned</li>
+<li>Regression tests mission_validator_m04_ok + mission_m04_state_machine PASS — dual-route graph verified (both escort and hidden paths complete the mission)</li>
+</ul>
+<div class="next">NEXT: P11-M05</div>
 </div>
 <div class="card"><span class="id">P11-M05</span><span class="title">M05 The Man Who Counts</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
 </div>

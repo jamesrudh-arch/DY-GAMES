@@ -1,0 +1,34 @@
+{
+  "id": "M03",
+  "title": "A Name in the Wall",
+  "district": "ASHFIELD",
+  "act": 1,
+  "canon_purpose": "Mags tells Marcus that Theo used to scratch notes into the warehouse wall behind the boiler. Marcus returns to the warehouse and finds Theo's hidden ledger — a list of names, dates, and amounts. The name at the top is 'Vane'. This is the first time the Vane organisation is named in the campaign. Marcus also finds a date circled three times: the night Theo disappeared.",
+  "characters": ["Marcus", "Mags", "Theo (referenced)"],
+  "location": "Warehouse home, behind the boiler",
+  "min_duration_min": 8,
+  "objectives": [
+    { "id": "obj_return_warehouse", "text": "Return to the warehouse home", "requires": [], "kind": "reach_trigger" },
+    { "id": "obj_find_boiler", "text": "Find the boiler in the back room", "requires": ["obj_return_warehouse"], "kind": "interact" },
+    { "id": "obj_move_boiler", "text": "Pry the boiler aside (requires crowbar from Mags)", "requires": ["obj_find_boiler"], "kind": "interact" },
+    { "id": "obj_read_wall", "text": "Read Theo's scratched ledger on the wall", "requires": ["obj_move_boiler"], "kind": "interact_count", "count": 5 },
+    { "id": "obj_find_vane_name", "text": "Find the name 'Vane' at the top of the list", "requires": ["obj_read_wall"], "kind": "interact" },
+    { "id": "obj_find_circled_date", "text": "Identify the triple-circled date", "requires": ["obj_read_wall"], "kind": "interact" },
+    { "id": "obj_call_switch", "text": "Call Switch (Nina Okafor) — the Open Line contact introduced in M02 aftermath", "requires": ["obj_find_vane_name","obj_find_circled_date"], "kind": "dialogue" }
+  ],
+  "required_objectives": [
+    "obj_return_warehouse","obj_find_boiler","obj_move_boiler","obj_read_wall",
+    "obj_find_vane_name","obj_find_circled_date","obj_call_switch"
+  ],
+  "branch": {
+    "key": "m03_share_with_switch",
+    "prompt": "Share everything you found with Switch, or hold back the Vane name to protect her?",
+    "options": {
+      "share": "Full disclosure. Switch trust +5. She warns you Vane is not a name you say out loud.",
+      "hold":  "You hold back. Switch trust +1. She notices and offers a thinner intel package."
+    }
+  },
+  "persistent_consequence": "Marcus learns the name 'Vane' for the first time. The triple-circled date (the night Theo vanished) becomes a tracked story flag (m03_theo_date). Theo's hidden ledger becomes a Blue Ledger link — visible in the Ledger UI from this point forward.",
+  "gameplay_tags": ["puzzle", "investigate", "introduce_org:vane", "blue_ledger_link", "branch:m03_share_with_switch"],
+  "asset_requirements": "Boiler prop (movable); wall section behind boiler with scratched text (5 readable sections); phone-call UI for Switch; contextual prompts for the crowbar action."
+}

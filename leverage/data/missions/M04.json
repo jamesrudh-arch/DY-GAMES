@@ -1,0 +1,35 @@
+{
+  "id": "M04",
+  "title": "No Safe Address",
+  "district": "ASHFIELD",
+  "act": 1,
+  "canon_purpose": "Mags's workshop is hit by Knuckles' men in retaliation for M02. Marcus gets there as the thugs are leaving. Mags is wounded but alive. Marcus chooses: escort Mags openly through the streets to her backup safehouse (raises Heat, Mags trust +5), or hide her and clean the workshop of her tools first (Heat 0, Mags trust 0, but the thugs' names are learned from a dropped receipt).",
+  "characters": ["Marcus", "Mags", "Knuckles' Thug C", "Knuckles' Thug D"],
+  "location": "Mags's workshop + Ashfield backstreets",
+  "min_duration_min": 12,
+  "objectives": [
+    { "id": "obj_hear_alarm", "text": "Hear the workshop alarm over the Open Line", "requires": [], "kind": "interact" },
+    { "id": "obj_run_to_workshop", "text": "Run to Mags's workshop (timer: 90 seconds)", "requires": ["obj_hear_alarm"], "kind": "reach_trigger" },
+    { "id": "obj_find_mags", "text": "Find Mags inside, wounded", "requires": ["obj_run_to_workshop"], "kind": "interact" },
+    { "id": "obj_assess_threat", "text": "Assess the threat — two thugs still in the alley", "requires": ["obj_find_mags"], "kind": "interact_count", "count": 2 },
+    { "id": "obj_decide_escort", "text": "Decide: escort Mags openly, or hide and clean first", "requires": ["obj_assess_threat"], "kind": "dialogue" },
+    { "id": "obj_route_escort", "text": "[Escort route] Guide Mags through 3 backstreet checkpoints to the backup safehouse", "requires": ["obj_decide_escort"], "kind": "reach_trigger" },
+    { "id": "obj_route_hidden", "text": "[Hidden route] Search the workshop for Mags's tools + a dropped thug receipt (3 items)", "requires": ["obj_decide_escort"], "kind": "interact_count", "count": 3 },
+    { "id": "obj_safehouse_arrival", "text": "Reach the backup safehouse (either route)", "requires": ["obj_route_escort","obj_route_hidden"], "kind": "reach_trigger" }
+  ],
+  "required_objectives": [
+    "obj_hear_alarm","obj_run_to_workshop","obj_find_mags","obj_assess_threat",
+    "obj_decide_escort","obj_safehouse_arrival"
+  ],
+  "branch": {
+    "key": "m04_escort_or_hidden",
+    "prompt": "Escort Mags openly through the streets (Heat +3, Mags trust +5, combat likely), or hide her and clean the workshop first (Heat 0, Mags trust 0, learn the thugs' names)?",
+    "options": {
+      "escort": "Open escort. Two combat encounters en route. Mags becomes a staunch ally. Ashfield Heat +3.",
+      "hidden": "Hide and clean. No combat. Learn the thug names ( intel token). Mags survives but doesn't bond. Heat 0."
+    }
+  },
+  "persistent_consequence": "Mags's workshop is no longer safe (story flag m04_workshop_burned). If 'escort' was chosen, Mags trust reaches +8 and unlocks her as a future safehouse keeper. If 'hidden' was chosen, the thug names feed M08 boss intro. Either way, the next mission M05 (The Man Who Counts) unlocks.",
+  "gameplay_tags": ["escort", "branch:m04_escort_or_hidden", "permanent:m04_workshop_burned", "timer"],
+  "asset_requirements": "Workshop interior (ransacked); 2 thug NPC spawns; Mags wounded variant; 3 backstreet checkpoints for escort route; 3 search props for hidden route; safehouse door prop; 90-second timer UI."
+}
