@@ -1,0 +1,118 @@
+{
+  "id": "M22",
+  "title": "Strobe and Shadow",
+  "district": "NEON_MILE",
+  "act": 2,
+  "canon_purpose": "Pure stealth mission. Marcus uses Pulse's client list to infiltrate a working nightclub \u2014 Neon Mile's hottest spot, Club Euphoria \u2014 to photograph Vane's monthly ledger drop. The club is fully operational: crowd, strobes, bouncers. Marcus must move through the crowd, avoid sight cones, photograph 6 pages of the ledger in the manager's office, and exit before the drop ends.",
+  "characters": [
+    "Marcus",
+    "Club crowd (non-combat)",
+    "Bouncers x3",
+    "Vane courier (referenced)"
+  ],
+  "location": "Club Euphoria, main floor + manager's office",
+  "min_duration_min": 13,
+  "objectives": [
+    {
+      "id": "obj_use_client_list",
+      "text": "Use Pulse's client list to get past Club Euphoria's door",
+      "requires": [],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_enter_club",
+      "text": "Enter Club Euphoria (working nightclub \u2014 crowd, strobes)",
+      "requires": [
+        "obj_use_client_list"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_blend_with_crowd",
+      "text": "Blend with the crowd \u2014 move to the back corridor",
+      "requires": [
+        "obj_enter_club"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_avoid_bouncer_1",
+      "text": "Avoid bouncer 1 (sight cone through dance floor)",
+      "requires": [
+        "obj_blend_with_crowd"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_avoid_bouncer_2",
+      "text": "Avoid bouncer 2 (back corridor patrol)",
+      "requires": [
+        "obj_avoid_bouncer_1"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_find_manager_office",
+      "text": "Find the manager's office (locked)",
+      "requires": [
+        "obj_avoid_bouncer_2"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_pick_office_lock",
+      "text": "Pick the office lock (5-second timer)",
+      "requires": [
+        "obj_find_manager_office"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_photograph_ledger",
+      "text": "Photograph 6 pages of the Vane ledger",
+      "requires": [
+        "obj_pick_office_lock"
+      ],
+      "kind": "interact_count",
+      "count": 6
+    },
+    {
+      "id": "obj_avoid_bouncer_3",
+      "text": "Avoid bouncer 3 (returning to office for refill)",
+      "requires": [
+        "obj_photograph_ledger"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_exit_club",
+      "text": "Exit the club before the ledger drop ends (3-minute timer)",
+      "requires": [
+        "obj_avoid_bouncer_3"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_use_client_list",
+    "obj_enter_club",
+    "obj_blend_with_crowd",
+    "obj_avoid_bouncer_1",
+    "obj_avoid_bouncer_2",
+    "obj_find_manager_office",
+    "obj_pick_office_lock",
+    "obj_photograph_ledger",
+    "obj_avoid_bouncer_3",
+    "obj_exit_club"
+  ],
+  "branch": null,
+  "persistent_consequence": "6 photographed ledger pages added to Blue Ledger. The Vane monthly drop pattern is exposed \u2014 feeds M24 boss strategy (Lana's weak point). Marcus now has hard evidence of Vane's money flow through Neon Mile.",
+  "gameplay_tags": [
+    "stealth",
+    "crowd_navigation",
+    "timer",
+    "blue_ledger_link",
+    "story_thread:vane_money_drop_pattern"
+  ],
+  "asset_requirements": "Club Euphoria interior (dance floor, bar, VIP, back corridor, manager's office); crowd NPCs (non-combat, ambient); 3 bouncer NPCs with patrol routes; 6 ledger pages; lockpick minigame; 3-minute timer UI; strobe lighting effect."
+}

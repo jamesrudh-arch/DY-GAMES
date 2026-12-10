@@ -1,0 +1,111 @@
+{
+  "id": "M20",
+  "title": "Mr. Kim's Margin",
+  "district": "NEON_MILE",
+  "act": 2,
+  "canon_purpose": "Mr. Kim is a Neon Mile loan shark with ties to Vane. Marcus visits his office to ask about Cinder Holdings. Kim won't talk for free \u2014 Marcus must either pay off a small debt Kim holds against DJ Pulse (economy system unlocks formally here), or do a job for Kim (retrieve a stolen ledger from a rival). Either path reveals Kim is a Vane money conduit, and Cinder Holdings is the shell.",
+  "characters": [
+    "Marcus",
+    "Mr. Kim",
+    "DJ Pulse (referenced)"
+  ],
+  "location": "Mr. Kim's loan office, Neon Mile side street",
+  "min_duration_min": 9,
+  "objectives": [
+    {
+      "id": "obj_find_kim_office",
+      "text": "Find Mr. Kim's loan office",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_meet_kim",
+      "text": "Meet Mr. Kim \u2014 hear his terms",
+      "requires": [
+        "obj_find_kim_office"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_kim_terms",
+      "text": "Kim's terms: pay Pulse's debt (cash) or do a job (retrieve stolen ledger)",
+      "requires": [
+        "obj_meet_kim"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_decide_payment",
+      "text": "DECIDE: pay the debt or do the job",
+      "requires": [
+        "obj_kim_terms"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_pay",
+      "text": "[Pay route] Pay Pulse's debt \u2014 economy system unlocks",
+      "requires": [
+        "obj_decide_payment"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_route_job",
+      "text": "[Job route] Retrieve the stolen ledger from Kim's rival",
+      "requires": [
+        "obj_decide_payment"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_route_job_combat",
+      "text": "[Job route] Fight the rival's bodyguard",
+      "requires": [
+        "obj_route_job"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_route_job_return",
+      "text": "[Job route] Return the ledger to Kim",
+      "requires": [
+        "obj_route_job_combat"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_kim_reveals",
+      "text": "Kim reveals: Cinder Holdings is a Vane shell company (Blue Ledger link)",
+      "requires": [
+        "obj_route_pay",
+        "obj_route_job_return"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_find_kim_office",
+    "obj_meet_kim",
+    "obj_kim_terms",
+    "obj_decide_payment",
+    "obj_kim_reveals"
+  ],
+  "branch": {
+    "key": "m20_pay_or_job",
+    "prompt": "Pay Pulse's debt (economy system unlocks, fast) or do Kim's job (no cost, combat, slower)?",
+    "options": {
+      "pay": "Pay the debt. Economy system unlocks formally. Kim reveals Cinder Holdings intel immediately.",
+      "job": "Do the job. Combat encounter. No cash spent. Kim reveals intel after ledger returned."
+    }
+  },
+  "persistent_consequence": "Economy system formally unlocks (pay route) \u2014 Marcus can now purchase consumables, weapon upgrades, fast-travel from any district vendor. Cinder Holdings confirmed as Vane shell (Blue Ledger link). M21 unlocks: DJ Pulse goes silent.",
+  "gameplay_tags": [
+    "dialogue",
+    "economy",
+    "branch:m20_pay_or_job",
+    "unlock:economy",
+    "blue_ledger_link"
+  ],
+  "asset_requirements": "Kim's loan office (small, cluttered, safe); Kim NPC (small, glasses, calculating); stolen ledger prop; bodyguard NPC (job route); cash prop."
+}

@@ -42,6 +42,7 @@ func _ready() -> void:
         _run("mission_validator_m07_ok", _test_mission_validator_m07_ok)
         _run("mission_validator_m08_ok", _test_mission_validator_m08_ok)
         _run("mission_validator_m09_m16_ok", _test_mission_validator_m09_m16_ok)
+        _run("mission_validator_m17_m24_ok", _test_mission_validator_m17_m24_ok)
         _run("mission_validator_rejects_no_entry", _test_mission_validator_rejects)
         _run("mission_state_machine_complete", _test_mission_state_machine)
         _run("mission_m02_state_machine", _test_m02_state_machine)
@@ -52,6 +53,7 @@ func _ready() -> void:
         _run("mission_m07_state_machine", _test_m07_state_machine)
         _run("mission_m08_state_machine", _test_m08_state_machine)
         _run("mission_m09_m16_state_machine", _test_m09_m16_state_machine)
+        _run("mission_m17_m24_state_machine", _test_m17_m24_state_machine)
         _run("heat_incident_distinct_deltas", _test_heat_distinct)
         _run("openline_trust_gating", _test_openline_trust)
         _run("ledger_debt_token", _test_ledger_token)
@@ -364,6 +366,59 @@ func _test_m09_m16_state_machine() -> void:
                 "M14": ["obj_get_office_location","obj_infiltrate_admin_building","obj_find_office","obj_pick_lock","obj_decide_copy_or_destroy","obj_escape_before_return"],
                 "M15": ["obj_switch_brokers_meet","obj_arrive_container_yard","obj_meet_yuki","obj_hear_yuki_grievance","obj_yuki_proposal","obj_decide_yuki_loyalty"],
                 "M16": ["obj_board_ship","obj_deck_ambush","obj_captain_taunt","obj_phase_1_chain","obj_phase_2_hold","obj_phase_3_cornered","obj_take_captain_ledger","obj_decide_captain_fate","obj_leave_harbor_row"]
+        }
+        for mid in mission_required.keys():
+                _assert(MissionService.start(mid) == true, "start " + mid + " failed")
+                _assert(MissionService.active_id() == mid, "active not " + mid)
+                for o in mission_required[mid]:
+                        MissionService.complete_objective(o)
+                        _assert(MissionService.completed_objectives(mid).has(o), mid + " objective not recorded: " + o)
+                _assert(MissionService.is_mission_complete(mid), mid + " should be complete after all required objectives")
+
+func _test_mission_validator_m17_m24_ok() -> void:
+        # Sweep-validate all 8 Neon Mile missions
+        var branch_keys := {
+                "M17": null,                          # linear
+                "M18": "m18_lana_job",                # branch
+                "M19": null,                          # linear (combat unlock)
+                "M20": "m20_pay_or_job",              # branch (economy)
+                "M21": "m21_pulse_rescue",            # branch (PERMANENT morality)
+                "M22": null,                          # linear stealth
+                "M23": "m23_lana_deal",               # branch
+                "M24": "m24_lana_fate"                # boss branch
+        }
+        for mid in ["M17","M18","M19","M20","M21","M22","M23","M24"]:
+                var path: String = "res://data/missions/" + mid + ".json"
+                var f := FileAccess.open(path, FileAccess.READ)
+                _assert(f != null, mid + ".json could not be opened")
+                if f == null: continue
+                var d: Variant = JSON.parse_string(f.get_as_text())
+                f.close()
+                _assert(d != null, mid + ".json could not be parsed")
+                if d == null: continue
+                _assert(MissionService.validate(d) == OK, mid + " should validate OK")
+                var dd: Dictionary = d
+                var expected: Variant = branch_keys[mid]
+                if expected == null:
+                        _assert(dd.get("branch", null) == null, mid + " should have null branch")
+                else:
+                        _assert(dd.has("branch") and dd["branch"].has("key"), mid + " missing branch key")
+                        _assert(dd["branch"]["key"] == expected, mid + " branch key mismatch")
+                _assert(dd["district"] == "NEON_MILE", mid + " should be in NEON_MILE district")
+                _assert(dd.has("canon_purpose") and dd["canon_purpose"].length() > 50, mid + " canon_purpose too short (stub?)")
+                _assert(dd.has("persistent_consequence") and dd["persistent_consequence"].length() > 30, mid + " missing persistent_consequence")
+
+func _test_m17_m24_state_machine() -> void:
+        # Sweep-test all 8 Neon Mile missions — walk all required objectives per mission
+        var mission_required := {
+                "M17": ["obj_arrive_neon_mile","obj_find_pulse_office","obj_meet_pulse","obj_hear_brief","obj_walk_strip","obj_find_rex_car","obj_search_car"],
+                "M18": ["obj_take_card_to_club","obj_get_past_bouncer","obj_enter_vip","obj_meet_lana","obj_hear_lana_offer","obj_decide_lana_job"],
+                "M19": ["obj_find_rex_back_office","obj_rex_proposes_fight","obj_accept_rules","obj_combat_phase_1","obj_unlock_weapon_fighting","obj_combat_phase_2","obj_rex_talks"],
+                "M20": ["obj_find_kim_office","obj_meet_kim","obj_kim_terms","obj_decide_payment","obj_kim_reveals"],
+                "M21": ["obj_pulse_silent","obj_go_to_club_88","obj_search_club","obj_find_pulse_signal","obj_go_to_alley","obj_observe_pulse_captive","obj_decide_pulse_rescue"],
+                "M22": ["obj_use_client_list","obj_enter_club","obj_blend_with_crowd","obj_avoid_bouncer_1","obj_avoid_bouncer_2","obj_find_manager_office","obj_pick_office_lock","obj_photograph_ledger","obj_avoid_bouncer_3","obj_exit_club"],
+                "M23": ["obj_lana_call","obj_return_to_vip","obj_lana_offer","obj_decide_lana_deal"],
+                "M24": ["obj_enter_closed_club","obj_lana_taunt","obj_bodyguard_ambush","obj_phase_1_grappling","obj_phase_2_bar","obj_phase_3_cornered","obj_take_lana_ledger","obj_decide_lana_fate","obj_leave_neon_mile"]
         }
         for mid in mission_required.keys():
                 _assert(MissionService.start(mid) == true, "start " + mid + " failed")

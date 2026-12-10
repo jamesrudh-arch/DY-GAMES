@@ -1,0 +1,93 @@
+{
+  "id": "M23",
+  "title": "Star Power",
+  "district": "NEON_MILE",
+  "act": 2,
+  "canon_purpose": "Lana Star calls Marcus to her VIP lounge. She knows about the photographs (M22). She offers a deal: hand over the photographs, walk away with a substantial payment, and she'll give Marcus a name \u2014 the Vane lieutenant who knows where Theo is. Choice: take the deal (cash, the name, but lose the photographs) or refuse (Lana's full hostility, M24 boss fight becomes harder, but photographs stay as evidence).",
+  "characters": [
+    "Marcus",
+    "Lana Star",
+    "Lana's bodyguard"
+  ],
+  "location": "The Lana Star club, VIP lounge (return visit)",
+  "min_duration_min": 8,
+  "objectives": [
+    {
+      "id": "obj_lana_call",
+      "text": "Lana Open Lines Marcus \u2014 she knows about the photographs",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_return_to_vip",
+      "text": "Return to the VIP lounge",
+      "requires": [
+        "obj_lana_call"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_lana_offer",
+      "text": "Hear Lana's offer: photographs + walk away for cash + a name",
+      "requires": [
+        "obj_return_to_vip"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_decide_lana_deal",
+      "text": "DECIDE: take the deal or refuse",
+      "requires": [
+        "obj_lana_offer"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_deal",
+      "text": "[Deal route] Hand over photographs; receive cash + the name (Sully, Vane Foundry lieutenant)",
+      "requires": [
+        "obj_decide_lana_deal"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_route_refuse",
+      "text": "[Refuse route] Refuse; Lana's bodyguard attacks; photographs retained",
+      "requires": [
+        "obj_decide_lana_deal"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_route_refuse_escape",
+      "text": "[Refuse route] Escape the VIP lounge",
+      "requires": [
+        "obj_route_refuse"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_lana_call",
+    "obj_return_to_vip",
+    "obj_lana_offer",
+    "obj_decide_lana_deal"
+  ],
+  "branch": {
+    "key": "m23_lana_deal",
+    "prompt": "Take Lana's deal (cash + Sully's name, lose photographs) or refuse (combat, photographs retained, M24 harder)?",
+    "options": {
+      "deal": "Take the deal. Cash. Sully's name (Act 3 Foundry hook). Photographs lost. M24 boss fight normal difficulty.",
+      "refuse": "Refuse. Combat with bodyguard. Photographs retained. M24 boss fight harder (Lana has more security)."
+    }
+  },
+  "persistent_consequence": "DEAL route: Sully name-drop feeds M33 (Act 3 Foundry opener). REFUSE route: photographs retained, M48 Burn It Down ending path component (combined with M14 destroy + M31 spare). Lana's hostility is locked in either way \u2014 M24 boss fight unavoidable.",
+  "gameplay_tags": [
+    "dialogue",
+    "branch:lana_deal",
+    "story_thread:sully",
+    "ending_path:burn_it_down",
+    "introduce_npc:sully_referenced"
+  ],
+  "asset_requirements": "VIP lounge (return visit); Lana NPC; bodyguard NPC; photographs prop; cash prop; Sully dossier prop (deal route)."
+}

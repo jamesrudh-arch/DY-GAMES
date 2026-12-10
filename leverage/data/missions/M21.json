@@ -1,0 +1,129 @@
+{
+  "id": "M21",
+  "title": "The Pulse Drops",
+  "district": "NEON_MILE",
+  "act": 2,
+  "canon_purpose": "DJ Pulse stops answering the Open Line. Marcus goes to Club 88 and finds it trashed \u2014 Lana's people hit it. Pulse is missing. Marcus tracks Pulse's last signal to a Neon Mile back alley. Choice: rescue Pulse openly (Lana hostility, Heat +3) or exploit Pulse's disappearance to grab his client list (intel token, no Pulse rescue).",
+  "characters": [
+    "Marcus",
+    "DJ Pulse (captured)",
+    "Lana's goons x2"
+  ],
+  "location": "Club 88 (trashed) + Neon Mile back alley",
+  "min_duration_min": 11,
+  "objectives": [
+    {
+      "id": "obj_pulse_silent",
+      "text": "Open Line Pulse \u2014 no answer",
+      "requires": [],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_go_to_club_88",
+      "text": "Go to Club 88 \u2014 find it trashed",
+      "requires": [
+        "obj_pulse_silent"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_search_club",
+      "text": "Search the trashed club (3 clues)",
+      "requires": [
+        "obj_go_to_club_88"
+      ],
+      "kind": "interact_count",
+      "count": 3
+    },
+    {
+      "id": "obj_find_pulse_signal",
+      "text": "Find Pulse's phone signal (back alley coordinates)",
+      "requires": [
+        "obj_search_club"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_go_to_alley",
+      "text": "Go to the back alley",
+      "requires": [
+        "obj_find_pulse_signal"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_observe_pulse_captive",
+      "text": "Observe Pulse held by 2 of Lana's goons",
+      "requires": [
+        "obj_go_to_alley"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_decide_pulse_rescue",
+      "text": "DECIDE: rescue Pulse openly or exploit to grab his client list",
+      "requires": [
+        "obj_observe_pulse_captive"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_rescue",
+      "text": "[Rescue route] Fight the 2 goons \u2014 free Pulse",
+      "requires": [
+        "obj_decide_pulse_rescue"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_route_rescue_pulse_thanks",
+      "text": "[Rescue route] Pulse thanks Marcus; trust +5; client list shared freely",
+      "requires": [
+        "obj_route_rescue"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_exploit",
+      "text": "[Exploit route] Sneak past; grab the client list from Pulse's pocket while he's distracted",
+      "requires": [
+        "obj_decide_pulse_rescue"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_route_exploit_pulse_dies",
+      "text": "[Exploit route] Pulse is killed by the goons; you have the list",
+      "requires": [
+        "obj_route_exploit"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_pulse_silent",
+    "obj_go_to_club_88",
+    "obj_search_club",
+    "obj_find_pulse_signal",
+    "obj_go_to_alley",
+    "obj_observe_pulse_captive",
+    "obj_decide_pulse_rescue"
+  ],
+  "branch": {
+    "key": "m21_pulse_rescue",
+    "prompt": "Rescue Pulse openly (Heat +3, Pulse trust +5, client list freely shared) or exploit his disappearance (Heat 0, intel token, Pulse dies)?",
+    "options": {
+      "rescue": "Rescue Pulse. Combat with 2 goons. Heat +3. Pulse trust +5. Client list shared. Pulse survives as a contact.",
+      "exploit": "Exploit. Sneak past. Grab the client list from Pulse's pocket. Heat 0. Intel token. Pulse is killed."
+    }
+  },
+  "persistent_consequence": "PERMANENT. The m21_pulse_choice flag is read by M23 (Lana's offer branches on Pulse's fate) and M48 (Clean Hands requires rescue). The client list (either route) is the M22 stealth mission objective.",
+  "gameplay_tags": [
+    "branch:pulse_rescue",
+    "permanent",
+    "morality_branch",
+    "story_flag:m21_pulse_choice",
+    "heat_spike"
+  ],
+  "asset_requirements": "Trashed Club 88 interior; back alley; Pulse NPC (captive variant); 2 goon NPCs; client list prop; combat arena (rescue route); stealth route (exploit)."
+}

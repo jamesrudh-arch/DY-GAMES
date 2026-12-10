@@ -1,0 +1,90 @@
+{
+  "id": "M19",
+  "title": "Rex's Rules",
+  "district": "NEON_MILE",
+  "act": 2,
+  "canon_purpose": "Rex is alive \u2014 he's been hiding in the club's back office as Lana's bouncer. He's willing to talk IF Marcus can beat him in a fair fight (Rex's rules: baton-only, no kicking). Combat encounter: Weapon Fighting discipline (baton) unlocks after Rex's first swing. After the fight, Rex reveals Lana's money trail leads to a Vane shell company called Cinder Holdings.",
+  "characters": [
+    "Marcus",
+    "Rex (bouncer)",
+    "Lana Star (referenced)"
+  ],
+  "location": "Club 88 back office / sparring room",
+  "min_duration_min": 10,
+  "objectives": [
+    {
+      "id": "obj_find_rex_back_office",
+      "text": "Find Rex in the club back office",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_rex_proposes_fight",
+      "text": "Rex proposes a fair fight (baton-only, no kicking)",
+      "requires": [
+        "obj_find_rex_back_office"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_accept_rules",
+      "text": "Accept Rex's rules",
+      "requires": [
+        "obj_rex_proposes_fight"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_combat_phase_1",
+      "text": "Combat phase 1: Rex with baton \u2014 deplete to 50%",
+      "requires": [
+        "obj_accept_rules"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_unlock_weapon_fighting",
+      "text": "Weapon Fighting discipline (baton) unlocks",
+      "requires": [
+        "obj_combat_phase_1"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_combat_phase_2",
+      "text": "Combat phase 2: Rex escalates \u2014 finish the fight",
+      "requires": [
+        "obj_unlock_weapon_fighting"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_rex_talks",
+      "text": "Rex talks: Lana's money trail \u2192 Cinder Holdings shell company",
+      "requires": [
+        "obj_combat_phase_2"
+      ],
+      "kind": "dialogue"
+    }
+  ],
+  "required_objectives": [
+    "obj_find_rex_back_office",
+    "obj_rex_proposes_fight",
+    "obj_accept_rules",
+    "obj_combat_phase_1",
+    "obj_unlock_weapon_fighting",
+    "obj_combat_phase_2",
+    "obj_rex_talks"
+  ],
+  "branch": null,
+  "persistent_consequence": "Weapon Fighting discipline (baton) unlocked. Cinder Holdings shell company exposed \u2014 major Blue Ledger link, feeds M48 ending selector (Burn It Down path requires this intel). Rex becomes a recurring contact if spared.",
+  "gameplay_tags": [
+    "combat",
+    "weapon:baton",
+    "unlock_discipline:weapon_fighting",
+    "introduce_npc:rex",
+    "blue_ledger_link",
+    "story_thread:cinder_holdings"
+  ],
+  "asset_requirements": "Back office / sparring room; Rex NPC (large, baton); baton weapon prop; combat arena with environmental props; Cinder Holdings document prop."
+}

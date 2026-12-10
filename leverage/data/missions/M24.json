@@ -1,0 +1,123 @@
+{
+  "id": "M24",
+  "title": "Last Call",
+  "district": "NEON_MILE",
+  "act": 2,
+  "canon_purpose": "Boss fight: Lana Star. The fight takes place in the closed Club Euphoria (after hours). Lana uses Grappling discipline \u2014 throws, slams, environmental damage. Three phases: standing grapple, weaponized environment (she uses the bar), and cornered phase (her own Cornered Fury \u2014 she's not going back to Vane alive). After the fight, Marcus takes Lana's ledger \u2014 Neon Mile is unlocked past. Campaign transitions to Hollows (M25).",
+  "characters": [
+    "Marcus",
+    "Lana Star",
+    "Lana's last bodyguard"
+  ],
+  "location": "Club Euphoria (closed, after-hours)",
+  "min_duration_min": 15,
+  "objectives": [
+    {
+      "id": "obj_enter_closed_club",
+      "text": "Enter Club Euphoria (closed, after-hours \u2014 Lana is waiting)",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_lana_taunt",
+      "text": "Hear Lana's taunt \u2014 'You should have taken the deal.'",
+      "requires": [
+        "obj_enter_closed_club"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_bodyguard_ambush",
+      "text": "Survive Lana's last bodyguard ambush",
+      "requires": [
+        "obj_lana_taunt"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_phase_1_grappling",
+      "text": "Phase 1: Lana Grappling \u2014 deplete to 40% (throws, slams)",
+      "requires": [
+        "obj_bodyguard_ambush"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_phase_2_bar",
+      "text": "Phase 2: Lana weaponizes the bar (bottles, shaker, environment)",
+      "requires": [
+        "obj_phase_1_grappling"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_phase_3_cornered",
+      "text": "Phase 3: Lana's Cornered Fury (forced \u2014 she won't go back to Vane alive)",
+      "requires": [
+        "obj_phase_2_bar"
+      ],
+      "kind": "combat"
+    },
+    {
+      "id": "obj_take_lana_ledger",
+      "text": "Take Lana's ledger (district complete token)",
+      "requires": [
+        "obj_phase_3_cornered"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_decide_lana_fate",
+      "text": "DECIDE: kill Lana or spare her",
+      "requires": [
+        "obj_take_lana_ledger"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_pulse_call",
+      "text": "Open Line Pulse (if M21 rescue) \u2014 he's heard; backchannels open",
+      "requires": [
+        "obj_decide_lana_fate"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_leave_neon_mile",
+      "text": "Leave Neon Mile for Hollows (campaign transition)",
+      "requires": [
+        "obj_pulse_call"
+      ],
+      "kind": "reach_trigger"
+    }
+  ],
+  "required_objectives": [
+    "obj_enter_closed_club",
+    "obj_lana_taunt",
+    "obj_bodyguard_ambush",
+    "obj_phase_1_grappling",
+    "obj_phase_2_bar",
+    "obj_phase_3_cornered",
+    "obj_take_lana_ledger",
+    "obj_decide_lana_fate",
+    "obj_leave_neon_mile"
+  ],
+  "branch": {
+    "key": "m24_lana_fate",
+    "prompt": "Kill Lana (Heat +5, Exposure +1, leverage token) or spare her (mercy token; she gives you one last Vane contact)?",
+    "options": {
+      "kill": "Kill Lana. Neon Mile Heat +5. Exposure tier +1. Leverage token. She does not return.",
+      "spare": "Spare Lana. Mercy token. She gives you one last Vane contact (a Hollows priest who owes her). May resurface in M32 Hollows."
+    }
+  },
+  "persistent_consequence": "Boss Lana Star defeated \u2014 third district boss clear. Neon Mile district 'unlocked past' (fast-travel point). Campaign transitions to Hollows (M25). If M21 rescue was chosen, Pulse calls during the outro. The Sully name (M23 deal route) is the Act 3 Foundry opener hook.",
+  "gameplay_tags": [
+    "boss_grappling",
+    "cornered_fury_forced",
+    "branch:m24_lana_fate",
+    "district_complete:neon_mile",
+    "unlock_district:hollows",
+    "transition_act_2"
+  ],
+  "asset_requirements": "Closed Club Euphoria (no crowd, dramatic lighting); Lana Star NPC (boss, Grappling discipline); bar environment (bottles, shaker, surface for slams); last bodyguard NPC; ledger pickup prop; campaign-transition cutscene."
+}

@@ -1,0 +1,90 @@
+{
+  "id": "M17",
+  "title": "Neon Pulse",
+  "district": "NEON_MILE",
+  "act": 2,
+  "canon_purpose": "Marcus arrives in Neon Mile. DJ Pulse, a club promoter with debts to Lana Star, hires Marcus to find a missing promoter named Rex. Marcus walks the Neon Mile strip \u2014 neon signage, crowds, clubs. First impression of the district's criminal underbelly. The case looks simple. It isn't.",
+  "characters": [
+    "Marcus",
+    "DJ Pulse",
+    "Club bouncer"
+  ],
+  "location": "Neon Mile strip, Pulse's office above Club 88",
+  "min_duration_min": 11,
+  "objectives": [
+    {
+      "id": "obj_arrive_neon_mile",
+      "text": "Arrive at Neon Mile strip (interlude I2 continuation)",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_find_pulse_office",
+      "text": "Find DJ Pulse's office above Club 88",
+      "requires": [
+        "obj_arrive_neon_mile"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_meet_pulse",
+      "text": "Meet DJ Pulse \u2014 hear his missing-promoter problem",
+      "requires": [
+        "obj_find_pulse_office"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_hear_brief",
+      "text": "Hear the brief: Rex went missing 3 days ago; Pulse owes Lana Star",
+      "requires": [
+        "obj_meet_pulse"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_walk_strip",
+      "text": "Walk the strip \u2014 ask at 3 clubs about Rex",
+      "requires": [
+        "obj_hear_brief"
+      ],
+      "kind": "interact_count",
+      "count": 3
+    },
+    {
+      "id": "obj_find_rex_car",
+      "text": "Find Rex's car in the Club 88 parking lot",
+      "requires": [
+        "obj_walk_strip"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_search_car",
+      "text": "Search the car \u2014 find Lana Star's calling card",
+      "requires": [
+        "obj_find_rex_car"
+      ],
+      "kind": "interact"
+    }
+  ],
+  "required_objectives": [
+    "obj_arrive_neon_mile",
+    "obj_find_pulse_office",
+    "obj_meet_pulse",
+    "obj_hear_brief",
+    "obj_walk_strip",
+    "obj_find_rex_car",
+    "obj_search_car"
+  ],
+  "branch": null,
+  "persistent_consequence": "Marcus learns Lana Star is the power behind Neon Mile. The calling card in Rex's car opens M18. DJ Pulse becomes a recurring Open Line contact.",
+  "gameplay_tags": [
+    "investigate",
+    "club_infiltration",
+    "introduce_npc:dj_pulse",
+    "introduce_district:neon_mile",
+    "story_thread:lana_star"
+  ],
+  "asset_requirements": "Neon Mile strip exterior (neon signage, crowds, 3 club fronts); Pulse's office (small, messy); Rex's car (parking lot); Lana Star calling card prop."
+}

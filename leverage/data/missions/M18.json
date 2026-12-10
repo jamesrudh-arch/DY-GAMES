@@ -1,0 +1,106 @@
+{
+  "id": "M18",
+  "title": "The Lana Star",
+  "district": "NEON_MILE",
+  "act": 2,
+  "canon_purpose": "Marcus takes Lana Star's calling card to her club \u2014 The Lana Star. The club is a front for Vane money laundering. Lana is polished, dangerous, and immediately figures out Marcus isn't a customer. She offers him a job: find Rex (yes, the same Rex) before her people do. She knows Marcus has been asking. Choice: take Lana's job (cover to investigate) or refuse (open hostility from her goons).",
+  "characters": [
+    "Marcus",
+    "Lana Star",
+    "Rex (referenced)",
+    "Lana's goons x2"
+  ],
+  "location": "The Lana Star club, VIP lounge",
+  "min_duration_min": 12,
+  "objectives": [
+    {
+      "id": "obj_take_card_to_club",
+      "text": "Take the calling card to The Lana Star club",
+      "requires": [],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_get_past_bouncer",
+      "text": "Get past the bouncer (bribe, fight, or use card)",
+      "requires": [
+        "obj_take_card_to_club"
+      ],
+      "kind": "interact_count",
+      "count": 1
+    },
+    {
+      "id": "obj_enter_vip",
+      "text": "Enter the VIP lounge",
+      "requires": [
+        "obj_get_past_bouncer"
+      ],
+      "kind": "reach_trigger"
+    },
+    {
+      "id": "obj_meet_lana",
+      "text": "Meet Lana Star",
+      "requires": [
+        "obj_enter_vip"
+      ],
+      "kind": "interact"
+    },
+    {
+      "id": "obj_hear_lana_offer",
+      "text": "Hear Lana's offer: find Rex before her people do",
+      "requires": [
+        "obj_meet_lana"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_decide_lana_job",
+      "text": "DECIDE: take Lana's job (cover) or refuse (open hostility)",
+      "requires": [
+        "obj_hear_lana_offer"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_accept",
+      "text": "[Accept route] Take Lana's retainer \u2014 investigate Rex as her agent",
+      "requires": [
+        "obj_decide_lana_job"
+      ],
+      "kind": "dialogue"
+    },
+    {
+      "id": "obj_route_refuse",
+      "text": "[Refuse route] Refuse; Lana's goons escort you out (Heat +1)",
+      "requires": [
+        "obj_decide_lana_job"
+      ],
+      "kind": "combat"
+    }
+  ],
+  "required_objectives": [
+    "obj_take_card_to_club",
+    "obj_get_past_bouncer",
+    "obj_enter_vip",
+    "obj_meet_lana",
+    "obj_hear_lana_offer",
+    "obj_decide_lana_job"
+  ],
+  "branch": {
+    "key": "m18_lana_job",
+    "prompt": "Take Lana's job (cover to investigate; she funds you) or refuse (open hostility; Heat +1; harder investigation)?",
+    "options": {
+      "accept": "Take the job. Lana's retainer (cash). Cover to investigate her operation. Lana trust +3.",
+      "refuse": "Refuse. Lana's goons attack. Heat +1. No retainer. Investigation is harder but no obligation to Lana."
+    }
+  },
+  "persistent_consequence": "Lana trust +/-3 (route-dependent). Either way, Marcus now has access to investigate the club. The Vane money-laundering trail is exposed \u2014 Blue Ledger link added. M19 unlocks: Lana's bouncer Rex (the same Rex from M17) is alive and willing to talk.",
+  "gameplay_tags": [
+    "stealth",
+    "social_engineering",
+    "branch:m18_lana_job",
+    "introduce_npc:lana_star",
+    "blue_ledger_link",
+    "story_thread:vane_money_laundering"
+  ],
+  "asset_requirements": "Club interior (main floor + VIP lounge); bouncer NPC; Lana Star NPC (polished, dangerous); 2 goon NPCs; calling card prop; bribe cash prop."
+}
