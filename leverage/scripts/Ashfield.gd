@@ -17,14 +17,19 @@ const ASHFIELD_GLB := "res://assets/glb/ashfield_district.glb"
 # Ashfield diner (M05):        ( 25, -10)
 # Old tannery (M06/M07/M08):   ( 35,  30)
 
-# M01 interactable placement — inside warehouse home
+# M01 interactable placement — inside warehouse home + Mags's workshop
+# Matches M01.json required_objectives: enter_warehouse, search_room (count=3),
+# inspect_window, yard_footprints, phone_call, question_mags, question_calloway
 const INTERACTABLES_M01 := [
-	{"name":"i_drawer_unit",     "pos":Vector3(-31, 0.6, -29),   "obj":"obj_search_room", "kind":"interact_count", "prompt":"Search the drawers", "msg":"Drawer pulled out. Theo's notes are gone."},
-	{"name":"i_clothing_pile",   "pos":Vector3(-29, 0.15, -29),  "obj":"obj_search_room", "kind":"interact_count", "prompt":"Search the clothing", "msg":"Theo's jacket. Still warm from the dryer."},
-	{"name":"i_phone_charger",   "pos":Vector3(-30, 1.05, -29.5),"obj":"obj_phone_call",  "kind":"interact",       "prompt":"Answer the phone",   "msg":"Unknown caller: 'Theo is alive. Don't make this harder.'"},
-	{"name":"i_window_latch",    "pos":Vector3(-30, 2.7, -25.8), "obj":"obj_inspect_window","kind":"interact",      "prompt":"Inspect the window latch", "msg":"Pry marks on the latch. Someone forced this from outside."},
-	{"name":"i_yard_footprints", "pos":Vector3(-33, 0.1, -33),   "obj":"obj_yard_footprints","kind":"interact",     "prompt":"Examine the footprints", "msg":"Two sets of prints leading to the window. Then gone."},
-	{"name":"i_delivery_receipt","pos":Vector3(-29, 0.9, -28),   "obj":"obj_question_calloway","kind":"interact",   "prompt":"Read the delivery receipt", "msg":"A collection address. Calloway's name."},
+	{"name":"m01_warehouse_door",  "pos":Vector3(-28, 0.1, -25),   "obj":"obj_enter_warehouse",   "kind":"reach_trigger", "prompt":"Enter the warehouse home", "msg":"You step inside. The room is stripped. Theo is gone."},
+	{"name":"i_drawer_unit",       "pos":Vector3(-31, 0.6, -29),   "obj":"obj_search_room",       "kind":"interact_count", "prompt":"Search the drawers", "msg":"Drawer pulled out. Theo's notes are gone."},
+	{"name":"i_clothing_pile",     "pos":Vector3(-29, 0.15, -29),  "obj":"obj_search_room",       "kind":"interact_count", "prompt":"Search the clothing", "msg":"Theo's jacket. Still warm from the dryer."},
+	{"name":"i_phone_charger_search","pos":Vector3(-30, 1.05, -29.5),"obj":"obj_search_room",     "kind":"interact_count", "prompt":"Search around the phone charger", "msg":"A receipt under the charger. Calloway's name."},
+	{"name":"i_window_latch",      "pos":Vector3(-30, 2.7, -25.8), "obj":"obj_inspect_window",   "kind":"interact",       "prompt":"Inspect the window latch", "msg":"Pry marks on the latch. Someone forced this from outside."},
+	{"name":"i_yard_footprints",   "pos":Vector3(-33, 0.1, -33),   "obj":"obj_yard_footprints",  "kind":"interact",       "prompt":"Examine the footprints", "msg":"Two sets of prints leading to the window. Then gone."},
+	{"name":"i_phone_charger",     "pos":Vector3(-30, 1.05, -29.5),"obj":"obj_phone_call",       "kind":"interact",       "prompt":"Answer the phone", "msg":"Unknown caller: 'Theo is alive. Don't make this harder.'"},
+	{"name":"i_delivery_receipt",  "pos":Vector3(-29, 0.9, -28),   "obj":"obj_question_calloway","kind":"interact",       "prompt":"Read the delivery receipt", "msg":"A collection address. Calloway's name."},
+	{"name":"i_mags_workshop",     "pos":Vector3(5, 0.1, -25),     "obj":"obj_question_mags",    "kind":"dialogue",       "prompt":"Question Mags at her workshop", "msg":"Mags: 'I saw a van two nights back. No plates. Calloway runs deliveries for someone bigger.'"},
 ]
 
 # M02 interactable placement — alley + depot + Mags's workshop
@@ -187,6 +192,28 @@ func _spawn_interactables(specs: Array) -> void:
 		area.add_child(col)
 		var vis := MeshInstance3D.new()
 		vis.name = "hint_marker"
+		# R19: visible prompt beacon — a small emissive sphere so the player
+		# can find interactables in the district. Colour-coded by kind.
+		var sphere := SphereMesh.new()
+		sphere.radius = 0.18
+		sphere.height = 0.36
+		vis.mesh = sphere
+		var mat := StandardMaterial3D.new()
+		mat.emission_enabled = true
+		mat.emission_energy_multiplier = 2.0
+		match spec["kind"]:
+			"interact", "interact_count":
+				mat.emission = Color(0.2, 0.9, 0.4)   # green = interact
+			"reach_trigger":
+				mat.emission = Color(0.3, 0.6, 1.0)   # blue = reach
+			"dialogue":
+				mat.emission = Color(1.0, 0.85, 0.2)  # gold = dialogue
+			"combat":
+				mat.emission = Color(1.0, 0.2, 0.2)   # red = combat
+			_:
+				mat.emission = Color(0.8, 0.8, 0.8)
+		vis.material_override = mat
+		vis.position = Vector3(0, 1.2, 0)   # float above the interaction point
 		area.add_child(vis)
 		add_child(area)                      # add to tree first so global_position is valid
 		area.global_position = spec["pos"]

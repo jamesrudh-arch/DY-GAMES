@@ -22,6 +22,7 @@ GameState="*res://autoload/GameState.gd"
 ScreenshotGrabber="*res://autoload/ScreenshotGrabber.gd"
 Logger="*res://autoload/Logger.gd"
 RegressionTests="*res://tests/RegressionTests.gd"
+RuntimeMissionTest="*res://tests/RuntimeMissionTest.gd"
 
 [display]
 window/size/viewport_width=1280
