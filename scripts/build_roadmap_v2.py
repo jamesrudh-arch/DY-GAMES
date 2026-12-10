@@ -95,8 +95,14 @@ M = {
                "Player.tscn instances MarcusRig; Player.gd drives idle/walk by horizontal speed",
                "Ashfield screenshot auto_07-10 under 4.7.2: cov≈0.56-1.0 (scene renders)"],
    "commit":HEAD_SHORT,"phase":"P05"},
-  {"id":"P05-M2","name":"Combat animation set (Brawler 6 clips)","status":"NOT_STARTED",
-   "next":"Author punch_light, punch_heavy, kick, dodge, block, hitstun clips in Blender; retarget via Quaternius UAL where helpful; drive from Player.gd CState","phase":"P05"}
+  {"id":"P05-M2","name":"Combat animation set (Brawler 6 clips)","status":"PASS",
+   "evidence":["scripts/blender/build_marcus.py extended with 6 Brawler clips: punch_light, punch_heavy, kick, dodge, block, hitstun",
+               "marcus.glb: 8 animations (was 2) — verified via tests/test_combat_anims.gd",
+               "All 6 combat clips play mid-clip without errors (test passed under 4.7.2)",
+               "Clip lengths match master doc §17 tuning table: punch_light 0.25s (spec ~26cs), punch_heavy 0.42s (~40cs), kick 0.54s (~52cs), dodge 0.33s (~32cs), block 0.42s (~40cs+), hitstun 0.38s (~36cs)",
+               "Player.gd CState→clip mapping wired: STARTUP/ACTIVE/RECOVERY play _last_action clip; HITSTUN/DODGE/BLOCK play their own clips; FREE returns to locomotion",
+               "KayKit NPC prefabs (5 CC0 GLBs, 76 anims each) installed at leverage/assets/glb/npc/ — provenance in ASSET_MANIFEST.csv"],
+   "commit":"this-batch","next":"P05-M3 enemy/civilian NPC foundation using KayKit prefabs","phase":"P05"}
  ],
  "P06": [
   {"id":"P06-M1","name":"Cinder City world foundation","status":"NOT_STARTED",

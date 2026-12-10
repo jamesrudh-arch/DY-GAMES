@@ -171,6 +171,162 @@ for act in [action_idle, action_walk]:
     strip = track.strips.new(act.name, 1, act)
     strip.action_frame_end = 24
 
+# ---------- COMBAT CLIPS (P05-M2) ----------
+# Per master doc §17 combat tuning (centisecond resolution @ 24 fps → ~4 frames per 10 cs).
+# Brawler discipline: punch_light, punch_heavy, kick, dodge, block, hitstun.
+# Each clip is a single repetition; Player.gd loops/restarts based on CState.
+
+def reset_pose(action):
+    """Insert a t-pose keyframe at frame 1 so every clip starts from neutral."""
+    anim_data.action = action
+    for bn in ["pelvis","spine","chest","neck","head",
+               "shoulder.L","upper_arm.L","forearm.L","hand.L",
+               "shoulder.R","upper_arm.R","forearm.R","hand.R",
+               "hip.L","knee.L","foot.L","toe.L",
+               "hip.R","knee.R","foot.R","toe.R"]:
+        set_rot(bn, 1, (0, 0, 0))
+
+# --- PUNCH_LIGHT (Brawler jab): quick right-hand jab, 8cs startup + 4cs active + 14cs recovery ≈ 26cs ≈ 6 frames ---
+a_punch_light = bpy.data.actions.new("punch_light")
+reset_pose(a_punch_light)
+# frame 1: neutral. frame 2 (8cs): windup — right elbow pulls back slightly. frame 3 (12cs): full extension. frame 6 (24cs): recovery to neutral.
+set_rot("upper_arm.R", 2, (0, 0.4, -0.3))    # windup: elbow back
+set_rot("forearm.R",   2, (1.2, 0, 0))       # elbow bent
+set_rot("chest",       2, (0, 0, -0.08))     # torso pre-rotate
+set_rot("upper_arm.R", 3, (0, 0.0, -1.4))    # extend forward (negative = forward)
+set_rot("forearm.R",   3, (0.1, 0, 0))       # straight elbow
+set_rot("chest",       3, (0, 0, -0.18))     # torso rotated with punch
+set_rot("shoulder.R",  3, (-0.3, 0, 0))      # shoulder reach
+set_rot("upper_arm.L", 3, (0, 0, 0.5))       # left arm tucks
+set_rot("forearm.L",   3, (1.0, 0, 0))
+set_rot("pelvis",      3, (0, 0.1, 0))       # hips rotate
+for bn in ["upper_arm.R","forearm.R","chest","shoulder.R","upper_arm.L","forearm.L","pelvis"]:
+    set_rot(bn, 6, (0, 0, 0))                # recover to neutral
+set_rot("upper_arm.L", 6, (0, 0, 0.04))      # slight idle offset
+
+# --- PUNCH_HEAVY (Brawler straight): left-hand cross, 12cs startup + 6cs active + 22cs recovery ≈ 40cs ≈ 10 frames ---
+a_punch_heavy = bpy.data.actions.new("punch_heavy")
+reset_pose(a_punch_heavy)
+# frame 1 neutral. frame 3 (12cs): big windup. frame 5 (18cs): impact. frame 10 (40cs): recovered.
+set_rot("chest",         3, (0, 0, 0.25))    # big torso windup
+set_rot("pelvis",        3, (0, -0.2, 0))
+set_rot("upper_arm.L",   3, (0, -0.5, 0.6))  # left elbow pulls way back
+set_rot("forearm.L",     3, (1.4, 0, 0))
+set_rot("upper_arm.R",   3, (0, 0, -0.3))    # right guard
+set_rot("forearm.R",     3, (1.2, 0, 0))
+set_rot("knee.R",        3, (0.4, 0, 0))     # rear knee bends for weight transfer
+set_rot("hip.R",         3, (-0.2, 0, 0))
+# impact frame
+set_rot("chest",         5, (0, 0, -0.30))   # torso whips through
+set_rot("pelvis",        5, (0, 0.3, 0))
+set_rot("upper_arm.L",   5, (0, 0.0, -1.5))  # full extension
+set_rot("forearm.L",     5, (0.05, 0, 0))
+set_rot("shoulder.L",    5, (-0.4, 0, 0))
+set_rot("knee.R",        5, (0.1, 0, 0))
+set_rot("hip.R",         5, (0, 0, 0))
+set_rot("upper_arm.R",   5, (0, 0, -0.5))    # right arm counterbalance
+set_rot("forearm.R",     5, (0.8, 0, 0))
+# recovery
+for bn in ["chest","pelvis","upper_arm.L","forearm.L","shoulder.L","knee.R","hip.R","upper_arm.R","forearm.R"]:
+    set_rot(bn, 10, (0, 0, 0))
+set_rot("upper_arm.L", 10, (0, 0, 0.04))
+
+# --- KICK (Brawler front kick): right-leg front kick, 16cs startup + 8cs active + 28cs recovery ≈ 52cs ≈ 13 frames ---
+a_kick = bpy.data.actions.new("kick")
+reset_pose(a_kick)
+# frame 1 neutral. frame 4 (16cs): chamber. frame 6 (24cs): extend. frame 13 (52cs): recover.
+set_rot("hip.R",        4, (1.2, 0, 0))      # knee up (chamber)
+set_rot("knee.R",       4, (1.5, 0, 0))      # knee bent
+set_rot("chest",        4, (-0.15, 0, 0))    # lean back slightly
+set_rot("upper_arm.L",  4, (0, 0.5, 0.4))    # arms out for balance
+set_rot("upper_arm.R",  4, (0, -0.5, -0.4))
+# extend
+set_rot("hip.R",        6, (0.3, 0, 0))      # hip extends forward
+set_rot("knee.R",       6, (0.1, 0, 0))      # leg straight
+set_rot("foot.R",       6, (-0.5, 0, 0))     # foot pulled up (toes toward shin)
+set_rot("chest",        6, (-0.25, 0, 0))    # lean back more for counterbalance
+set_rot("upper_arm.L",  6, (0, 0.8, 0.6))
+set_rot("upper_arm.R",  6, (0, -0.8, -0.6))
+# recover
+for bn in ["hip.R","knee.R","foot.R","chest","upper_arm.L","upper_arm.R"]:
+    set_rot(bn, 13, (0, 0, 0))
+set_rot("upper_arm.L", 13, (0, 0, 0.04))
+
+# --- DODGE (back-step dodge): quick lean + step back, 10cs startup + 6cs active + 16cs recovery ≈ 32cs ≈ 8 frames ---
+a_dodge = bpy.data.actions.new("dodge")
+reset_pose(a_dodge)
+# frame 1 neutral. frame 3 (10cs): lean. frame 4 (16cs): peak. frame 8 (32cs): recover.
+set_rot("pelvis",  3, (-0.3, 0, 0))          # pelvis tilts back
+set_rot("chest",   3, (-0.2, 0, 0))
+set_rot("hip.L",   3, (-0.4, 0, 0))          # knees bend
+set_rot("hip.R",   3, (-0.4, 0, 0))
+set_rot("knee.L",  3, (0.6, 0, 0))
+set_rot("knee.R",  3, (0.6, 0, 0))
+set_rot("upper_arm.L", 3, (0, 0, 0.6))       # arms come up to guard
+set_rot("upper_arm.R", 3, (0, 0, -0.6))
+set_rot("forearm.L",   3, (1.0, 0, 0))
+set_rot("forearm.R",   3, (1.0, 0, 0))
+# peak (same pose held)
+for bn in ["pelvis","chest","hip.L","hip.R","knee.L","knee.R","upper_arm.L","upper_arm.R","forearm.L","forearm.R"]:
+    pass  # frame 4 holds the same pose; we just don't insert a keyframe, Blender interpolates
+# recover
+for bn in ["pelvis","chest","hip.L","hip.R","knee.L","knee.R","upper_arm.L","upper_arm.R","forearm.L","forearm.R"]:
+    set_rot(bn, 8, (0, 0, 0))
+set_rot("upper_arm.L", 8, (0, 0, 0.04))
+
+# --- BLOCK (guard up): bring both forearms up, 8cs startup + held + 12cs release ≈ 20cs+ ≈ 5+ frames ---
+a_block = bpy.data.actions.new("block")
+reset_pose(a_block)
+# frame 1 neutral. frame 2 (8cs): guard up. held until frame 6 (24cs). frame 10 (40cs): recover.
+set_rot("upper_arm.L", 2, (0, 0, 0.7))       # arms come up to guard
+set_rot("upper_arm.R", 2, (0, 0, -0.7))
+set_rot("forearm.L",   2, (1.6, 0, 0))       # forearms vertical
+set_rot("forearm.R",   2, (1.6, 0, 0))
+set_rot("shoulder.L",  2, (-0.2, 0, 0))      # shoulders raise
+set_rot("shoulder.R",  2, (-0.2, 0, 0))
+set_rot("chest",       2, (-0.05, 0, 0))     # slight crunch
+# held: insert same pose at frame 6
+for bn, rot in [("upper_arm.L",(0,0,0.7)),("upper_arm.R",(0,0,-0.7)),
+                ("forearm.L",(1.6,0,0)),("forearm.R",(1.6,0,0)),
+                ("shoulder.L",(-0.2,0,0)),("shoulder.R",(-0.2,0,0)),
+                ("chest",(-0.05,0,0))]:
+    set_rot(bn, 6, rot)
+# recover
+for bn in ["upper_arm.L","upper_arm.R","forearm.L","forearm.R","shoulder.L","shoulder.R","chest"]:
+    set_rot(bn, 10, (0, 0, 0))
+set_rot("upper_arm.L", 10, (0, 0, 0.04))
+
+# --- HITSTUN (reaction to being hit): torso snaps back, arms fly out, 6cs impact + 30cs stagger ≈ 36cs ≈ 9 frames ---
+a_hitstun = bpy.data.actions.new("hitstun")
+reset_pose(a_hitstun)
+# frame 1 neutral. frame 2 (6cs): impact snap. frame 9 (36cs): recover.
+set_rot("chest",       2, (-0.5, 0, 0))      # torso snaps back
+set_rot("pelvis",      2, (-0.2, 0, 0))
+set_rot("head",        2, (-0.4, 0, 0))      # head whips back
+set_rot("neck",        2, (-0.2, 0, 0))
+set_rot("upper_arm.L", 2, (0, -0.3, 0.8))    # arms fly out
+set_rot("upper_arm.R", 2, (0, 0.3, -0.8))
+set_rot("forearm.L",   2, (0.4, 0, 0))
+set_rot("forearm.R",   2, (0.4, 0, 0))
+set_rot("hip.L",       2, (-0.3, 0, 0))      # knees buckle
+set_rot("hip.R",       2, (-0.3, 0, 0))
+set_rot("knee.L",      2, (0.5, 0, 0))
+set_rot("knee.R",      2, (0.5, 0, 0))
+# recover
+for bn in ["chest","pelvis","head","neck","upper_arm.L","upper_arm.R","forearm.L","forearm.R","hip.L","hip.R","knee.L","knee.R"]:
+    set_rot(bn, 9, (0, 0, 0))
+set_rot("upper_arm.L", 9, (0, 0, 0.04))
+
+# push all combat actions into NLA tracks so they export
+anim_data.action = None
+for act in [a_punch_light, a_punch_heavy, a_kick, a_dodge, a_block, a_hitstun]:
+    track = anim_data.nla_tracks.new()
+    track.name = act.name
+    strip = track.strips.new(act.name, 1, act)
+    # set end frame based on clip length
+    ends = {"punch_light":6, "punch_heavy":10, "kick":13, "dodge":8, "block":10, "hitstun":9}
+    strip.action_frame_end = ends[act.name]
+
 # ---------- export GLB ----------
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 bpy.ops.object.select_all(action='DESELECT')
