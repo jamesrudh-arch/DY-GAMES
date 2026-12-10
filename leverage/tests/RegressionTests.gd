@@ -41,6 +41,7 @@ func _ready() -> void:
         _run("mission_validator_m06_ok", _test_mission_validator_m06_ok)
         _run("mission_validator_m07_ok", _test_mission_validator_m07_ok)
         _run("mission_validator_m08_ok", _test_mission_validator_m08_ok)
+        _run("mission_validator_m09_m16_ok", _test_mission_validator_m09_m16_ok)
         _run("mission_validator_rejects_no_entry", _test_mission_validator_rejects)
         _run("mission_state_machine_complete", _test_mission_state_machine)
         _run("mission_m02_state_machine", _test_m02_state_machine)
@@ -50,6 +51,7 @@ func _ready() -> void:
         _run("mission_m06_state_machine", _test_m06_state_machine)
         _run("mission_m07_state_machine", _test_m07_state_machine)
         _run("mission_m08_state_machine", _test_m08_state_machine)
+        _run("mission_m09_m16_state_machine", _test_m09_m16_state_machine)
         _run("heat_incident_distinct_deltas", _test_heat_distinct)
         _run("openline_trust_gating", _test_openline_trust)
         _run("ledger_debt_token", _test_ledger_token)
@@ -199,6 +201,43 @@ func _test_mission_validator_m08_ok() -> void:
         _assert(dd["gameplay_tags"].has("boss_brawler"), "M08 should tag boss_brawler")
         _assert(dd["gameplay_tags"].has("cornered_fury_forced"), "M08 should tag cornered_fury_forced")
 
+func _test_mission_validator_m09_m16_ok() -> void:
+        # Sweep-validate all 8 Harbor Row missions
+        var branch_keys := {
+                "M09": null,                          # linear
+                "M10": null,                          # linear tail
+                "M11": "m11_bribe_or_intel",          # branch
+                "M12": null,                          # linear stealth
+                "M13": "m13_help_switch",             # branch (Switch trust gate)
+                "M14": "m14_copy_or_destroy",         # branch (ending-path)
+                "M15": "m15_yuki_loyalty",            # branch
+                "M16": "m16_captain_fate"             # boss branch
+        }
+        for mid in ["M09","M10","M11","M12","M13","M14","M15","M16"]:
+                var path: String = "res://data/missions/" + mid + ".json"
+                var f := FileAccess.open(path, FileAccess.READ)
+                _assert(f != null, mid + ".json could not be opened")
+                if f == null: continue
+                var d: Variant = JSON.parse_string(f.get_as_text())
+                f.close()
+                _assert(d != null, mid + ".json could not be parsed")
+                if d == null: continue
+                _assert(MissionService.validate(d) == OK, mid + " should validate OK")
+                var dd: Dictionary = d
+                # Verify the expected branch key (or null)
+                var expected: Variant = branch_keys[mid]
+                if expected == null:
+                        _assert(dd.get("branch", null) == null, mid + " should have null branch")
+                else:
+                        _assert(dd.has("branch") and dd["branch"].has("key"), mid + " missing branch key")
+                        _assert(dd["branch"]["key"] == expected, mid + " branch key mismatch")
+                # Verify district tag
+                _assert(dd["district"] == "HARBOR_ROW", mid + " should be in HARBOR_ROW district")
+                # Verify canon_purpose is non-empty (not a stub)
+                _assert(dd.has("canon_purpose") and dd["canon_purpose"].length() > 50, mid + " canon_purpose too short (stub?)")
+                # Verify persistent_consequence is present
+                _assert(dd.has("persistent_consequence") and dd["persistent_consequence"].length() > 30, mid + " missing persistent_consequence")
+
 func _test_mission_validator_rejects() -> void:
         var bad := {
                 "id":"BAD","title":"Bad",
@@ -313,6 +352,26 @@ func _test_m08_state_machine() -> void:
                 MissionService.complete_objective(o)
                 _assert(MissionService.completed_objectives("M08").has(o), "M08 objective not recorded: " + o)
         _assert(MissionService.is_mission_complete("M08"), "M08 should be complete after all required objectives")
+
+func _test_m09_m16_state_machine() -> void:
+        # Sweep-test all 8 Harbor Row missions — walk all required objectives per mission
+        var mission_required := {
+                "M09": ["obj_arrive_bus","obj_meet_salim","obj_hear_theft_brief","obj_walk_docks_night","obj_find_inside_evidence","obj_watchman_challenge","obj_report_salim"],
+                "M10": ["obj_salim_names_yuki","obj_find_yuki_office","obj_tail_yuki_start","obj_tail_checkpoint_1","obj_tail_checkpoint_2","obj_tail_checkpoint_3","obj_witness_brandt_meeting","obj_hear_captain_name"],
+                "M11": ["obj_set_up_meet","obj_arrive_bar","obj_sit_with_brandt","obj_play_recording","obj_brandt_offers_bribe","obj_demand_intel","obj_decide_bribe_or_intel"],
+                "M12": ["obj_salim_tip","obj_approach_pier_9","obj_find_entry","obj_avoid_guard_1","obj_avoid_guard_2","obj_find_manifest","obj_read_manifest","obj_escape_cold_storage"],
+                "M13": ["obj_switch_call","obj_meet_switch","obj_hear_proposal","obj_decide_help"],
+                "M14": ["obj_get_office_location","obj_infiltrate_admin_building","obj_find_office","obj_pick_lock","obj_decide_copy_or_destroy","obj_escape_before_return"],
+                "M15": ["obj_switch_brokers_meet","obj_arrive_container_yard","obj_meet_yuki","obj_hear_yuki_grievance","obj_yuki_proposal","obj_decide_yuki_loyalty"],
+                "M16": ["obj_board_ship","obj_deck_ambush","obj_captain_taunt","obj_phase_1_chain","obj_phase_2_hold","obj_phase_3_cornered","obj_take_captain_ledger","obj_decide_captain_fate","obj_leave_harbor_row"]
+        }
+        for mid in mission_required.keys():
+                _assert(MissionService.start(mid) == true, "start " + mid + " failed")
+                _assert(MissionService.active_id() == mid, "active not " + mid)
+                for o in mission_required[mid]:
+                        MissionService.complete_objective(o)
+                        _assert(MissionService.completed_objectives(mid).has(o), mid + " objective not recorded: " + o)
+                _assert(MissionService.is_mission_complete(mid), mid + " should be complete after all required objectives")
 
 # ---- HeatService ----
 func _test_heat_distinct() -> void:

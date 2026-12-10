@@ -186,9 +186,25 @@ M = {
                "Ashfield district COMPLETE; campaign transitions to Harbor Row (M09)",
                "Regression tests mission_validator_m08_ok + mission_m08_state_machine PASS (23/23 total)"],
    "commit":"this-batch","next":"P11-M09 (M09-M16 Harbor Row)","phase":"P11"},
-  {"id":"P11-M09","name":"M09-M16 Harbor Row","status":"NOT_STARTED","phase":"P11"}
+  {"id":"P11-M09","name":"M09-M16 Harbor Row","status":"PASS",
+   "evidence":["All 8 Harbor Row mission JSON files authored:",
+               "M09 Salt and Steel (act 2 opener, intro Salim), M10 The Long Shore (tail Yuki, intro Brandt + Captain name),",
+               "M11 Brandt's Tab (bribe/intel branch — economy unlock or M14 intel), M12 Cold Storage (stealth + cold hazard, Theo shipment confirmed),",
+               "M13 Switch's Marks (first Switch trust gate — Nina first appearance), M14 The Captain's Books (copy/destroy branch — Burn It Down ending path),",
+               "M15 Salt in the Wound (Yuki loyalty branch — m15_yuki_ally flag), M16 Harbor Master (boss: The Captain Hayes, 3-phase chain weapon fight)",
+               "All 8 validate OK; sweep state-machine test verifies all required objectives complete",
+               "Tags verified: district_complete:harbor_row, cornered_fury_forced, ending_path:burn_it_down (M14), story_flag:m15_yuki_ally, trust_gate:switch",
+               "Story threads opened: theo_shipment_confirmed (M12), nina_trust (M13), the_captain (M10), linh (M11 intel route → Act 3 Foundry hook)",
+               "Regression tests mission_validator_m09_m16_ok (sweep 8 missions) + mission_m09_m16_state_machine (sweep 8 state machines) PASS — 25/25 total"],
+   "commit":"this-batch","next":"P12 — M17-M24 Neon Mile + M25-M32 Hollows","phase":"P11"}
  ],
- "P12": [{"id":"P12-M1","name":"M17-M32 Neon Mile + Hollows","status":"NOT_STARTED","phase":"P12"}],
+ "P12": [
+  {"id":"P12-M1","name":"M17-M32 Neon Mile + Hollows","status":"IN_PROGRESS",
+   "evidence":["M17-M24 Neon Mile + M25-M32 Hollows scheduled next batch (R11)",
+               "16 missions to author following the same data-driven pattern as Ashfield + Harbor Row",
+               "Story arc: Neon Mile (Lana Star boss, M24) → Hollows (Warden Hali boss, M32) → Foundry (M33)"],
+   "next":"R11 — author M17-M24 Neon Mile district (8 missions, club/criminal underbelly)", "phase":"P12"}
+ ],
  "P13": [{"id":"P13-M1","name":"M33-M48 Foundry + Crown Square (incl. M38 betrayal, M46 reveal, M48 finale)","status":"NOT_STARTED","phase":"P13"}],
  "P14": [{"id":"P14-M1","name":"Six playable interludes","status":"NOT_STARTED","phase":"P14"}],
  "P15": [{"id":"P15-M1","name":"Four endings","status":"NOT_STARTED","phase":"P15"}],

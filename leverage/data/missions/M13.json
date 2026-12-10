@@ -1,0 +1,33 @@
+{
+  "id": "M13",
+  "title": "Switch's Marks",
+  "district": "HARBOR_ROW",
+  "act": 2,
+  "canon_purpose": "Nina Okafor (Switch) makes first physical appearance. She's been watching Marcus since M03 (when he called her Open Line). She proposes a deal: she'll share her Vane intel if Marcus helps her retrieve a package from a Yuki-controlled safehouse. Marcus can refuse (no trust gain, M14 harder) or accept (trust +5, M14 easier). This is the first Switch trust gate — her trust at M38 (the betrayal) is the sum of all her interactions across the campaign.",
+  "characters": ["Marcus", "Nina Okafor (Switch)", "Yuki's guard"],
+  "location": "Switch's safehouse + Yuki's secondary stash",
+  "min_duration_min": 10,
+  "objectives": [
+    { "id": "obj_switch_call", "text": "Switch calls over Open Line — she's been watching", "requires": [], "kind": "dialogue" },
+    { "id": "obj_meet_switch", "text": "Meet Switch at her safehouse", "requires": ["obj_switch_call"], "kind": "reach_trigger" },
+    { "id": "obj_hear_proposal", "text": "Hear Switch's proposal: help retrieve her package from Yuki's stash", "requires": ["obj_meet_switch"], "kind": "dialogue" },
+    { "id": "obj_decide_help", "text": "DECIDE: help Switch or refuse", "requires": ["obj_hear_proposal"], "kind": "dialogue" },
+    { "id": "obj_route_help", "text": "[Help route] Infiltrate Yuki's secondary stash with Switch (2-person stealth)", "requires": ["obj_decide_help"], "kind": "reach_trigger" },
+    { "id": "obj_route_help_combat", "text": "[Help route] Fight Yuki's guard together", "requires": ["obj_route_help"], "kind": "combat" },
+    { "id": "obj_route_help_package", "text": "[Help route] Retrieve Switch's package", "requires": ["obj_route_help_combat"], "kind": "interact" },
+    { "id": "obj_route_refuse", "text": "[Refuse route] Switch nods, leaves. Trust unchanged.", "requires": ["obj_decide_help"], "kind": "dialogue" },
+    { "id": "obj_switch_share_intel", "text": "[Help route] Switch shares Vane intel — Captain's real name (Hayes)", "requires": ["obj_route_help_package"], "kind": "dialogue" }
+  ],
+  "required_objectives": ["obj_switch_call","obj_meet_switch","obj_hear_proposal","obj_decide_help"],
+  "branch": {
+    "key": "m13_help_switch",
+    "prompt": "Help Switch retrieve her package from Yuki's stash (trust +5, intel on the Captain) or refuse (no trust, M14 harder)?",
+    "options": {
+      "help":   "Help Switch. Trust +5. Switch reveals the Captain's real name (Hayes). M14 has Switch's assistance.",
+      "refuse": "Refuse. Switch leaves. No trust change. M14 has no Switch assistance; Captain's name learned later."
+    }
+  },
+  "persistent_consequence": "First Switch trust gate. Switch.trust is read at M38 (betrayal coercion), M44 (Nina returns), and M47 (finale branch). Helping here is the foundation for the 'Hidden Debt Paid' ending (requires Switch.trust ≥ +10 at M38). The Captain's real name (Hayes) is the M16 boss reveal.",
+  "gameplay_tags": ["dialogue", "introduce_npc:nina", "branch:m13_help_switch", "trust_gate:switch", "story_thread:nina_trust", "unlock_captain_real_name"],
+  "asset_requirements": "Switch's safehouse (clean, professional); Yuki's secondary stash (container conversion); 2-person stealth sequence (Switch NPC follows); Yuki's guard NPC; package prop; Switch NPC mesh (unique, first appearance)."
+}

@@ -17,11 +17,11 @@ h2{font-size:16px;color:#58a6ff;margin:24px 0 8px;border-bottom:1px solid #30363
 a{color:#58a6ff}
 </style></head><body>
 <h1>LEVERAGE: CINDER CITY — Master Roadmap Status</h1>
-<div class="sub">Generated 2026-12-10 03:15 UTC · Branch <code>main</code> · HEAD <code>aa20638</code></div>
+<div class="sub">Generated 2026-12-10 03:18 UTC · Branch <code>main</code> · HEAD <code>d8c2982</code></div>
 <div class="counts">
-<div><b>20</b>PASS</div>
-<div><b>6</b>IN_PROGRESS</div>
-<div><b>15</b>NOT_STARTED</div>
+<div><b>21</b>PASS</div>
+<div><b>7</b>IN_PROGRESS</div>
+<div><b>13</b>NOT_STARTED</div>
 <div><b>6</b>BLOCKED_EXTERNAL</div>
 <div><b>0</b>UNVERIFIED</div>
 <div><b>0</b>FAILED</div>
@@ -46,15 +46,15 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 
 <h2>Phase P00</h2>
 <div class="card"><span class="id">P00-M1</span><span class="title">Repository baseline + canon reconciliation</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit aa20638</span>
+ <span class="sub">commit d8c2982</span>
 <ul class="ev">
-<li>git main @ aa20638, working tree (this batch: Ashfield/Logger/RegressionTests fixes)</li>
+<li>git main @ d8c2982, working tree (this batch: Ashfield/Logger/RegressionTests fixes)</li>
 <li>Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed</li>
 <li>production/CHECKPOINT.md</li>
 </ul>
 </div>
 <div class="card"><span class="id">P00-M2</span><span class="title">Existing implementation inventory</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit aa20638</span>
+ <span class="sub">commit d8c2982</span>
 <ul class="ev">
 <li>leverage/ Godot project (project.godot parses 0 errors under 4.7.2)</li>
 <li>10 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json</li>
@@ -62,7 +62,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 </div>
 <div class="card"><span class="id">P00-M3</span><span class="title">Tool + environment capability report</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit aa20638</span>
+ <span class="sub">commit d8c2982</span>
 <ul class="ev">
 <li>Godot 4.7.2 stable portable (released 2026-08-18) — VERIFIED downloaded + project opens clean</li>
 <li>Blender 5.2.0 LTS portable (released 2026-07-14) — VERIFIED downloaded + scripts run clean</li>
@@ -121,7 +121,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 </div>
 <div class="card"><span class="id">P03-M4</span><span class="title">Save architecture</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit aa20638</span>
+ <span class="sub">commit d8c2982</span>
 <ul class="ev">
 <li>SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()</li>
 </ul>
@@ -133,7 +133,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 <div class="next" style="color:#f85149">BLOCKER: No audio device</div>
 </div>
 <div class="card"><span class="id">P03-M6</span><span class="title">Touch input architecture</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit aa20638</span>
+ <span class="sub">commit d8c2982</span>
 <ul class="ev">
 <li>TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch</li>
 </ul>
@@ -156,7 +156,7 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </div>
 <h2>Phase P05</h2>
 <div class="card"><span class="id">P05-M1</span><span class="title">Marcus integration (rig + locomotion)</span><span class="badge" style="background:#3fb950">PASS</span>
- <span class="sub">commit aa20638</span>
+ <span class="sub">commit d8c2982</span>
 <ul class="ev">
 <li>scripts/blender/build_marcus.py EXPORT_OK under Blender 5.2 LTS</li>
 <li>marcus.glb: 1 skin, 21 rigged bones, 2 animations (idle, walk), 23 nodes</li>
@@ -301,10 +301,29 @@ Xogot: <a href="https://apps.apple.com/nl/app/6469385251 (free; permits playtest
 </ul>
 <div class="next">NEXT: P11-M09 (M09-M16 Harbor Row)</div>
 </div>
-<div class="card"><span class="id">P11-M09</span><span class="title">M09-M16 Harbor Row</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
+<div class="card"><span class="id">P11-M09</span><span class="title">M09-M16 Harbor Row</span><span class="badge" style="background:#3fb950">PASS</span>
+ <span class="sub">commit this-batch</span>
+<ul class="ev">
+<li>All 8 Harbor Row mission JSON files authored:</li>
+<li>M09 Salt and Steel (act 2 opener, intro Salim), M10 The Long Shore (tail Yuki, intro Brandt + Captain name),</li>
+<li>M11 Brandt&#x27;s Tab (bribe/intel branch — economy unlock or M14 intel), M12 Cold Storage (stealth + cold hazard, Theo shipment confirmed),</li>
+<li>M13 Switch&#x27;s Marks (first Switch trust gate — Nina first appearance), M14 The Captain&#x27;s Books (copy/destroy branch — Burn It Down ending path),</li>
+<li>M15 Salt in the Wound (Yuki loyalty branch — m15_yuki_ally flag), M16 Harbor Master (boss: The Captain Hayes, 3-phase chain weapon fight)</li>
+<li>All 8 validate OK; sweep state-machine test verifies all required objectives complete</li>
+<li>Tags verified: district_complete:harbor_row, cornered_fury_forced, ending_path:burn_it_down (M14), story_flag:m15_yuki_ally, trust_gate:switch</li>
+<li>Story threads opened: theo_shipment_confirmed (M12), nina_trust (M13), the_captain (M10), linh (M11 intel route → Act 3 Foundry hook)</li>
+<li>Regression tests mission_validator_m09_m16_ok (sweep 8 missions) + mission_m09_m16_state_machine (sweep 8 state machines) PASS — 25/25 total</li>
+</ul>
+<div class="next">NEXT: P12 — M17-M24 Neon Mile + M25-M32 Hollows</div>
 </div>
 <h2>Phase P12</h2>
-<div class="card"><span class="id">P12-M1</span><span class="title">M17-M32 Neon Mile + Hollows</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>
+<div class="card"><span class="id">P12-M1</span><span class="title">M17-M32 Neon Mile + Hollows</span><span class="badge" style="background:#f0883e">IN_PROGRESS</span>
+<ul class="ev">
+<li>M17-M24 Neon Mile + M25-M32 Hollows scheduled next batch (R11)</li>
+<li>16 missions to author following the same data-driven pattern as Ashfield + Harbor Row</li>
+<li>Story arc: Neon Mile (Lana Star boss, M24) → Hollows (Warden Hali boss, M32) → Foundry (M33)</li>
+</ul>
+<div class="next">NEXT: R11 — author M17-M24 Neon Mile district (8 missions, club/criminal underbelly)</div>
 </div>
 <h2>Phase P13</h2>
 <div class="card"><span class="id">P13-M1</span><span class="title">M33-M48 Foundry + Crown Square (incl. M38 betrayal, M46 reveal, M48 finale)</span><span class="badge" style="background:#8b949e">NOT_STARTED</span>

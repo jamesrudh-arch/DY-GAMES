@@ -1,0 +1,24 @@
+{
+  "id": "M09",
+  "title": "Salt and Steel",
+  "district": "HARBOR_ROW",
+  "act": 2,
+  "canon_purpose": "Act 2 opens. Marcus arrives in Harbor Row by bus (interlude I2). Salim, the dock foreman, hires Marcus to find out who's stealing containers — three shipments gone in two weeks. Marcus walks the docks at night, finds evidence of an inside job, and is challenged by a dock watchman. First Harbor Row combat (Brawler or Kickboxing, depending on M06 unlock).",
+  "characters": ["Marcus", "Salim", "Dock Watchman"],
+  "location": "Harbor Row main dock",
+  "min_duration_min": 11,
+  "objectives": [
+    { "id": "obj_arrive_bus", "text": "Arrive at Harbor Row bus depot (interlude I2 transition)", "requires": [], "kind": "reach_trigger" },
+    { "id": "obj_meet_salim", "text": "Meet Salim at the dock office", "requires": ["obj_arrive_bus"], "kind": "interact" },
+    { "id": "obj_hear_theft_brief", "text": "Hear Salim's theft brief — 3 containers in 2 weeks", "requires": ["obj_meet_salim"], "kind": "dialogue" },
+    { "id": "obj_walk_docks_night", "text": "Walk the docks at night (3 inspection points)", "requires": ["obj_hear_theft_brief"], "kind": "interact_count", "count": 3 },
+    { "id": "obj_find_inside_evidence", "text": "Find evidence of inside job (clipboard with shifted timestamps)", "requires": ["obj_walk_docks_night"], "kind": "interact" },
+    { "id": "obj_watchman_challenge", "text": "Dock watchman challenges Marcus — combat or talk-down", "requires": ["obj_find_inside_evidence"], "kind": "combat" },
+    { "id": "obj_report_salim", "text": "Report back to Salim", "requires": ["obj_watchman_challenge"], "kind": "dialogue" }
+  ],
+  "required_objectives": ["obj_arrive_bus","obj_meet_salim","obj_hear_theft_brief","obj_walk_docks_night","obj_find_inside_evidence","obj_watchman_challenge","obj_report_salim"],
+  "branch": null,
+  "persistent_consequence": "Marcus gains Salim's trust (+5 OpenLine). Salim opens the dock back-channels. M10 (The Long Shore) unlocks — Salim names Yuki Tanaka as the smuggler Marcus should tail.",
+  "gameplay_tags": ["investigate", "combat", "act_2_opening", "introduce_npc:salim", "introduce_district:harbor_row"],
+  "asset_requirements": "Bus depot prop; dock office interior; 3 dock inspection points; clipboard prop; watchman NPC (Brawler enemy variant)."
+}

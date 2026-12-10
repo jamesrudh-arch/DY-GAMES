@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-10 03:15 UTC",
+  "generated": "2026-12-10 03:18 UTC",
   "branch": "main",
-  "head_commit": "aa2063889fe8c37b57fb165244fb672822525702",
-  "head_short": "aa20638",
+  "head_commit": "d8c298242c657051d3795a414a6483b785a1091e",
+  "head_short": "d8c2982",
   "governing_directives": [
     "V10",
     "V10.1",
@@ -42,9 +42,9 @@
   },
   "master_build_document": "production/master/MASTER_BUILD_DOCUMENT.html",
   "status_counts": {
-    "PASS": 20,
-    "IN_PROGRESS": 6,
-    "NOT_STARTED": 15,
+    "PASS": 21,
+    "IN_PROGRESS": 7,
+    "NOT_STARTED": 13,
     "BLOCKED_EXTERNAL": 6,
     "UNVERIFIED": 0,
     "FAILED": 0,
@@ -57,11 +57,11 @@
         "name": "Repository baseline + canon reconciliation",
         "status": "PASS",
         "evidence": [
-          "git main @ aa20638, working tree (this batch: Ashfield/Logger/RegressionTests fixes)",
+          "git main @ d8c2982, working tree (this batch: Ashfield/Logger/RegressionTests fixes)",
           "Spec parsed: 48 missions, 6 districts, 4 endings, 6 interludes confirmed",
           "production/CHECKPOINT.md"
         ],
-        "commit": "aa20638",
+        "commit": "d8c2982",
         "phase": "P00"
       },
       {
@@ -73,7 +73,7 @@
           "10 autoloads, Boot.tscn, Ashfield.tscn, Player.gd, M01.json",
           "download/acceptance/REQUIREMENT_LEDGER.csv"
         ],
-        "commit": "aa20638",
+        "commit": "d8c2982",
         "phase": "P00"
       },
       {
@@ -87,7 +87,7 @@
           "CORRECTION: previous '4.7/5.2.5 do not exist' was wrong; both shipped in 2026",
           "Source: github.com/godotengine/godot/releases/tag/4.7.2-stable, blender.org/releases/5-2"
         ],
-        "commit": "aa20638",
+        "commit": "d8c2982",
         "phase": "P00"
       }
     ],
@@ -173,7 +173,7 @@
         "evidence": [
           "SaveService.gd: atomic tmp+rename, schema_rev migration, integrity_check()"
         ],
-        "commit": "aa20638",
+        "commit": "d8c2982",
         "phase": "P03"
       },
       {
@@ -193,7 +193,7 @@
         "evidence": [
           "TouchControls.gd: independent L-move/R-cam regions, pointer ownership, X/Y/A/B dispatch"
         ],
-        "commit": "aa20638",
+        "commit": "d8c2982",
         "phase": "P03"
       },
       {
@@ -233,7 +233,7 @@
           "Player.tscn instances MarcusRig; Player.gd drives idle/walk by horizontal speed",
           "Ashfield screenshot auto_07-10 under 4.7.2: cov\u22480.56-1.0 (scene renders)"
         ],
-        "commit": "aa20638",
+        "commit": "d8c2982",
         "phase": "P05"
       },
       {
@@ -458,7 +458,20 @@
       {
         "id": "P11-M09",
         "name": "M09-M16 Harbor Row",
-        "status": "NOT_STARTED",
+        "status": "PASS",
+        "evidence": [
+          "All 8 Harbor Row mission JSON files authored:",
+          "M09 Salt and Steel (act 2 opener, intro Salim), M10 The Long Shore (tail Yuki, intro Brandt + Captain name),",
+          "M11 Brandt's Tab (bribe/intel branch \u2014 economy unlock or M14 intel), M12 Cold Storage (stealth + cold hazard, Theo shipment confirmed),",
+          "M13 Switch's Marks (first Switch trust gate \u2014 Nina first appearance), M14 The Captain's Books (copy/destroy branch \u2014 Burn It Down ending path),",
+          "M15 Salt in the Wound (Yuki loyalty branch \u2014 m15_yuki_ally flag), M16 Harbor Master (boss: The Captain Hayes, 3-phase chain weapon fight)",
+          "All 8 validate OK; sweep state-machine test verifies all required objectives complete",
+          "Tags verified: district_complete:harbor_row, cornered_fury_forced, ending_path:burn_it_down (M14), story_flag:m15_yuki_ally, trust_gate:switch",
+          "Story threads opened: theo_shipment_confirmed (M12), nina_trust (M13), the_captain (M10), linh (M11 intel route \u2192 Act 3 Foundry hook)",
+          "Regression tests mission_validator_m09_m16_ok (sweep 8 missions) + mission_m09_m16_state_machine (sweep 8 state machines) PASS \u2014 25/25 total"
+        ],
+        "commit": "this-batch",
+        "next": "P12 \u2014 M17-M24 Neon Mile + M25-M32 Hollows",
         "phase": "P11"
       }
     ],
@@ -466,7 +479,13 @@
       {
         "id": "P12-M1",
         "name": "M17-M32 Neon Mile + Hollows",
-        "status": "NOT_STARTED",
+        "status": "IN_PROGRESS",
+        "evidence": [
+          "M17-M24 Neon Mile + M25-M32 Hollows scheduled next batch (R11)",
+          "16 missions to author following the same data-driven pattern as Ashfield + Harbor Row",
+          "Story arc: Neon Mile (Lana Star boss, M24) \u2192 Hollows (Warden Hali boss, M32) \u2192 Foundry (M33)"
+        ],
+        "next": "R11 \u2014 author M17-M24 Neon Mile district (8 missions, club/criminal underbelly)",
         "phase": "P12"
       }
     ],

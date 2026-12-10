@@ -1,0 +1,32 @@
+{
+  "id": "M14",
+  "title": "The Captain's Books",
+  "district": "HARBOR_ROW",
+  "act": 2,
+  "canon_purpose": "Marcus infiltrates the Captain's office to steal or copy the Captain's ledger — the second district ledger. The Captain (real name Hayes, from M13) is on-boat; his office is empty but locked. Marcus has 4 minutes before the Captain returns. Choice: copy the books (slow, complete intel, Switch covers you) or destroy them (fast, denies Vane their Harbor Row records, Heat +4). This is one of the M48 ending-gating branches (destroy + M31 spare = Burn It Down path).",
+  "characters": ["Marcus", "Switch (if M13 help)", "The Captain Hayes (offscreen)"],
+  "location": "Captain's office, Harbor Row administrative building",
+  "min_duration_min": 11,
+  "objectives": [
+    { "id": "obj_get_office_location", "text": "Get the Captain's office location (from M11 intel or M13 Switch intel)", "requires": [], "kind": "dialogue" },
+    { "id": "obj_infiltrate_admin_building", "text": "Infiltrate the Harbor Row admin building", "requires": ["obj_get_office_location"], "kind": "reach_trigger" },
+    { "id": "obj_find_office", "text": "Find the Captain's office (3rd floor)", "requires": ["obj_infiltrate_admin_building"], "kind": "reach_trigger" },
+    { "id": "obj_pick_lock", "text": "Pick the office lock (10-second timer)", "requires": ["obj_find_office"], "kind": "interact" },
+    { "id": "obj_decide_copy_or_destroy", "text": "DECIDE: copy the books or destroy them (4-minute timer starts)", "requires": ["obj_pick_lock"], "kind": "dialogue" },
+    { "id": "obj_route_copy", "text": "[Copy route] Photograph 8 ledger pages (Switch covers you)", "requires": ["obj_decide_copy_or_destroy"], "kind": "interact_count", "count": 8 },
+    { "id": "obj_route_destroy", "text": "[Destroy route] Burn the books in the office sink", "requires": ["obj_decide_copy_or_destroy"], "kind": "interact" },
+    { "id": "obj_escape_before_return", "text": "Escape before the Captain returns (4-minute timer)", "requires": ["obj_route_copy","obj_route_destroy"], "kind": "reach_trigger" }
+  ],
+  "required_objectives": ["obj_get_office_location","obj_infiltrate_admin_building","obj_find_office","obj_pick_lock","obj_decide_copy_or_destroy","obj_escape_before_return"],
+  "branch": {
+    "key": "m14_copy_or_destroy",
+    "prompt": "Copy the Captain's books (complete Harbor Row intel, no Heat) or destroy them (denies Vane their records, Heat +4, M48 Burn It Down path opened)?",
+    "options": {
+      "copy":     "Photograph all 8 pages. Complete Harbor Row intel. Switch (if M13 help) covers you. Heat 0. M48 Burn It Down path NOT opened by this branch.",
+      "destroy":  "Burn the books. Vane loses Harbor Row records. Heat +4. M48 Burn It Down path opened (one of two conditions; the other is M31 spare)."
+    }
+  },
+  "persistent_consequence": "The Captain's ledger is the second district ledger. Copy route adds complete Harbor Row intel to the Blue Ledger (visible in UI). Destroy route opens the M48 Burn It Down ending path (combined with M31 spare). Either way, Marcus now has enough leverage to confront the Captain (M16 boss).",
+  "gameplay_tags": ["stealth", "branch:copy_or_destroy", "timer", "blue_ledger_link", "ending_path:burn_it_down", "district_ledger:harbor_row"],
+  "asset_requirements": "Harbor Row admin building (3 floors, stairwell, corridor); Captain's office (desk, lamp, safe, sink for burning); 8 photographable ledger pages; 4-minute countdown UI; lockpick minigame (mobile)."
+}
