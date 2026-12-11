@@ -4,3 +4,8 @@ leverage/.godot/
 __pycache__/
 leverage/evidence/
 leverage/user_screenshots/
+core
+core.*
+assets_src/quaternius_chars/animated_human/Animated Human by @Quaternius/Blend/
+*.blend
+*.blend1

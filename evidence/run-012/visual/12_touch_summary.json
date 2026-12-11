@@ -1,0 +1,85 @@
+{
+  "fail": 0,
+  "pass": 13,
+  "screens": [
+    {
+      "path": "res://evidence/run-012/visual/12_touch_01_iphone16_portrait.png",
+      "screen": "01_iphone16_portrait",
+      "size": "(393.0, 852.0)",
+      "status": "PASS"
+    },
+    {
+      "path": "res://evidence/run-012/visual/12_touch_02_iphone16_landscape.png",
+      "screen": "02_iphone16_landscape",
+      "size": "(852.0, 393.0)",
+      "status": "PASS"
+    },
+    {
+      "path": "res://evidence/run-012/visual/12_touch_03_iphone13mini_portrait.png",
+      "screen": "03_iphone13mini_portrait",
+      "size": "(375.0, 812.0)",
+      "status": "PASS"
+    },
+    {
+      "path": "res://evidence/run-012/visual/12_touch_04_iphone13mini_landscape.png",
+      "screen": "04_iphone13mini_landscape",
+      "size": "(812.0, 375.0)",
+      "status": "PASS"
+    },
+    {
+      "path": "res://evidence/run-012/visual/12_touch_05_ipad_portrait.png",
+      "screen": "05_ipad_portrait",
+      "size": "(768.0, 1024.0)",
+      "status": "PASS"
+    },
+    {
+      "path": "res://evidence/run-012/visual/12_touch_06_right_handed.png",
+      "screen": "06_right_handed",
+      "size": "(393.0, 852.0)",
+      "status": "PASS"
+    },
+    {
+      "path": "res://evidence/run-012/visual/12_touch_07_left_handed.png",
+      "screen": "07_left_handed",
+      "size": "(393.0, 852.0)",
+      "status": "PASS"
+    },
+    {
+      "path": "res://evidence/run-012/visual/12_touch_08_high_contrast.png",
+      "screen": "08_high_contrast",
+      "size": "(393.0, 852.0)",
+      "status": "PASS"
+    },
+    {
+      "path": "res://evidence/run-012/visual/12_touch_09_protanopia.png",
+      "screen": "09_protanopia",
+      "size": "(393.0, 852.0)",
+      "status": "PASS"
+    },
+    {
+      "path": "res://evidence/run-012/visual/12_touch_10_deuteranopia.png",
+      "screen": "10_deuteranopia",
+      "size": "(393.0, 852.0)",
+      "status": "PASS"
+    },
+    {
+      "path": "res://evidence/run-012/visual/12_touch_11_large_text.png",
+      "screen": "11_large_text",
+      "size": "(393.0, 852.0)",
+      "status": "PASS"
+    },
+    {
+      "path": "res://evidence/run-012/visual/12_touch_12_reduced_motion.png",
+      "screen": "12_reduced_motion",
+      "size": "(393.0, 852.0)",
+      "status": "PASS"
+    },
+    {
+      "path": "res://evidence/run-012/visual/12_touch_13_low_opacity.png",
+      "screen": "13_low_opacity",
+      "size": "(393.0, 852.0)",
+      "status": "PASS"
+    }
+  ],
+  "total": 13
+}
