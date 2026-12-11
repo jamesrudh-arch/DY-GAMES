@@ -86,16 +86,16 @@ def text(body,name,size=1.0,extrude=0.08,bevel=0.01,f=None):
 def badge(f):
     """D monogram badge in XY plane, above the wordmark."""
     # Hex plate (cylinder along Z = visible from -Z)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.35,depth=0.06,vertices=6,location=(0,0.85,0))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.6,depth=0.1,vertices=6,location=(0,1.5,0))
     plate=bpy.context.active_object
     plate.name="BadgePlate"
     for p in plate.data.polygons: p.use_smooth=False
 
-    d=text("D","BadgeD",size=0.42,extrude=0.06,bevel=0.012,f=f)
-    d.location=(0,0.85,0.04)
+    d=text("D","BadgeD",size=0.7,extrude=0.1,bevel=0.015,f=f)
+    d.location=(0,1.5,0.07)
 
     bpy.ops.mesh.primitive_torus_add(major_radius=0.5,minor_radius=0.012,
-        major_segments=48,minor_segments=6,location=(0,0.85,0.03))
+        major_segments=48,minor_segments=6,location=(0,1.5,0.05))
     ring=bpy.context.active_object
     ring.name="BadgeRing"
 
@@ -243,13 +243,13 @@ def main():
     ring.data.materials.append(g)
 
     # MAIN WORDMARK — large, centered
-    wm=text("D'YOUNGS GAMES","Wordmark",size=0.85,extrude=0.08,bevel=0.01,f=f)
+    wm=text("D'YOUNGS GAMES","Wordmark",size=1.6,extrude=0.15,bevel=0.02,f=f)
     wm.location=(0,0,0)
     wm.data.materials.append(g)
 
     # STUDIOS below wordmark
-    st=text("GAMES","SubText",size=0.28,extrude=0.06,bevel=0.008,f=f)
-    st.location=(0,-0.55,0)
+    st=text("STUDIOS","SubText",size=0.5,extrude=0.08,bevel=0.01,f=f)
+    st.location=(0,-1.0,0)
     st.data.materials.append(cy)
 
     world()

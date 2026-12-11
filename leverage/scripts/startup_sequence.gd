@@ -34,6 +34,7 @@ var _evidence_dir := "res://evidence/run-009/visual/"
 var _phase := ""
 var _phase_time := 0.0
 var _dygames_root: Node3D
+var _dygames_labels: Array[Label3D] = []
 var _title_root: Node3D
 var _cinematic_root: Node3D
 
@@ -158,18 +159,19 @@ func _find_all_meshes(node: Node, list: Array) -> void:
 func _apply_bright_materials(root: Node3D) -> void:
         # Apply bright materials to all meshes for GL compatibility renderer.
         var gold := StandardMaterial3D.new()
-        gold.albedo_color = Color(1.0, 0.78, 0.28)
-        gold.metallic = 1.0
-        gold.roughness = 0.2
+        gold.albedo_color = Color(1.0, 0.82, 0.3)
+        gold.metallic = 0.0
+        gold.roughness = 0.5
         gold.emission_enabled = true
-        gold.emission = Color(0.5, 0.35, 0.1)
-        gold.emission_energy_multiplier = 0.5
+        gold.emission = Color(1.0, 0.75, 0.2)
+        gold.emission_energy_multiplier = 3.0
         var cyan := StandardMaterial3D.new()
-        cyan.albedo_color = Color(0.1, 0.65, 0.85)
+        cyan.albedo_color = Color(0.2, 0.7, 0.9)
+        cyan.metallic = 0.0
+        cyan.roughness = 0.5
         cyan.emission_enabled = true
-        cyan.emission = Color(0.1, 0.55, 0.75)
-        cyan.emission_energy_multiplier = 0.8
-        cyan.roughness = 0.3
+        cyan.emission = Color(0.2, 0.65, 0.85)
+        cyan.emission_energy_multiplier = 3.0
         _apply_material_to_all(root, gold, cyan)
 
 
@@ -230,15 +232,61 @@ func _load_dygames() -> void:
                 push_error("[STARTUP] dygames_identity.glb failed to load")
 
 
+
+func _add_dygames_labels() -> void:
+        # Clear old labels
+        for l in _dygames_labels:
+                l.queue_free()
+        _dygames_labels.clear()
+
+        var font := FontFile.new()
+        font.load_dynamic_font("res://assets/fonts/DejaVuSans-Bold.ttf")
+
+        # D'YOUNGS GAMES — large gold text
+        var main_label := Label3D.new()
+        main_label.text = "D'YOUNGS GAMES"
+        main_label.font = font
+        main_label.font_size = 64
+        main_label.modulate = Color(1.0, 0.82, 0.3)
+        main_label.outline_modulate = Color(0.1, 0.05, 0.0)
+        main_label.outline_size = 8
+        main_label.pixel_size = 0.01
+        main_label.position = Vector3(0, 0.5, 0)
+        main_label.rotation = Vector3(deg_to_rad(-90), 0, 0)
+        main_label.no_depth_test = true
+        main_label.render_priority = 100
+
+        add_child(main_label)
+        _dygames_labels.append(main_label)
+
+        # STUDIOS — smaller cyan text
+        var sub_label := Label3D.new()
+        sub_label.text = "STUDIOS"
+        sub_label.font = font
+        sub_label.font_size = 36
+        sub_label.modulate = Color(0.2, 0.7, 0.9)
+        sub_label.outline_modulate = Color(0.0, 0.1, 0.15)
+        sub_label.outline_size = 6
+        sub_label.pixel_size = 0.01
+        sub_label.position = Vector3(0, -1.0, 0)
+        sub_label.rotation = Vector3(deg_to_rad(-90), 0, 0)
+        sub_label.no_depth_test = true
+        sub_label.render_priority = 100
+
+        add_child(sub_label)
+        _dygames_labels.append(sub_label)
+
+
 func _enter_dygames() -> void:
 
         _bg.color = Color(0.012, 0.016, 0.025, 0.0)  # transparent so 3D shows
         if _dygames_root:
-                _dygames_root.visible = true
+                _dygames_root.visible = false  # using Label3D for text instead
                 _dygames_root.transform.origin = Vector3.ZERO
-                _dygames_root.scale = Vector3(6, 6, 6)
+                _dygames_root.scale = Vector3(3, 3, 3)
         _camera.transform.origin = Vector3(0, 5, 0)
         _camera.rotation = Vector3(deg_to_rad(-90), 0, 0)
+        _add_dygames_labels()
         # Play sting
         _play_audio("res://assets/audio/dygames_sting.wav")
         _subtitle.text = ""
@@ -266,15 +314,58 @@ func _load_title() -> void:
                 push_error("[STARTUP] leverage_title.glb failed to load")
 
 
+
+var _title_labels: Array[Label3D] = []
+
+func _add_title_labels() -> void:
+        for l in _title_labels:
+                l.queue_free()
+        _title_labels.clear()
+
+        var font := FontFile.new()
+        font.load_dynamic_font("res://assets/fonts/DejaVuSans-Bold.ttf")
+
+        # LEVERAGE — large gold
+        var lev := Label3D.new()
+        lev.text = "LEVERAGE"
+        lev.font = font
+        lev.font_size = 72
+        lev.modulate = Color(1.0, 0.82, 0.3)
+        lev.outline_modulate = Color(0.1, 0.05, 0.0)
+        lev.outline_size = 10
+        lev.pixel_size = 0.01
+        lev.position = Vector3(0, 2.0, 0)
+        lev.rotation = Vector3(deg_to_rad(-90), 0, 0)
+        add_child(lev)
+        _title_labels.append(lev)
+
+        # CINDER CITY — cyan
+        var cc := Label3D.new()
+        cc.text = "CINDER CITY"
+        cc.font = font
+        cc.font_size = 48
+        cc.modulate = Color(0.2, 0.7, 0.9)
+        cc.outline_modulate = Color(0.0, 0.1, 0.15)
+        cc.outline_size = 8
+        cc.pixel_size = 0.01
+        cc.position = Vector3(0, -1.5, 0)
+        cc.rotation = Vector3(deg_to_rad(-90), 0, 0)
+        add_child(cc)
+        _title_labels.append(cc)
+
+
 func _enter_title() -> void:
         if _dygames_root:
                 _dygames_root.visible = false
+        for l in _dygames_labels:
+                l.visible = false
         if _title_root:
                 _title_root.visible = true
                 _title_root.transform.origin = Vector3.ZERO
-                _title_root.scale = Vector3(5, 5, 5)
+                _title_root.scale = Vector3(3, 3, 3)
         _camera.transform.origin = Vector3(0, 5, 0)
         _camera.rotation = Vector3(deg_to_rad(-90), 0, 0)
+        _add_title_labels()
         _play_audio("res://assets/audio/leverage_title.wav")
         _subtitle.text = ""
 
@@ -282,7 +373,7 @@ func _enter_title() -> void:
 func _update_title(delta: float) -> void:
         var t := _phase_time / T_TITLE
         # Slow push-in
-        _camera.transform.origin.y = 5.0 - t * 0.3
+        _camera.transform.origin.y = 6.0 - t * 0.2
         if _title_root:
                 _title_root.rotation.y = sin(t * PI) * 0.06
         # Capture mid-reveal
@@ -294,6 +385,8 @@ func _update_title(delta: float) -> void:
 func _enter_cinematic() -> void:
         if _title_root:
                 _title_root.visible = false
+        for l in _title_labels:
+                l.visible = false
         # Build the cinematic scene
         _cinematic_root = _build_cinematic_scene()
         add_child(_cinematic_root)

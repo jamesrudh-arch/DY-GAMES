@@ -188,19 +188,19 @@ def main():
     g=m_gold(); cy=m_cyan(); dv=m_divider()
 
     # LEVERAGE (large, top)
-    lev=text("LEVERAGE","Leverage",size=1.4,extrude=0.12,bevel=0.015,f=f)
-    lev.location=(0,0.35,0)
+    lev=text("LEVERAGE","Leverage",size=2.4,extrude=0.2,bevel=0.025,f=f)
+    lev.location=(0,0.6,0)
     lev.data.materials.append(g)
 
     # Divider line
-    bpy.ops.mesh.primitive_cube_add(size=1,location=(0,-0.35,0))
+    bpy.ops.mesh.primitive_cube_add(size=1,location=(0,-0.55,0))
     div=bpy.context.active_object; div.name="Divider"
-    div.scale=(3.5,0.015,0.015)
+    div.scale=(6.0,0.02,0.02)
     div.data.materials.append(dv)
 
     # CINDER CITY (smaller, below)
-    cc=text("CINDER CITY","CinderCity",size=0.6,extrude=0.08,bevel=0.01,f=f)
-    cc.location=(0,-0.85,0)
+    cc=text("CINDER CITY","CinderCity",size=1.0,extrude=0.12,bevel=0.015,f=f)
+    cc.location=(0,-1.4,0)
     cc.data.materials.append(cy)
 
     world(); lights(); cam=camera()
