@@ -251,7 +251,7 @@ func _add_dygames_labels() -> void:
         main_label.outline_modulate = Color(0.1, 0.05, 0.0)
         main_label.outline_size = 8
         main_label.pixel_size = 0.01
-        main_label.position = Vector3(0, 0.5, 0)
+        main_label.position = Vector3(0, 0, 0.5)
         main_label.rotation = Vector3(deg_to_rad(-90), 0, 0)
         main_label.no_depth_test = true
         main_label.render_priority = 100
@@ -268,7 +268,7 @@ func _add_dygames_labels() -> void:
         sub_label.outline_modulate = Color(0.0, 0.1, 0.15)
         sub_label.outline_size = 6
         sub_label.pixel_size = 0.01
-        sub_label.position = Vector3(0, -1.0, 0)
+        sub_label.position = Vector3(0, 0, -0.8)
         sub_label.rotation = Vector3(deg_to_rad(-90), 0, 0)
         sub_label.no_depth_test = true
         sub_label.render_priority = 100
@@ -325,7 +325,7 @@ func _add_title_labels() -> void:
         var font := FontFile.new()
         font.load_dynamic_font("res://assets/fonts/DejaVuSans-Bold.ttf")
 
-        # LEVERAGE — large gold
+        # LEVERAGE — large gold (Z+ = upper screen when camera looks down -Y)
         var lev := Label3D.new()
         lev.text = "LEVERAGE"
         lev.font = font
@@ -334,12 +334,14 @@ func _add_title_labels() -> void:
         lev.outline_modulate = Color(0.1, 0.05, 0.0)
         lev.outline_size = 10
         lev.pixel_size = 0.01
-        lev.position = Vector3(0, 2.0, 0)
+        lev.position = Vector3(0, 0, 1.0)
         lev.rotation = Vector3(deg_to_rad(-90), 0, 0)
+        lev.no_depth_test = true
+        lev.render_priority = 100
         add_child(lev)
         _title_labels.append(lev)
 
-        # CINDER CITY — cyan
+        # CINDER CITY — cyan (Z- = lower screen)
         var cc := Label3D.new()
         cc.text = "CINDER CITY"
         cc.font = font
@@ -348,8 +350,10 @@ func _add_title_labels() -> void:
         cc.outline_modulate = Color(0.0, 0.1, 0.15)
         cc.outline_size = 8
         cc.pixel_size = 0.01
-        cc.position = Vector3(0, -1.5, 0)
+        cc.position = Vector3(0, 0, -1.2)
         cc.rotation = Vector3(deg_to_rad(-90), 0, 0)
+        cc.no_depth_test = true
+        cc.render_priority = 100
         add_child(cc)
         _title_labels.append(cc)
 
@@ -474,12 +478,13 @@ func _build_cinematic_scene() -> Node3D:
         phone.name = "Phone"
         root.add_child(phone)
 
-        # Marcus character — positioned to be clearly visible
+        # Marcus character — positioned next to desk, facing camera
         var marcus_packed := load("res://assets/models/marcus_combat.glb")
         if marcus_packed:
                 var marcus: Node3D = marcus_packed.instantiate()
-                marcus.position = Vector3(0, 0, 0)
-                marcus.rotation.y = deg_to_rad(180)
+                # Position Marcus next to the desk so his right arm can reach the phone
+                marcus.position = Vector3(-0.8, 0, 0.5)
+                marcus.rotation.y = deg_to_rad(200)  # facing desk and camera
                 marcus.scale = Vector3(1.5, 1.5, 1.5)
                 marcus.name = "Marcus"
                 root.add_child(marcus)
@@ -491,6 +496,22 @@ func _build_cinematic_scene() -> Node3D:
                 _find_all_meshes(marcus, m_meshes)
                 for m in m_meshes:
                         m.material_override = marcus_mat
+                # Find AnimationPlayer for phone pickup animation
+                var anim_player = marcus.get_node_or_null("AnimationPlayer")
+                if anim_player:
+                        print("[STARTUP] Marcus AnimationPlayer found")
+                        # Check if Phone_Pickup animation exists
+                        var anim_list = anim_player.get_animation_list()
+                        var has_pickup = false
+                        for anim_name in anim_list:
+                                if "Phone_Pickup" in anim_name:
+                                        has_pickup = true
+                                        print("[STARTUP] Phone_Pickup animation found: ", anim_name)
+                        if has_pickup:
+                                anim_player.get_animation("Phone_Pickup").loop_mode = Animation.LOOP_NONE
+                        marcus.set_meta("has_anim_player", true)
+                else:
+                        print("[STARTUP] WARNING: No AnimationPlayer on Marcus")
                 print("[STARTUP] Marcus loaded, ", m_meshes.size(), " meshes")
         else:
                 push_error("[STARTUP] marcus_combat.glb failed to load")
@@ -577,30 +598,52 @@ func _update_cinematic(delta: float) -> void:
                 _capture("09_cinematic_beat_%02d.png" % beat_idx)
                 print("[STARTUP] cinematic beat %d @ %.1fs: %s" % [beat_idx, _phase_time, beat.sub.left(50)])
 
-        # Animate phone glow pulse during ring + phone pickup interaction
+        # Phone glow pulse + genuine phone pickup animation via armature
         if _cinematic_root:
                 var phone := _cinematic_root.get_node_or_null("Phone")
                 var marcus := _cinematic_root.get_node_or_null("Marcus")
                 if phone and phone is MeshInstance3D and phone.material_override:
                         var pulse := 1.0 + sin(_phase_time * 8.0) * 0.5
                         phone.material_override.emission_energy_multiplier = pulse if (_phase_time > 12.0 and _phase_time < 17.0) else 1.0
-                # Phone pickup animation: beats 3-4 (12-16s)
-                # Marcus approaches phone and picks it up
-                if marcus and phone:
-                        if _phase_time >= 12.0 and _phase_time < 16.0:
-                                # Marcus moves towards phone (phone at x=-1.5, Marcus at x=0)
-                                var pickup_t: float = clamp((_phase_time - 12.0) / 4.0, 0.0, 1.0)
-                                marcus.position.x = lerp(0.0, -1.0, pickup_t)
-                                # Marcus rotates to face phone (phone is at +Z relative to Marcus)
-                                marcus.rotation.y = lerp(deg_to_rad(180), deg_to_rad(220), pickup_t)
-                        elif _phase_time >= 16.0:
-                                # Phone is picked up — move to Marcus's hand position
-                                # Marcus is now at x=-1.0, hand is roughly at x=-0.8, y=1.3, z=0.3
-                                phone.position = Vector3(-0.8, 1.3, 0.3)
-                                phone.rotation = Vector3(deg_to_rad(30), 0, deg_to_rad(15))
-                                # Marcus holds phone to ear
-                                marcus.position.x = -1.0
-                                marcus.rotation.y = deg_to_rad(220)
+                # Genuine phone pickup: play armature animation on Marcus
+                if marcus:
+                        var anim_player = marcus.get_node_or_null("AnimationPlayer")
+                        if anim_player:
+                                # Start pickup animation at beat 3 (12s)
+                                # The animation is 60 frames at 24fps = 2.5 seconds
+                                # We play it starting at 12s so it completes by ~14.5s
+                                if _phase_time >= 12.0 and _phase_time < 12.1:
+                                        if anim_player.has_animation("Phone_Pickup"):
+                                                anim_player.play("Phone_Pickup", 0.2)
+                                                print("[STARTUP] Playing Phone_Pickup animation")
+                                # Move phone to follow hand during pickup
+                                # At beat 3-4 (12-16s): phone stays on desk, then lifts with hand
+                                if phone:
+                                        if _phase_time < 12.0:
+                                                # Phone on desk, ringing
+                                                phone.position = Vector3(-1.5, 0.85, 1.0)
+                                                phone.rotation = Vector3(0.0, 0.0, 0.0)
+                                        elif _phase_time < 14.0:
+                                                # Phone being grasped — still on desk but phone shifts slightly
+                                                var grasp_t: float = clamp((_phase_time - 12.0) / 2.0, 0.0, 1.0)
+                                                phone.position = Vector3(-1.5, 0.85 + grasp_t * 0.05, 1.0)
+                                        elif _phase_time < 16.0:
+                                                # Phone lifting with hand — interpolate to ear position
+                                                var lift_t: float = clamp((_phase_time - 14.0) / 2.0, 0.0, 1.0)
+                                                phone.position = Vector3(
+                                                        lerp(-1.5, -0.7, lift_t),
+                                                        lerp(0.9, 1.4, lift_t),
+                                                        lerp(1.0, 0.2, lift_t)
+                                                )
+                                                phone.rotation = Vector3(
+                                                        lerp(0.0, deg_to_rad(30), lift_t),
+                                                        0.0,
+                                                        lerp(0.0, deg_to_rad(15), lift_t)
+                                                )
+                                        else:
+                                                # Phone at ear for conversation
+                                                phone.position = Vector3(-0.7, 1.4, 0.2)
+                                                phone.rotation = Vector3(deg_to_rad(30), 0.0, deg_to_rad(15))
 
 
 # Camera positions for each beat
