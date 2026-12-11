@@ -1,0 +1,12 @@
+=== NAVIGATION + NPC PATHFINDING TEST ===
+  [PASS] navigator_created - GridNavigator 40x40 @ 0.5m = 20x20m area
+  [PASS] obstacle_marked - obstacle at (3,0,0) is unwalkable
+  [PASS] path_found - path with 33 waypoints found around obstacle
+  [PASS] path_avoids_obstacle - path avoids obstacle region
+  [PASS] path_clear - path found in clear area: 33 waypoints
+  [PASS] unreachable_handled - unreachable query handled (path=0)
+  [PASS] npc_navigation - NPC reached 3/3 waypoints
+=== TEST SUMMARY ===
+PASS: 7/7
+OVERALL: PASS
+ERROR: 1 resources still in use at exit (run with --verbose for details).

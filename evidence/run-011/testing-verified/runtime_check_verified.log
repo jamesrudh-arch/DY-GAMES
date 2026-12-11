@@ -1,0 +1,15 @@
+  [PASS] autoload Events = Node
+  [PASS] autoload Logger = Node
+  [PASS] autoload AudioManager = Node
+  [PASS] autoload MissionService = Node
+  [PASS] autoload GameState = Node
+  [PASS] MissionService.load_mission('M01')
+  [INFO] M01 objectives loaded: 7
+  [INFO] objectives done: 0
+  [PASS] GameState.save_game(99)
+  [PASS] GameState.has_save(99)
+  [PASS] GameState.load_game(99)
+  [PASS] Boot.tscn loadable
+  [PASS] R10_CastReveal.tscn loadable
+  [PASS] M01_Playable.tscn loadable
+OVERALL: PASS

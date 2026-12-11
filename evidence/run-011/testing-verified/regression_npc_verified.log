@@ -1,0 +1,16 @@
+=== NPC AI PERCEPTION + STATE MACHINE TEST ===
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+       [3] _run_test (res://tests/test_npc_ai.gd:63)
+       [4] _init (res://tests/test_npc_ai.gd:16)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+       [3] _run_test (res://tests/test_npc_ai.gd:63)
+       [4] _init (res://tests/test_npc_ai.gd:16)
+  [PASS] patrol_start - NPC entered PATROL state
+  [PASS] no_omniscience - NPC doesn't see player at 20m (beyond range)
+  [PASS] perceives_player - NPC state=flee after seeing player
+  [PASS] state_transitions - 4 state transitions: idle->patrol, patrol->investigate, investigate->flee, flee->alert
+  [PASS] flee_reaction - NPC reached flee/patrol state (state=flee)
+=== TEST SUMMARY ===
+PASS: 5/5
+OVERALL: PASS
+ERROR: 1 resources still in use at exit (run with --verbose for details).

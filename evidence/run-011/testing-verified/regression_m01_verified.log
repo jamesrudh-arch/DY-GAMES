@@ -1,0 +1,28 @@
+=== M01 PLAYABLE INTEGRATION TEST ===
+ERROR: Cannot get class 'Margin'.
+       [0] _run_test (res://tests/test_m01_playable.gd:37)
+         [0] _run_test (res://tests/test_m01_playable.gd:37)
+ERROR: Signal 'mission_started' is already connected to given callable 'CanvasLayer(HUD.gd)::_on_mission_started' in that object.
+       [1] _run_test (res://tests/test_m01_playable.gd:41)
+ERROR: Signal 'objective_completed' is already connected to given callable 'CanvasLayer(HUD.gd)::_on_objective_completed' in that object.
+       [1] _run_test (res://tests/test_m01_playable.gd:41)
+ERROR: Signal 'progress_changed' is already connected to given callable 'CanvasLayer(HUD.gd)::_on_progress_changed' in that object.
+       [1] _run_test (res://tests/test_m01_playable.gd:41)
+  [PASS] scene_load - M01 scene loaded + instantiated
+  [PASS] mission_loaded - MissionService loaded M01
+  [PASS] objectives_count - 7 objectives loaded
+  [PASS] player_exists - Player is CharacterBody3D at (0.009395, 0.886708, 3.0)
+  [PASS] interactables - 5 interactables placed
+  [PASS] interaction_advances - objectives done: 0 -> 4
+  [PASS] obj_done_obj_search_room - obj_search_room completed
+  [PASS] obj_done_obj_phone_call - obj_phone_call completed
+  [PASS] obj_done_obj_inspect_window - obj_inspect_window completed
+  [PASS] obj_done_obj_yard_footprints - obj_yard_footprints completed
+  [PASS] save - saved to slot 99
+  [PASS] load - loaded slot 99
+  [PASS] save_restore - state restored: 4 objectives done
+  [PASS] hud_objectives - HUD objective list populated
+=== TEST SUMMARY ===
+PASS: 14/14
+OVERALL: PASS
+ERROR: 1 resources still in use at exit (run with --verbose for details).
