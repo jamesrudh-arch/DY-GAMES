@@ -577,12 +577,30 @@ func _update_cinematic(delta: float) -> void:
                 _capture("09_cinematic_beat_%02d.png" % beat_idx)
                 print("[STARTUP] cinematic beat %d @ %.1fs: %s" % [beat_idx, _phase_time, beat.sub.left(50)])
 
-        # Animate phone glow pulse during ring
+        # Animate phone glow pulse during ring + phone pickup interaction
         if _cinematic_root:
                 var phone := _cinematic_root.get_node_or_null("Phone")
+                var marcus := _cinematic_root.get_node_or_null("Marcus")
                 if phone and phone is MeshInstance3D and phone.material_override:
                         var pulse := 1.0 + sin(_phase_time * 8.0) * 0.5
                         phone.material_override.emission_energy_multiplier = pulse if (_phase_time > 12.0 and _phase_time < 17.0) else 1.0
+                # Phone pickup animation: beats 3-4 (12-16s)
+                # Marcus approaches phone and picks it up
+                if marcus and phone:
+                        if _phase_time >= 12.0 and _phase_time < 16.0:
+                                # Marcus moves towards phone (phone at x=-1.5, Marcus at x=0)
+                                var pickup_t: float = clamp((_phase_time - 12.0) / 4.0, 0.0, 1.0)
+                                marcus.position.x = lerp(0.0, -1.0, pickup_t)
+                                # Marcus rotates to face phone (phone is at +Z relative to Marcus)
+                                marcus.rotation.y = lerp(deg_to_rad(180), deg_to_rad(220), pickup_t)
+                        elif _phase_time >= 16.0:
+                                # Phone is picked up — move to Marcus's hand position
+                                # Marcus is now at x=-1.0, hand is roughly at x=-0.8, y=1.3, z=0.3
+                                phone.position = Vector3(-0.8, 1.3, 0.3)
+                                phone.rotation = Vector3(deg_to_rad(30), 0, deg_to_rad(15))
+                                # Marcus holds phone to ear
+                                marcus.position.x = -1.0
+                                marcus.rotation.y = deg_to_rad(220)
 
 
 # Camera positions for each beat
