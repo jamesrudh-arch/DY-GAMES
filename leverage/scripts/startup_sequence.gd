@@ -381,22 +381,31 @@ func _build_cinematic_scene() -> Node3D:
         phone.name = "Phone"
         root.add_child(phone)
 
-        # Marcus character
+        # Marcus character — positioned to be clearly visible
         var marcus_packed := load("res://assets/models/marcus_combat.glb")
         if marcus_packed:
                 var marcus: Node3D = marcus_packed.instantiate()
-                marcus.position = Vector3(-0.5, 0, 0.5)
-                marcus.rotation.y = deg_to_rad(20)
+                marcus.position = Vector3(0, 0, 0)
+                marcus.rotation.y = deg_to_rad(180)
+                marcus.scale = Vector3(1.5, 1.5, 1.5)
                 marcus.name = "Marcus"
                 root.add_child(marcus)
-                print("[STARTUP] Marcus loaded into cinematic scene")
+                # Apply bright material to Marcus for GL renderer
+                var marcus_mat := StandardMaterial3D.new()
+                marcus_mat.albedo_color = Color(0.7, 0.55, 0.45)
+                marcus_mat.roughness = 0.7
+                var m_meshes = []
+                _find_all_meshes(marcus, m_meshes)
+                for m in m_meshes:
+                        m.material_override = marcus_mat
+                print("[STARTUP] Marcus loaded, ", m_meshes.size(), " meshes")
         else:
                 push_error("[STARTUP] marcus_combat.glb failed to load")
 
         # Overhead lamp (warm, practical)
         var lamp := OmniLight3D.new()
         lamp.position = Vector3(-1.5, 3.5, 1.0)
-        lamp.light_energy = 2.0
+        lamp.light_energy = 5.0
         lamp.light_color = Color(1.0, 0.82, 0.55)
         lamp.omni_range = 8.0
         lamp.omni_attenuation = 1.5
@@ -453,6 +462,16 @@ func _update_cinematic(delta: float) -> void:
                 _subtitle.text = beat.sub
                 if beat.sub.begins_with("(phone ringing)"):
                         _play_audio("res://assets/audio/ui_confirm.wav")
+                # Play voice dialogue audio synchronized with subtitles
+                match beat_idx:
+                        4:
+                                _play_audio("res://assets/audio/dialogue/marcus_hello.wav")
+                        5:
+                                _play_audio("res://assets/audio/dialogue/caller_alive.wav")
+                        6:
+                                _play_audio("res://assets/audio/dialogue/caller_debt.wav")
+                        7:
+                                _play_audio("res://assets/audio/dialogue/marcus_realization.wav")
                 match beat.cam:
                         "establish": _cam_establish()
                         "marcus_enter": _cam_marcus_enter()
