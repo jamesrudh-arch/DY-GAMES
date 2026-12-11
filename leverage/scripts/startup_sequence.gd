@@ -501,4 +501,4 @@ func _capture(filename: String) -> void:
 func _finish() -> void:
 	print("[STARTUP] === MASTER STARTUP SEQUENCE COMPLETE ===")
 	# Transition to main menu / M01
-	get_tree().change_scene_to_file("res://scenes/Boot.tscn")
+	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
