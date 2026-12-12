@@ -91,15 +91,15 @@ The endings are authored as part of the Crown Square mission block (Runs 56–57
 | 05 | Asset, tool and licence register | PASS | evidence/run-005/ |
 | 06 | Local references and visual bible | PASS | evidence/run-006/ |
 | 07 | Quality anchor and budgets | PASS | evidence/run-007/ |
-| 08 | D'YOUNGS GAMES identity | IN PROGRESS | evidence/run-008/, evidence/run-009/ |
-| 09 | LEVERAGE title | IN PROGRESS | evidence/run-009/ |
-| 10 | Cast reveal and opening cinematic | IN PROGRESS | evidence/run-010/ |
+| 08 | D'YOUNGS GAMES identity | PASS (desktop) | evidence/run-008/, OCR "D'YOUNGS GAMES" + "STUDIOS" |
+| 09 | LEVERAGE title | PASS (desktop) | evidence/run-009/, OCR "LEVERAGE" + "CINDER CITY" |
+| 10 | Cast reveal and opening cinematic | PASS (desktop) | evidence/run-010/, 14 screenshots, all 9 beats |
 | 11 | Project architecture | PASS | evidence/run-011/ |
 | 12 | Touch controls and accessibility | IN PROGRESS | evidence/run-012/ |
 | 13 | Marcus and animation | PASS (R05 base) | evidence/run-005/, marcus_combat.glb |
-| 14 | Camera, traversal and interaction | NOT STARTED | — |
-| 15 | Combat and stealth | NOT STARTED | — |
-| 16 | Armory and equipment | NOT STARTED | — |
+| 14 | Camera, traversal and interaction | PASS | evidence/run-014/testing/run14_test.log (10/10) |
+| 15 | Combat and stealth | PASS | evidence/run-015/testing/run15_test.log (18/18) |
+| 16 | Armory and equipment | IN PROGRESS | — |
 | 17 | Save, phone, Ledger and audio foundation | NOT STARTED | — |
 | 18–24 | Ashfield (7 runs) | NOT STARTED | — |
 | 25–31 | Harbor Row (7 runs) | NOT STARTED | — |
@@ -129,5 +129,7 @@ Outstanding items:
 
 ## Next Chronological Production Run
 
-After the opening (Runs 08–13) passes full acceptance, the next run is:
-**Run 14: Camera, traversal and interaction** — Third-person camera, collision avoidance, target framing, aim, prompts, ladders, swim.
+Runs 14 and 15 have PASSED (10/10 and 18/18 tests). Run 16 is IN PROGRESS.
+
+After Run 16 passes, the next run is:
+**Run 17: Save, phone, Ledger and audio foundation** — Versioned saves, atomic writes, backups, checkpoints, death/retry, phone/Open Line, Ledger, audio.

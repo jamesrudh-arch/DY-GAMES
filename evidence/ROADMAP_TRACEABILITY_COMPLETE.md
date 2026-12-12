@@ -173,9 +173,9 @@ EXPECTED_ENDING_IDS := ["CLEAN_HANDS", "IRON_HAND", "BURN_IT_DOWN", "DEBT_PAID"]
 | 11 | Project architecture | PASS | evidence/run-011/, 39/39 static + 14/14 runtime |
 | 12 | Touch controls and accessibility | PASS | evidence/run-012/, 12/12 menu test |
 | 13 | Marcus and animation | PASS | evidence/run-005/, marcus_combat.glb 77 anims |
-| 14 | Camera, traversal and interaction | NOT STARTED | — |
-| 15 | Combat and stealth | NOT STARTED | — |
-| 16 | Armory and equipment | NOT STARTED | — |
+| 14 | Camera, traversal and interaction | PASS | evidence/run-014/testing/run14_test.log (10/10) |
+| 15 | Combat and stealth | PASS | evidence/run-015/testing/run15_test.log (18/18) |
+| 16 | Armory and equipment | IN PROGRESS | — |
 | 17 | Save, phone, Ledger and audio foundation | NOT STARTED | — |
 | 18-24 | Ashfield (7 runs) | NOT STARTED | — |
 | 25-31 | Harbor Row (7 runs) | NOT STARTED | — |
@@ -212,7 +212,7 @@ EXPECTED_ENDING_IDS := ["CLEAN_HANDS", "IRON_HAND", "BURN_IT_DOWN", "DEBT_PAID"]
 
 ## 6. Next Chronological Production Run
 
-**Run 14: Camera, traversal and interaction**
-- Third-person camera, collision avoidance, target framing, aim, prompts, ladders, swim
-- Depends on: Run 13 (Marcus) — PASS
-- Does NOT depend on iPhone testing (desktop validation sufficient for Run 14)
+Runs 14 and 15 have PASSED. Run 16 (Armory and equipment) is IN PROGRESS.
+
+After Run 16 passes:
+**Run 17: Save, phone, Ledger and audio foundation** — Versioned saves, atomic writes, backups, checkpoints, death/retry, phone/Open Line, Ledger, audio.
