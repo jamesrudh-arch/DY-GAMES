@@ -1,5 +1,5 @@
 NPC AI PERCEPTION + STATE MACHINE TEST
-Date: { "year": 2026, "month": 12, "day": 11, "weekday": 5, "hour": 11, "minute": 55, "second": 50, "dst": false }
+Date: { "year": 2026, "month": 12, "day": 12, "weekday": 6, "hour": 14, "minute": 16, "second": 31, "dst": false }
 
 patrol_start: PASS: NPC entered PATROL state
 no_omniscience: PASS: NPC doesn't see player at 20m (beyond range)

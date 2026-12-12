@@ -1,5 +1,5 @@
 R05 COMBAT CSTATE INTEGRATION TEST
-Date: { "year": 2026, "month": 12, "day": 10, "weekday": 4, "hour": 12, "minute": 34, "second": 22, "dst": false }
+Date: { "year": 2026, "month": 12, "day": 12, "weekday": 6, "hour": 14, "minute": 15, "second": 49, "dst": false }
 
 glb_load: PASS: marcus_combat.glb loaded + instantiated
 anim_player: PASS: AnimationPlayer found: AnimationPlayer
