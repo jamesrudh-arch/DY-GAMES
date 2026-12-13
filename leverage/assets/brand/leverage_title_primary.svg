@@ -11,5 +11,5 @@
         font-weight="600" font-size="42" fill="#e66b23" letter-spacing="14">CINDER CITY</text>
   <!-- Tagline -->
   <text x="500" y="400" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif"
-        font-weight="500" font-size="20" fill="#b8bec8" letter-spacing="3">EVERYONE HAS LEVERAGE ON YOU.</text>
+        font-weight="500" font-size="20" fill="#b8bec8" letter-spacing="3">Everybody has something on you.</text>
 </svg>

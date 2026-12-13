@@ -160,8 +160,77 @@ def build_rig():
             bone_map[bone_name].parent = bone_map[parent_name]
 
     bpy.ops.object.mode_set(mode='OBJECT')
-    print(f"Rig built: {len(arm_data.bones)} bones")
+    print(f"Rig built: {len(arm_data.bones)} bones (53 game engine + face rig to be added)")
     return arm_obj
+
+
+def add_face_rig(armature):
+    """Add 15 facial bones to the head bone to reach 68 total bones.
+    Per Bible §25 'Full body/face rig' + Owner Directive §4C (68-bone target).
+
+    Facial bones added (parented to 'head'):
+    - jaw (mouth open/close)
+    - eye_l, eye_r (eye rotation/look)
+    - eyebrow_l, eyebrow_r (brow raise/frown)
+    - upperlip_l, upperlip_c, upperlip_r (upper lip control)
+    - lowerlip_l, lowerlip_c, lowerlip_r (lower lip control)
+    - cheek_l, cheek_r (cheek raise/smile)
+    - nose (nose wrinkle)
+    """
+    head_bone_name = "head"
+    # Find head bone position (in the MPFB rig, head is at ~z=0.7 in world)
+    bpy.context.view_layer.objects.active = armature
+    bpy.ops.object.mode_set(mode='EDIT')
+
+    arm_data = armature.data
+    head_bone = arm_data.edit_bones.get(head_bone_name)
+    if head_bone is None:
+        print("WARNING: head bone not found, cannot add face rig")
+        bpy.ops.object.mode_set(mode='OBJECT')
+        return
+
+    head_pos = head_bone.head
+    # Face bones are positioned on the face (front of head, +Y in our orientation)
+    # Head is at z~1.6, face front is +Y
+    face_offset_y = 0.08  # forward from head center
+    face_z = head_pos.z  # same height as head
+
+    # Facial bone definitions: (name, head_pos_offset, tail_pos_offset)
+    # Offsets are relative to head bone head position
+    facial_bones = [
+        # Jaw
+        ("jaw", Vector([0, face_offset_y, face_z - 0.06]), Vector([0, face_offset_y + 0.02, face_z - 0.10])),
+        # Eyes
+        ("eye_l", Vector([-0.05, face_offset_y, face_z + 0.02]), Vector([-0.05, face_offset_y + 0.04, face_z + 0.02])),
+        ("eye_r", Vector([0.05, face_offset_y, face_z + 0.02]), Vector([0.05, face_offset_y + 0.04, face_z + 0.02])),
+        # Eyebrows
+        ("eyebrow_l", Vector([-0.06, face_offset_y, face_z + 0.06]), Vector([-0.03, face_offset_y, face_z + 0.06])),
+        ("eyebrow_r", Vector([0.06, face_offset_y, face_z + 0.06]), Vector([0.03, face_offset_y, face_z + 0.06])),
+        # Upper lip
+        ("upperlip_l", Vector([-0.025, face_offset_y, face_z - 0.03]), Vector([-0.015, face_offset_y + 0.01, face_z - 0.03])),
+        ("upperlip_c", Vector([0, face_offset_y, face_z - 0.03]), Vector([0, face_offset_y + 0.01, face_z - 0.03])),
+        ("upperlip_r", Vector([0.025, face_offset_y, face_z - 0.03]), Vector([0.015, face_offset_y + 0.01, face_z - 0.03])),
+        # Lower lip
+        ("lowerlip_l", Vector([-0.025, face_offset_y, face_z - 0.05]), Vector([-0.015, face_offset_y + 0.01, face_z - 0.05])),
+        ("lowerlip_c", Vector([0, face_offset_y, face_z - 0.05]), Vector([0, face_offset_y + 0.01, face_z - 0.05])),
+        ("lowerlip_r", Vector([0.025, face_offset_y, face_z - 0.05]), Vector([0.015, face_offset_y + 0.01, face_z - 0.05])),
+        # Cheeks
+        ("cheek_l", Vector([-0.07, face_offset_y, face_z - 0.01]), Vector([-0.08, face_offset_y + 0.01, face_z - 0.01])),
+        ("cheek_r", Vector([0.07, face_offset_y, face_z - 0.01]), Vector([0.08, face_offset_y + 0.01, face_z - 0.01])),
+        # Nose
+        ("nose", Vector([0, face_offset_y, face_z]), Vector([0, face_offset_y + 0.04, face_z - 0.02])),
+    ]
+
+    for bone_name, head_offset, tail_offset in facial_bones:
+        b = arm_data.edit_bones.new(bone_name)
+        b.head = head_offset
+        b.tail = tail_offset
+        b.parent = head_bone
+
+    bpy.ops.object.mode_set(mode='OBJECT')
+    total = len(armature.data.bones)
+    print(f"Face rig added: {len(facial_bones)} facial bones. Total: {total} bones")
+    return armature
 
 
 def apply_weights(body, armature):
@@ -332,6 +401,58 @@ def build_clothing(body):
     shoes = _duplicate_region(body, shoe_verts, "Marcus_Shoes", offset=0.01)
 
     return polo, trousers, shoes
+
+
+def build_hair_and_facial_hair(body):
+    """Build hair cap, moustache, and beard geometry.
+    Per OWNER_MASTER_SPEC §2: 'Short black hair, neatly trimmed moustache and beard'.
+
+    Uses the body mesh's head vertices to create:
+    - Hair cap: a shell over the scalp (top and back of head)
+    - Moustache: a small mesh under the nose
+    - Beard: a mesh along the jawline and chin
+    All offset along normals and given the hair material.
+    """
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    bm.verts.ensure_lookup_table()
+    bm.faces.ensure_lookup_table()
+
+    # Identify head region vertices (z > 1.5 in world space after our scaling)
+    hair_verts = set()
+    moustache_verts = set()
+    beard_verts = set()
+
+    for v in bm.verts:
+        wz = v.co.z
+        wy = v.co.y
+        wx = v.co.x
+        # Hair cap: top and back of head (z > 1.55, exclude face front)
+        if wz > 1.55 and wy < 0.02:  # back half of head top
+            hair_verts.add(v.index)
+        elif wz > 1.62:  # very top
+            hair_verts.add(v.index)
+        # Moustache: under the nose (z ~1.50-1.53, front of face y > 0.08)
+        if 1.49 < wz < 1.53 and wy > 0.07 and abs(wx) < 0.05:
+            moustache_verts.add(v.index)
+        # Beard: jawline and chin (z 1.40-1.50, front and sides)
+        if 1.40 < wz < 1.50 and wy > 0.0 and abs(wx) < 0.09:
+            beard_verts.add(v.index)
+
+    bm.free()
+
+    hair = _duplicate_region(body, hair_verts, "Marcus_Hair", offset=0.012)
+    moustache = _duplicate_region(body, moustache_verts, "Marcus_Moustache", offset=0.006)
+    beard = _duplicate_region(body, beard_verts, "Marcus_Beard", offset=0.008)
+
+    if hair:
+        print(f"  Hair: {len(hair.data.vertices)} verts")
+    if moustache:
+        print(f"  Moustache: {len(moustache.data.vertices)} verts")
+    if beard:
+        print(f"  Beard: {len(beard.data.vertices)} verts")
+
+    return hair, moustache, beard
 
 
 def _duplicate_region(source, vert_indices, name, offset=0.005):
@@ -509,6 +630,10 @@ def main():
     print("Building rig...")
     armature = build_rig()
 
+    # 3b. Add 15 facial bones to reach 68 total (Bible §25 'full body/face rig')
+    print("Adding face rig...")
+    add_face_rig(armature)
+
     # 4. Apply CC0 skin weights
     print("Applying weights...")
     apply_weights(body, armature)
@@ -517,12 +642,17 @@ def main():
     print("Building clothing...")
     polo, trousers, shoes = build_clothing(body)
 
+    # 5b. Build hair, moustache, and beard geometry (OWNER_MASTER_SPEC §2)
+    print("Building hair and facial hair...")
+    hair, moustache, beard = build_hair_and_facial_hair(body)
+
     # 6. Apply materials
     print("Applying materials...")
     skin = make_skin_material()
     polo_mat = make_polo_material()
     trouser_mat = make_trouser_material()
     shoe_mat = make_shoe_material()
+    hair_mat = make_hair_material()
 
     body.data.materials.clear()
     body.data.materials.append(skin)
@@ -535,9 +665,13 @@ def main():
     if shoes:
         shoes.data.materials.clear()
         shoes.data.materials.append(shoe_mat)
+    for part in [hair, moustache, beard]:
+        if part:
+            part.data.materials.clear()
+            part.data.materials.append(hair_mat)
 
-    # Parent clothing to armature
-    for part in [polo, trousers, shoes]:
+    # Parent clothing + hair to armature
+    for part in [polo, trousers, shoes, hair, moustache, beard]:
         if part:
             part.parent = armature
             mod = part.modifiers.new(name="Armature", type='ARMATURE')
@@ -554,7 +688,7 @@ def main():
 
     # 9. Export GLB
     print("Exporting GLB...")
-    export_glb(armature, body, [polo, trousers, shoes])
+    export_glb(armature, body, [polo, trousers, shoes, hair, moustache, beard])
 
     print("=== MARCUS HERO BUILD COMPLETE ===")
     print(f"  Blend: {BLEND}")

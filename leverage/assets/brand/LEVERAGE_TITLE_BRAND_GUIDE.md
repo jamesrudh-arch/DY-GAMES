@@ -3,7 +3,7 @@
 ## 1. Title identity
 - **Primary title word**: LEVERAGE (dominant, all uppercase)
 - **Subtitle/setting**: CINDER CITY (smaller, widely tracked)
-- **Tagline**: EVERYONE HAS LEVERAGE ON YOU. (separate editorial line)
+- **Tagline**: Everybody has something on you. (separate editorial line)
 - **Full title**: LEVERAGE: CINDER CITY
 
 ## 2. Typography
@@ -63,7 +63,7 @@ Title reveal animation (5s):
 ## 8. QA
 - Tested on iPhone 13 mini (390x844) and iPhone 16 (402x874) aspect ratios
 - Legible at full screen and thumbnail sizes
-- Spelling verified: LEVERAGE / CINDER CITY / EVERYONE HAS LEVERAGE ON YOU.
+- Spelling verified: LEVERAGE / CINDER CITY / Everybody has something on you.
 - Apostrophe/colon use verified
 - Title identifiable with all effects disabled
 

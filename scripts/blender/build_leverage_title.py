@@ -4,7 +4,7 @@ build_leverage_title.py — Professional LEVERAGE: CINDER CITY 3D title.
 Per LEVERAGE Bible V1.1 Section 20:
   - LEVERAGE = primary title word, dominant, all uppercase, Barlow Condensed Black
   - CINDER CITY = subtitle, smaller, widely tracked uppercase
-  - Tagline "EVERYONE HAS LEVERAGE ON YOU." = separate editorial line
+  - Tagline "Everybody has something on you." = separate editorial line
   - Custom lettering study (not raw font typed unchanged) - tight tracking, signature cut motif
   - 3D extruded letter geometry: front face, bevel, side return, clean back face
   - Dark forged/machined steel base + restrained warm ember/copper accent
@@ -198,11 +198,11 @@ def build_cinder_city_subtitle(font):
 
 
 def build_tagline(font):
-    """EVERYONE HAS LEVERAGE ON YOU. - separate editorial line."""
+    """Everybody has something on you. - separate editorial line."""
     bpy.ops.object.text_add(location=(0, -0.78, 0))
     tg = bpy.context.active_object
     tg.name = "LEV_Tagline"
-    tg.data.body = "EVERYONE HAS LEVERAGE ON YOU."
+    tg.data.body = "Everybody has something on you."
     tg.data.font = font
     tg.data.size = 0.085
     tg.data.space_character = 1.4
@@ -363,7 +363,7 @@ def write_svg_master():
         font-weight="600" font-size="42" fill="#e66b23" letter-spacing="14">CINDER CITY</text>
   <!-- Tagline -->
   <text x="500" y="400" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif"
-        font-weight="500" font-size="20" fill="#b8bec8" letter-spacing="3">EVERYONE HAS LEVERAGE ON YOU.</text>
+        font-weight="500" font-size="20" fill="#b8bec8" letter-spacing="3">Everybody has something on you.</text>
 </svg>'''
     with open(os.path.join(SVG_DIR, "leverage_title_primary.svg"), "w") as f:
         f.write(primary)
@@ -382,7 +382,7 @@ def write_svg_master():
   <text x="500" y="310" text-anchor="middle" font-family="'Barlow Condensed', sans-serif"
         font-weight="600" font-size="42" fill="#b04515" letter-spacing="14">CINDER CITY</text>
   <text x="500" y="400" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif"
-        font-weight="500" font-size="20" fill="#3a424c" letter-spacing="3">EVERYONE HAS LEVERAGE ON YOU.</text>
+        font-weight="500" font-size="20" fill="#3a424c" letter-spacing="3">Everybody has something on you.</text>
 </svg>'''
     with open(os.path.join(SVG_DIR, "leverage_title_reversed.svg"), "w") as f:
         f.write(reversed_svg)
@@ -396,7 +396,7 @@ def write_brand_guide():
 ## 1. Title identity
 - **Primary title word**: LEVERAGE (dominant, all uppercase)
 - **Subtitle/setting**: CINDER CITY (smaller, widely tracked)
-- **Tagline**: EVERYONE HAS LEVERAGE ON YOU. (separate editorial line)
+- **Tagline**: Everybody has something on you. (separate editorial line)
 - **Full title**: LEVERAGE: CINDER CITY
 
 ## 2. Typography
@@ -456,7 +456,7 @@ Title reveal animation (5s):
 ## 8. QA
 - Tested on iPhone 13 mini (390x844) and iPhone 16 (402x874) aspect ratios
 - Legible at full screen and thumbnail sizes
-- Spelling verified: LEVERAGE / CINDER CITY / EVERYONE HAS LEVERAGE ON YOU.
+- Spelling verified: LEVERAGE / CINDER CITY / Everybody has something on you.
 - Apostrophe/colon use verified
 - Title identifiable with all effects disabled
 
