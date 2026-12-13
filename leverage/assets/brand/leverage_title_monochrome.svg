@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500">
+  <rect width="1000" height="500" fill="#030509"/>
+  <!-- LEVERAGE wordmark -->
+  <text x="500" y="220" text-anchor="middle" font-family="'Barlow Condensed', sans-serif"
+        font-weight="900" font-size="120" fill="#8c919a" letter-spacing="-2">LEVERAGE</text>
+  <!-- Divider -->
+  <rect x="350" y="245" width="300" height="3" fill="#8c919a"/>
+  <!-- CINDER CITY subtitle -->
+  <text x="500" y="310" text-anchor="middle" font-family="'Barlow Condensed', sans-serif"
+        font-weight="600" font-size="42" fill="#8c919a" letter-spacing="14">CINDER CITY</text>
+  <!-- Tagline -->
+  <text x="500" y="400" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif"
+        font-weight="500" font-size="20" fill="#8c919a" letter-spacing="3">EVERYONE HAS LEVERAGE ON YOU.</text>
+</svg>

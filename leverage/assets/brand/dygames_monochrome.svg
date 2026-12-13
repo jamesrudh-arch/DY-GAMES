@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <rect width="600" height="400" fill="#0a0f16"/>
+  <ellipse cx="300" cy="160" rx="78" ry="84" fill="none" stroke="#c8ccd2" stroke-width="6"/>
+  <ellipse cx="300" cy="160" rx="66" ry="72" fill="none" stroke="#2a313a" stroke-width="2.5"/>
+  <ellipse cx="300" cy="160" rx="63" ry="69" fill="none" stroke="#c8ccd2" stroke-width="1.5"/>
+  <ellipse cx="300" cy="160" rx="60" ry="66" fill="#0a0f16"/>
+  <text x="300" y="180" text-anchor="middle" font-family="'Barlow Condensed', sans-serif"
+        font-weight="900" font-size="78" fill="#0a0f16">D</text>
+  <text x="300" y="290" text-anchor="middle" font-family="'Barlow Condensed', sans-serif"
+        font-weight="900" font-size="48" fill="#c8ccd2" letter-spacing="1">D'YOUNGS</text>
+  <text x="300" y="325" text-anchor="middle" font-family="'Barlow Condensed', sans-serif"
+        font-weight="600" font-size="18" fill="#c8ccd2" letter-spacing="8">GAMES</text>
+</svg>

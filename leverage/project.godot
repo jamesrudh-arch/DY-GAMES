@@ -1,0 +1,47 @@
+; Engine configuration file for LEVERAGE: CINDER CITY
+; Godot 4.7.2 stable, GDScript, Mobile renderer
+
+config_version=5
+
+[application]
+
+config/name="LEVERAGE: CINDER CITY"
+config/description="LEVERAGE: CINDER CITY by D'YOUNGS GAMES. Everyone has leverage on you."
+run/main_scene="res://scenes/Boot.tscn"
+config/features=StringArray("4.7", "Mobile")
+config/icon="res://assets/brand/dygames_primary.svg"
+
+[autoload]
+
+Log="*res://autoload/Logger.gd"
+Bus="*res://autoload/Events.gd"
+State="*res://autoload/GameState.gd"
+Trans="*res://autoload/TransitionManager.gd"
+Capture="*res://autoload/Capture.gd"
+
+[display]
+
+window/size/viewport_width=402
+window/size/viewport_height=874
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[input]
+
+advance={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"command_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194309,"key_label":0,"unicode":0,"echo":false,"location":0), Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"command_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"echo":false,"location":0)]
+}
+skip={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"command_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"echo":false,"location":0)]
+}
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=1
+environment/defaults/default_clear_color=Color(0.012, 0.018, 0.028, 1)
