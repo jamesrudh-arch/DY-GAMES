@@ -1,0 +1,25 @@
+# LEVERAGE: CINDER CITY — Clean Build .gitignore
+# Godot
+.godot/
+*.import
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Temporary
+*.tmp
+*.bak
