@@ -9,7 +9,7 @@ extends Node3D
 
 const LEVERAGE_GLB := "res://assets/models/leverage_title.glb"
 const DURATION := 5.0
-const SKIP_TARGET := "res://scenes/OpeningCinematic.tscn"
+const SKIP_TARGET := "res://scenes/MainMenu.tscn"
 
 var _player: AnimationPlayer
 var _elapsed := 0.0
